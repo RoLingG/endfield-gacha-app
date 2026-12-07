@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": 2,
+  "packageVersion": "20261127142343",
+  "generatedAt": "2026-11-27T14:23:43.021Z",
+  "metadataChecksum": "9BA38B5F2715B0B8F1FCB4D7DD2E0A01C2E1F031D0BB736D6EB88FF724F07C88",
+  "upstreamSource": "https://raw.giteeusercontent.com/Bhao/ArkMetaData/raw/main",
+  "scopes": {
+    "endfield": {
+      "dataChecksum": "9BA38B5F2715B0B8F1FCB4D7DD2E0A01C2E1F031D0BB736D6EB88FF724F07C88",
+      "dataCount": 4,
+      "imageCount": 162
+    }
+  },
+  "files": [
+    {
+      "scope": "endfield",
+      "kind": "data",
+      "module": "character_pools",
+      "path": "endfield/data/character_pools.json",
+      "mimeType": "application/json",
+      "size": 8055,
+      "sha256": "4C3CD238E8C0E5A633539C6CEB7C9F3188F56A58FBCA6863E69E2B34C101405F",
+      "recordCount": 20
+    },
+    {
+      "scope": "endfield",
+      "kind": "data",
+      "module": "characters",
+      "path": "endfield/data/characters.json",
+      "mimeType": "application/json",
+      "size": 92437,
+      "sha256": "BBC0355A2A089917259F3FF5FD612F2C32F15561E766637CF9875AE564CB64F4",
+      "recordCount": 36
+    },
+    {
+      "scope": "endfield",
+      "kind": "data",
+      "module": "weapon_pools",
+      "path": "endfield/data/weapon_pools.json",
+      "mimeType": "application/json",
+      "size": 8739,
+      "sha256": "E8C70FBA1A6D83C1BD90741F55481F592FE13DBCDF9E0F359932BC40017CFDBA",
+      "recordCount": 24
+    },
+    {
+      "scope": "endfield",
+      "kind": "data",
+      "module": "weapons",
+      "path": "endfield/data/weapons.json",
+      "mimeType": "application/json",
+      "size": 199365,
+      "sha256": "4B8DA1A76C7EF47E9E6C99BD9A391A48DAA326D4516966B1BE65162FD994E88E",
+      "recordCount": 86
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0002_endminm.png",
+      "mimeType": "image/png",
+      "size": 44710,
+      "sha256": "6566E7168E7BB65FC3FD10B63367FEE44CAC4FBA40DD3C8A560476D007387DB5"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0003_endminf.png",
+      "mimeType": "image/png",
+      "size": 47976,
+      "sha256": "7B86EDAE3F20B1A916FC2FCB16B717E670944A1B2DF7C0E17645AC283EB2CD3C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0004_pelica.png",
+      "mimeType": "image/png",
+      "size": 49925,
+      "sha256": "EDA79A0FF92DF1F126C15698F406BCA4D7A7D7742C34CDD1EC33B488C2B7F26D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0005_chen.png",
+      "mimeType": "image/png",
+      "size": 46865,
+      "sha256": "D958E93DCD7870BCA0CA0C04C16CDF57EBBE880803C0D5878A5AA4233AB34D1A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0006_wolfgd.png",
+      "mimeType": "image/png",
+      "size": 42082,
+      "sha256": "BE4F48197F219151D32F77E6B69AE56636E9746C4E9FFA6C756D413250645629"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0007_ikut.png",
+      "mimeType": "image/png",
+      "size": 46114,
+      "sha256": "4763F09CEF75FC5B2EA56F1C7A4D4F945FD5A57AEF9D1942094595E01D9FC963"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0009_azrila.png",
+      "mimeType": "image/png",
+      "size": 50086,
+      "sha256": "9DE95EBE9D134FF5CC7BF4F15B5DDC9CB375911AC3BBF9DB36ABD1CC78F5E4A7"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0011_seraph.png",
+      "mimeType": "image/png",
+      "size": 47552,
+      "sha256": "A31AD9A0858B391067FC1348FB807243510152C0C499A56E449FE065F6697F01"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0012_avywen.png",
+      "mimeType": "image/png",
+      "size": 46918,
+      "sha256": "D5CB889CFA313D15AFDFDD79130C108BA1723275A21789B935596E5372A34192"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0013_aglina.png",
+      "mimeType": "image/png",
+      "size": 53468,
+      "sha256": "B32F13A75AAF2572875CEA6281AADB74CC79921C2CD964831A7CF9CBA2002A4D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0014_aurora.png",
+      "mimeType": "image/png",
+      "size": 54497,
+      "sha256": "D19C7CC4919ED43B23DDDBFAC2F349FBF512044BC63E59A3015669229EB3C760"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0015_lifeng.png",
+      "mimeType": "image/png",
+      "size": 40299,
+      "sha256": "D292F51A9041FE9B35BC80A53B5CDF119A372AF2A336BB4D78D80B64414FA94D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0016_laevat.png",
+      "mimeType": "image/png",
+      "size": 45063,
+      "sha256": "220616C3CDBFAF99EE3D6C38F0A892FE78A23A3DFAEDD611E448D968C92806E2"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0017_yvonne.png",
+      "mimeType": "image/png",
+      "size": 55856,
+      "sha256": "B9DB32132E7A1A620D0E8A66DF41CE3137C4C1693681D730374A8F40595AE80F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0018_dapan.png",
+      "mimeType": "image/png",
+      "size": 38022,
+      "sha256": "0FEAACB56E38AB0B4D5AC928A509FF497C8E71AD9A7E823B1ADB1231DF777E93"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0019_karin.png",
+      "mimeType": "image/png",
+      "size": 48601,
+      "sha256": "2758328BDC0E1DB5C7446EDA916FE029BE5C8D143DF58530337A014851ADE184"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0020_meurs.png",
+      "mimeType": "image/png",
+      "size": 50992,
+      "sha256": "8D19B43554527F92D5FB463523CF17F920DCFF03A403802A7AC9BA9AF0AD5A57"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0021_whiten.png",
+      "mimeType": "image/png",
+      "size": 39505,
+      "sha256": "8568CA967F8F320DC07F12F9277E6911C19FFEDA33DF26E167C4C64AC9E25A89"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0022_bounda.png",
+      "mimeType": "image/png",
+      "size": 48882,
+      "sha256": "73813971BB019993C4429B83DEEDD55E6E7EBFA871E5E4BCF1C631031FF573DC"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0023_antal.png",
+      "mimeType": "image/png",
+      "size": 44006,
+      "sha256": "77DD96259038B7086C6DFFDB1C58D2A2F246A563CB0629DC66B0A5F88BAF068C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0024_deepfin.png",
+      "mimeType": "image/png",
+      "size": 50085,
+      "sha256": "B97327A82FA01EAD37E33358A072B22D6CB696E91C96D54D71B86AC5491EC209"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0025_ardelia.png",
+      "mimeType": "image/png",
+      "size": 54665,
+      "sha256": "38852B0E22B0E4C278E078C647AEB96AE37972DC4CDBCC47F98B960EAE545E3D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0026_lastrite.png",
+      "mimeType": "image/png",
+      "size": 53957,
+      "sha256": "C00CD24C699E6B991E09D8F52E89C8DD2E96CD16A16396955CCFA2F3558FD0A7"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0027_tangtang.png",
+      "mimeType": "image/png",
+      "size": 56082,
+      "sha256": "8CB2D07A235CD52826E8C6BBA640E084E49CB05E6FB97175FD0B74DE982C2B89"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0028_wulfa.png",
+      "mimeType": "image/png",
+      "size": 59831,
+      "sha256": "3E8CB366C87400F771B0D7612DA686C7CD4C64A13A3DE359AE939DA8E79A9CF7"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0029_pograni.png",
+      "mimeType": "image/png",
+      "size": 45184,
+      "sha256": "4F031DB2584388A20A5053C1ADA84ED3A46BF6AF38CDD8AF5CE3508C156C1484"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0030_zhuangfy.png",
+      "mimeType": "image/png",
+      "size": 44441,
+      "sha256": "62F3117AE51356A1F7060A9847CA02DCECCA9B20050C9435681C0735ABE93194"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0031_mifu.png",
+      "mimeType": "image/png",
+      "size": 53248,
+      "sha256": "A95B6970134705A57606BC6941C965C7E7B7F696C1E1FD8A2665CE6735CC66B8"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0032_lizhiyan.png",
+      "mimeType": "image/png",
+      "size": 51411,
+      "sha256": "4875FBB101D09219D00283FDAAA99CE70FA9A5B3B13A54105FB84D4EBA4E2EFA"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0033_camille.png",
+      "mimeType": "image/png",
+      "size": 38238,
+      "sha256": "3223D7350B7BAA1D5E7C933D4EB466C2D31414360E4C90247FA0D7DA0A162263"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0034_typhoea.png",
+      "mimeType": "image/png",
+      "size": 56950,
+      "sha256": "A8CFA4E673EB3D6F198EAE822AB922770F0A4E8969EEC8674BD0DA9E17AC0D93"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0035_liino.png",
+      "mimeType": "image/png",
+      "size": 52818,
+      "sha256": "3C47D8C07B14E97E23411AF3804D6715970D6EA1E7A9BB2F24A2151C884595CF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0036_jsspsi.png",
+      "mimeType": "image/png",
+      "size": 47943,
+      "sha256": "B41512CC2D22EFCA836A6260A295EA4750D003259913FB7DECE0593A7793CCB4"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0037_minghe.png",
+      "mimeType": "image/png",
+      "size": 53536,
+      "sha256": "13D313427B61498C03056F6FC249467596B504B3CF1D629F98B18B586E985936"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0038_purrche.png",
+      "mimeType": "image/png",
+      "size": 39199,
+      "sha256": "58FDB48139494BB780068435871E2137CD58E5BF5FDB3A12C627D84EB9B454D3"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/icon/chr_0040_sweetpie.png",
+      "mimeType": "image/png",
+      "size": 54146,
+      "sha256": "11C2E9182FF6883E1A1B3A6F2CFFD22D13C530A0394793AFAF8DDA3A00BBF0CB"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/rerun_chr_aglina.png",
+      "mimeType": "image/png",
+      "size": 252868,
+      "sha256": "11D5B747F036572B88A814CFF9B1F5D2E470E96CC2336FB9B5480D27EA1F7601"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/rerun_chr_tangtang.png",
+      "mimeType": "image/png",
+      "size": 261536,
+      "sha256": "257085AF636234A67DA399FCA5DC970C6F220F5C456661674D2DB1282EE8168A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/rerun_chr_yvonne.png",
+      "mimeType": "image/png",
+      "size": 253061,
+      "sha256": "0DDD2DF72086F7566B8B943AE4791CACB2A7B44802B6ECF22B81D1326AA80D4A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_0_1.png",
+      "mimeType": "image/png",
+      "size": 242861,
+      "sha256": "DF09C5D9452AE71F414AAE3CE54BFB4CC35F470802554E9C75BF8C6B3774CECF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_0_2.png",
+      "mimeType": "image/png",
+      "size": 253061,
+      "sha256": "0DDD2DF72086F7566B8B943AE4791CACB2A7B44802B6ECF22B81D1326AA80D4A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_0_3.png",
+      "mimeType": "image/png",
+      "size": 271116,
+      "sha256": "6DD9106D558B7488BDF6A04E571BAB37CEAB5CE25613AE3C54F7E1FCE1A8EE05"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_1_1.png",
+      "mimeType": "image/png",
+      "size": 261536,
+      "sha256": "257085AF636234A67DA399FCA5DC970C6F220F5C456661674D2DB1282EE8168A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_1_2.png",
+      "mimeType": "image/png",
+      "size": 253230,
+      "sha256": "138CF5CF01BC09E1A8529BAFEB4CEC257D24F25428605A04A1E4885F2BDD6125"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_2_1.png",
+      "mimeType": "image/png",
+      "size": 260289,
+      "sha256": "DADA3A4C399DA2C29DD77C6E5998E2CA5C208F3D4DD21C7FAF9297E49C667C7D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_3_1.png",
+      "mimeType": "image/png",
+      "size": 246194,
+      "sha256": "E19CF617D95FAE0E3FF90BF09E9AF647C5A4570B06CCE2636897DBE8471E7029"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_3_2.png",
+      "mimeType": "image/png",
+      "size": 249970,
+      "sha256": "752220D56EA0503DE23AE3457D5D6A60A8555D65EFFDF6C83E44E394690340FB"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_4_1.png",
+      "mimeType": "image/png",
+      "size": 273997,
+      "sha256": "139EBB701DF43DE3F84190FBADA4EC652602C214C36022BFEE8FC86DA8DC9AE8"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_4_2.png",
+      "mimeType": "image/png",
+      "size": 278003,
+      "sha256": "4BCDA2CEB2C9F2E50F73541B90C39C5DDE3ACA9DD72C8B6502B97E5D8A327B5C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_5_1.png",
+      "mimeType": "image/png",
+      "size": 256264,
+      "sha256": "079365413AFC2A13658E80D0DB11AF68BFD80D5B5A14741B7565A3894419FFDE"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_6_1.png",
+      "mimeType": "image/png",
+      "size": 260442,
+      "sha256": "0285C4E3950D63C8134316CFD0E56A26E6A94217F8E11CBE5A9FBF7C164BF01C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_6_2.png",
+      "mimeType": "image/png",
+      "size": 273181,
+      "sha256": "C61C0300E2EC7661309DD365049A84E95128FC46682FC93238968F2CC5CCAABE"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/special_1_7_1.png",
+      "mimeType": "image/png",
+      "size": 260170,
+      "sha256": "A354CB29DF72506FCB332003613CFE83CEAA0FA1A2720268DD7AF1724021BEA3"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0003.png",
+      "mimeType": "image/png",
+      "size": 58785,
+      "sha256": "60F58C33A9C854EB0E56E9802C73B908115A4E40BB8053A8F1151122E1488384"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0004.png",
+      "mimeType": "image/png",
+      "size": 63020,
+      "sha256": "13F2B0E24BDD61D42BC71894E7381D3C9A8DADEB4296C4F7005A3461DCFCEC5A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0006.png",
+      "mimeType": "image/png",
+      "size": 74608,
+      "sha256": "D573A04EC2BC6E1418BE7BBDC7C7BFDCA9FCBCAFE28273C6DCB9C07E00486785"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0007.png",
+      "mimeType": "image/png",
+      "size": 65076,
+      "sha256": "CBB99059D0A069B5BDACAF39A9B8893395296401904BF3E4F35C3397B04E0296"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0008.png",
+      "mimeType": "image/png",
+      "size": 73051,
+      "sha256": "5BF54A3D52EC80600B31AC94555EDBC8415DC92661A773085CA07D86941993B2"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0009.png",
+      "mimeType": "image/png",
+      "size": 66998,
+      "sha256": "092151298977EEA4976284498EA2FCDA31DCC6589D977CC791FF4B5990C14085"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0010.png",
+      "mimeType": "image/png",
+      "size": 53622,
+      "sha256": "D1E8EEAF2010A984C91EE64651D14E1FE5FBE8BF6DA00B9D4042A047A33AE681"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0011.png",
+      "mimeType": "image/png",
+      "size": 65550,
+      "sha256": "256C1902D457E5FF8CBB386AE8FF302B931FF3AD001762AF6EC6268BA8A04B17"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0012.png",
+      "mimeType": "image/png",
+      "size": 80844,
+      "sha256": "331C4E08E97CC5F139D4B1D2A5CAE567719D2CE3DC29387046B04F213B66FB4B"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0013.png",
+      "mimeType": "image/png",
+      "size": 101447,
+      "sha256": "34128E466D923446DB13E6612B76D07347FB89D4826D024173F007C05B85EFDE"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0014.png",
+      "mimeType": "image/png",
+      "size": 70860,
+      "sha256": "244D5DBBCBBBA25CA002703D09D23C0BBF3FC3A74DB3977D077322E5D8FB1D3F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0015.png",
+      "mimeType": "image/png",
+      "size": 79399,
+      "sha256": "117104FEC3B6FBAFDE974BAA42D2C2C05208C4E58ED4E5A3A0413B01C2D2280C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0016.png",
+      "mimeType": "image/png",
+      "size": 61247,
+      "sha256": "8DEFEEA05E452674F2249049F7B4A9873C23C2904BFB7D3D6971091B15621CF0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0017.png",
+      "mimeType": "image/png",
+      "size": 87007,
+      "sha256": "634D7B34E79F57F9E7F49F6B9666CA5716CA88E75E6F21AD8C2E4DC0129370A7"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0018.png",
+      "mimeType": "image/png",
+      "size": 65148,
+      "sha256": "5F2796EAA831EA15684E880B4B15AD264C2B036EAF3B0E3721AEAABB21A34A11"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_claym_0019.png",
+      "mimeType": "image/png",
+      "size": 66131,
+      "sha256": "418C895BB6D4B68D0D33DC74685AA59799D62480A17BEC2DC5A3A032C54BAE80"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0001.png",
+      "mimeType": "image/png",
+      "size": 52552,
+      "sha256": "B282EAC24C17F111359700B5896ECC5A5B76A76952535C6EC8259B39196E68E1"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0002.png",
+      "mimeType": "image/png",
+      "size": 46852,
+      "sha256": "E1026C9B9515740625A316EAA1D70DF32B95B9E1B596C768728B88BE0CE459CC"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0003.png",
+      "mimeType": "image/png",
+      "size": 54019,
+      "sha256": "B6B067842DA49AF10C79207670D65BF49F4CAA4E12A9A320A1A2FCB8714AC118"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0004.png",
+      "mimeType": "image/png",
+      "size": 50500,
+      "sha256": "F628FA4A56B91C64E4E576D68F2AD069005BFD82E7C5D603DCF60D19E4B7341D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0005.png",
+      "mimeType": "image/png",
+      "size": 48840,
+      "sha256": "E3305672325D8364A3666334FEEB4A88EE441F4A1C5F39FFD6C483DA0E9EA03A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0006.png",
+      "mimeType": "image/png",
+      "size": 54875,
+      "sha256": "5705CDE8A145787BA95558A24B3C2E00FAFA8BAAB0ABDAB2E77CF4BDB9A5194E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0007.png",
+      "mimeType": "image/png",
+      "size": 52931,
+      "sha256": "DB1E752BA546E5C9D9D01D0B72F3236DC16F56CC59BFC9D831AB18F907C99607"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0008.png",
+      "mimeType": "image/png",
+      "size": 53654,
+      "sha256": "5A267A322DCC4D04EF9C002C16545AD758FF46293C85EFE71BB412525FA4E65F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0009.png",
+      "mimeType": "image/png",
+      "size": 52984,
+      "sha256": "254113E04BCB1B95063D2BB0F13D565FD0C9D07C0F66713BAD61A66D24ECB080"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0010.png",
+      "mimeType": "image/png",
+      "size": 49319,
+      "sha256": "1F58EA024E3D3D46D53423727FD8791470F422E3AAC52D90ED25726C9B12D2AC"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0011.png",
+      "mimeType": "image/png",
+      "size": 49107,
+      "sha256": "E91C90EE3B507B2E2CC5C2605A3121DF47B72A3CF99DFB42E0A1F0FB24596F7B"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0012.png",
+      "mimeType": "image/png",
+      "size": 45365,
+      "sha256": "914CDDDD5FDA4CCA2FC83A7CF0AD486967D45442EFB3B6D80B080A5A6E71D3CF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0013.png",
+      "mimeType": "image/png",
+      "size": 57242,
+      "sha256": "1CB2F4E342199F7993B10FD295E4F159A905A2AC912DD76BBC56D49EA8B1DE17"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0014.png",
+      "mimeType": "image/png",
+      "size": 41123,
+      "sha256": "998D5717750F8161F38CD7BB0B3C28452CA61F393DBBEEB10F2EE70A925111A5"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0015.png",
+      "mimeType": "image/png",
+      "size": 56749,
+      "sha256": "83121A2AB69FB2329563ED4DCCD05AA09BC258E15D311682F3432BA400FE3D51"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0016.png",
+      "mimeType": "image/png",
+      "size": 58771,
+      "sha256": "58F7A94F8FB8EA3BF18DD630B9B84718509F30722A28863070D8F05676A2711B"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0017.png",
+      "mimeType": "image/png",
+      "size": 61914,
+      "sha256": "FFE409038FD04E73DF8BD1BB3204A742AB18DDFED346D01C8A0C65F76EB82444"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0018.png",
+      "mimeType": "image/png",
+      "size": 66739,
+      "sha256": "D1915B99F03FFD6D14AEAB3D302DF9E2E2B8CC0819879D72DB8D1C7392C98A2C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0019.png",
+      "mimeType": "image/png",
+      "size": 77732,
+      "sha256": "B3435CFFD0A46295ABD624D46528A9CC765A3E465FAC0A205BB88C4D4D7F8C85"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_funnel_0020.png",
+      "mimeType": "image/png",
+      "size": 60249,
+      "sha256": "D1D7858B717DCEAE8D22FF94BE0C2998823A7123D042F3A8595FD4FDB9B2CA74"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0003.png",
+      "mimeType": "image/png",
+      "size": 40082,
+      "sha256": "559344A8D4BAEDC6DC410C9B98ED1AE2624CC74F599EC079AA7F6382BE4053CA"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0004.png",
+      "mimeType": "image/png",
+      "size": 46510,
+      "sha256": "D34A1B5D164CE2ACFBB6123CED957DCCC7F2CC92F2028E65AE3F8A5A8C94B143"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0006.png",
+      "mimeType": "image/png",
+      "size": 56062,
+      "sha256": "4E0515205C97C4591B7891EE952415B22A5617424F640C080EA29EFFF43EC43F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0007.png",
+      "mimeType": "image/png",
+      "size": 79811,
+      "sha256": "23E8E15C6EBA1A9D2AD190D247641F6756E1588BD07237195B8D6E77F18425FD"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0008.png",
+      "mimeType": "image/png",
+      "size": 44583,
+      "sha256": "79E3CF68E42DB77FB52203B08E40C3A3E46CB068E24185A418CF2366D09E1C4D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0009.png",
+      "mimeType": "image/png",
+      "size": 31963,
+      "sha256": "B2613F06BA4033D94E7EB7F0FA778A72C9E91992F98B4DDCD15559C1089CDF79"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0010.png",
+      "mimeType": "image/png",
+      "size": 54233,
+      "sha256": "B7A6D24496EFE78A2AF7908C21D16E75DB7F9D4017C81292F71842758BC67C57"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0011.png",
+      "mimeType": "image/png",
+      "size": 61682,
+      "sha256": "2A7F1D5B183CA07731A032A637502DEC6D21CD7E62DCC6649B60CF6CBCAEC9EC"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0012.png",
+      "mimeType": "image/png",
+      "size": 57953,
+      "sha256": "B08DDDBCE9258D6D6C163565E4695CBA9FE474ECE3DDE76DD9954E76D8DFC868"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0013.png",
+      "mimeType": "image/png",
+      "size": 64082,
+      "sha256": "957B1DE1EFDCDC34643BFC836D6156A084B0773FEF0471903524D510A4EF9AC2"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0014.png",
+      "mimeType": "image/png",
+      "size": 47181,
+      "sha256": "ACD93B063689FCAB53EC7F95BCDE4BB4E99DC4693FD1C699332883D6F6064A48"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0015.png",
+      "mimeType": "image/png",
+      "size": 63695,
+      "sha256": "B0CB9E5A435EE0CD61D6AE3ACCA497634A5030D5013EFC5C44F1E3F51139E3F9"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0016.png",
+      "mimeType": "image/png",
+      "size": 79303,
+      "sha256": "717E830DB214564AD7B346DD354DA2744AAB4209157A193430A52D6D328F22F5"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0017.png",
+      "mimeType": "image/png",
+      "size": 55617,
+      "sha256": "437D9DBD93C29A297886AE6E623A9BCE58A1D5A59D9427FE70E10B8975AEC4B0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_lance_0018.png",
+      "mimeType": "image/png",
+      "size": 106580,
+      "sha256": "86D2335BF0E1D4D1EC4D627F1BD1D8950AF0A35450523A22AE0BD70EA4842DDD"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0001.png",
+      "mimeType": "image/png",
+      "size": 39123,
+      "sha256": "0BA23F4CD1134B1D9D3B58E9C04C645BBBBBEEABEF3CD04B5535BE472BF20FB6"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0002.png",
+      "mimeType": "image/png",
+      "size": 33714,
+      "sha256": "39285F5533BC034CF2C40BB5C400B1993440C14E3984B2F5A0F8F2B397052CDF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0003.png",
+      "mimeType": "image/png",
+      "size": 43891,
+      "sha256": "5C91A09E3ECEB031C64B61E5F28DE6FFE561DEF7523B89FBBA421A2FD65D94A1"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0004.png",
+      "mimeType": "image/png",
+      "size": 38793,
+      "sha256": "2D2FA64E6735E7250F70540E52391254E267519C396DF47FDC05049B1E684551"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0005.png",
+      "mimeType": "image/png",
+      "size": 47471,
+      "sha256": "FE5C28AE42851DE70369E76309ABFC2246F3D44B6F5F413A1AB89ECD9BCA2701"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0006.png",
+      "mimeType": "image/png",
+      "size": 39934,
+      "sha256": "4258326610B11A26432A4AB556EEEED13E21FDF9452AE7CD2DBCCE294C0C6788"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0007.png",
+      "mimeType": "image/png",
+      "size": 57801,
+      "sha256": "B52A4A0C3B6AE6D83814A98818ACC007B3E6B9463D175A24A4C7DBCF57050A93"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0008.png",
+      "mimeType": "image/png",
+      "size": 54309,
+      "sha256": "F4ABF80AB06129BEE23C924A38839654F575AA1628AE51831DD4467B275227DF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0009.png",
+      "mimeType": "image/png",
+      "size": 41851,
+      "sha256": "BDEB1FD030C21E02C10FAB9152C7AD4EB4E30F47369DD108189B43882B9E2032"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0010.png",
+      "mimeType": "image/png",
+      "size": 57997,
+      "sha256": "043AD24348A6EF93541F291813C3FDE056972072FBA207D5CCC51D89A7A4743F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0011.png",
+      "mimeType": "image/png",
+      "size": 57235,
+      "sha256": "C19613D5A3BCAAD11F7B1870AA8A2427AF72B6AB8D6AD0F36A9959DDD1FB80CF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0012.png",
+      "mimeType": "image/png",
+      "size": 64691,
+      "sha256": "495BEFD57F4108DCACF1A4B89C68404D6DB4F3F64D1A61A678A857DEC24BA7B8"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0003.png",
+      "mimeType": "image/png",
+      "size": 40735,
+      "sha256": "BD1435CE92BA235FCB6C0392B9E11E3EE7EF64D3B42243230825432C0C976969"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0005.png",
+      "mimeType": "image/png",
+      "size": 47808,
+      "sha256": "58EF613B7ED027ACB6EF8023E53B3011402F8370DC887BC58ACE5917B582A049"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0006.png",
+      "mimeType": "image/png",
+      "size": 45202,
+      "sha256": "FC6ABE0E6E4A4A6B468FA4DACEF40669DE8790C04E64EBC28615C2A03CDB5229"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0007.png",
+      "mimeType": "image/png",
+      "size": 47030,
+      "sha256": "3F7A2919F089C0F349F9E8D100F6CECC798AB8D73B309E1739BF1EFF4A0E8143"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0008.png",
+      "mimeType": "image/png",
+      "size": 51685,
+      "sha256": "F3B4F88D527734C15CCFA1074CF4E0662CF3E7E5C5DC88FE1DED43A8272B35FF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0009.png",
+      "mimeType": "image/png",
+      "size": 41287,
+      "sha256": "DEF2CDAC12D547828DEF18A043F63AAF037BB1FA5C4C6D5FA08EA63305B11558"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0010.png",
+      "mimeType": "image/png",
+      "size": 51740,
+      "sha256": "7C9B8C4762517CD50D05E96B233E077C788809D00C759EA751DBDE4416FC11C3"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0011.png",
+      "mimeType": "image/png",
+      "size": 55469,
+      "sha256": "D702156D741633D7C4C289AF20C3F32E4C46BACFA96B1EEDC8B4CF83FA0B0A17"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0012.png",
+      "mimeType": "image/png",
+      "size": 59083,
+      "sha256": "D6EB4005F73B14398EE280A53B48C326FF0557C55F2AC59835DD4F3AE12CDB2E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0013.png",
+      "mimeType": "image/png",
+      "size": 63464,
+      "sha256": "4C99FF68524A4755175936DDF5B7A63725A0D37C15A976D8BFB62F72A4C60950"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0014.png",
+      "mimeType": "image/png",
+      "size": 73983,
+      "sha256": "EEF01C5B0C97A8CC838ADD87D1F29F0B8508D546E6A127B053C9B1DC08DACE49"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0015.png",
+      "mimeType": "image/png",
+      "size": 41536,
+      "sha256": "5E39396E6E815A233B337CA8F79DA401CA62C567396DCA70983A364265441A7D"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0016.png",
+      "mimeType": "image/png",
+      "size": 81805,
+      "sha256": "BFCC2A566C842DECCFD524F7BEBF79CBBC3F257E1AEEFC674F7C5C7A25622193"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0017.png",
+      "mimeType": "image/png",
+      "size": 70568,
+      "sha256": "7B781C4B77AC60A549050F3A2137DD613E81785706F2F0C6D74630D91EF7A5CE"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0018.png",
+      "mimeType": "image/png",
+      "size": 72925,
+      "sha256": "233115ADE6207BEF2A8ACB5B389B4124C58D6D868CB737997294E8500511BEA0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0019.png",
+      "mimeType": "image/png",
+      "size": 77704,
+      "sha256": "54447B6CD519E66A1C76712147AE31C0AF6010F7426A66437859095396D7DD4F"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0020.png",
+      "mimeType": "image/png",
+      "size": 94308,
+      "sha256": "C061247DC0189649529CDB1D4046D2DB2C24A9D8DF43604FED089A8AD0F97521"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0021.png",
+      "mimeType": "image/png",
+      "size": 76802,
+      "sha256": "5224B4A076F853B41ECA8853C7D8F5E364E0A0B41E59F403B7C9E527271E4E57"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0022.png",
+      "mimeType": "image/png",
+      "size": 59860,
+      "sha256": "782D8991AA135F8D2A78592877FA851EDA00C548D54C4814AA15E36AC38ABBB0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0023.png",
+      "mimeType": "image/png",
+      "size": 38316,
+      "sha256": "158CCA88729A62094476D9560391AD57558766AF7130A42B33138DE21DD3604B"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0024.png",
+      "mimeType": "image/png",
+      "size": 56369,
+      "sha256": "57D9F971A504E5E0E4C8EBDE3D1326D78FEE0AB39E772745157D27B84E9960DD"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0025.png",
+      "mimeType": "image/png",
+      "size": 46532,
+      "sha256": "0A94779A4D2C67170372A4060914D28D0A3161C83482870DAFC5F59644FCF199"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_sword_0026.png",
+      "mimeType": "image/png",
+      "size": 101071,
+      "sha256": "C8711F38ACFB9DC38A1B1F15B6427FE5786A9B03A34312215F942A71061E494A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/rerun_wpn_aglina.png",
+      "mimeType": "image/png",
+      "size": 252128,
+      "sha256": "58F71AAB89F4073F87323D4F01D2171B1226F000316C1DD3B8C6102A700FF8EF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/rerun_wpn_tangtang.png",
+      "mimeType": "image/png",
+      "size": 245500,
+      "sha256": "2D334AC31EC99033A9103629D651FC897344718450229AE82FE0A074391B3A9E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/rerun_wpn_yvonne.png",
+      "mimeType": "image/png",
+      "size": 251449,
+      "sha256": "5254E3EAE5F392DC3C6971E1E07C368FE54D99C3C25A86E21E477B1E944EF629"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_1_6_1.png",
+      "mimeType": "image/png",
+      "size": 249492,
+      "sha256": "B85C482BD110B522409CDA706B472046E2A28E7781C22F0EC32F23817DBBCCB4"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_1_7_1.png",
+      "mimeType": "image/png",
+      "size": 250785,
+      "sha256": "A1521D1AE3C94FB5F116E9E8EF2CC0D5BE73E3AE7BEDE104A8606EEE57DC8CA3"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_constant_1.png",
+      "mimeType": "image/png",
+      "size": 252057,
+      "sha256": "45A53420B173B272993CA49EFC2A334F785E0972FF335117A69D62C3D0E0EBF6"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_constant_2.png",
+      "mimeType": "image/png",
+      "size": 255883,
+      "sha256": "6A5B033BBA51234EF82C22CEE86D7ED885649EC65C9C7379AE5C24FF89E08E3C"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_constant_3.png",
+      "mimeType": "image/png",
+      "size": 247721,
+      "sha256": "A8CE92CB87DFE65730987297B1008D12A0A02E5FF4A147B3EFF39F5B8911B623"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_constant_4.png",
+      "mimeType": "image/png",
+      "size": 252750,
+      "sha256": "9707B1E810A549CF04D573174B3103FA4D36C6A6BF9DF475D2DFD8FDEB15FB2E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weaponbox_constant_5.png",
+      "mimeType": "image/png",
+      "size": 254865,
+      "sha256": "258DCF485E14BDEA1313126376A2BA4D6D1F72BA0D44549B994F7AE79B87FB63"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_0_1.png",
+      "mimeType": "image/png",
+      "size": 249496,
+      "sha256": "FBA90B326D7DC247CE222545AD24E43D1A285BA7D473B0219BE4AB358A5E1FA0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_0_2.png",
+      "mimeType": "image/png",
+      "size": 251449,
+      "sha256": "5254E3EAE5F392DC3C6971E1E07C368FE54D99C3C25A86E21E477B1E944EF629"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_0_3.png",
+      "mimeType": "image/png",
+      "size": 252128,
+      "sha256": "58F71AAB89F4073F87323D4F01D2171B1226F000316C1DD3B8C6102A700FF8EF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_1_1.png",
+      "mimeType": "image/png",
+      "size": 245500,
+      "sha256": "2D334AC31EC99033A9103629D651FC897344718450229AE82FE0A074391B3A9E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_1_2.png",
+      "mimeType": "image/png",
+      "size": 246216,
+      "sha256": "962986DDA101397B2F132A534F62444449D0C80731165F87C2999009E2CCC728"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_2_1.png",
+      "mimeType": "image/png",
+      "size": 251506,
+      "sha256": "8E06305C9C0B7D8186993DC526371169C9DD1097D842F53BC3A196A98DF725A4"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_2_2.png",
+      "mimeType": "image/png",
+      "size": 249496,
+      "sha256": "FBA90B326D7DC247CE222545AD24E43D1A285BA7D473B0219BE4AB358A5E1FA0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_2_3.png",
+      "mimeType": "image/png",
+      "size": 252128,
+      "sha256": "58F71AAB89F4073F87323D4F01D2171B1226F000316C1DD3B8C6102A700FF8EF"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_3_1.png",
+      "mimeType": "image/png",
+      "size": 252411,
+      "sha256": "EF2D24BEFCFC58FF2DF4DDBBC4AD3E24B90496BA878E645EE605E60DE25EBA16"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_3_2.png",
+      "mimeType": "image/png",
+      "size": 243917,
+      "sha256": "5942CDE9604D15E8946D628103BB32235ED9DB8507C1AFBBAF4FD6BCD78EEB14"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_4_1.png",
+      "mimeType": "image/png",
+      "size": 253567,
+      "sha256": "3E423E2F048F2A12D4D053F9DE3622130FE4CF6C5976F4D595119AA944CBF4AB"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_4_2.png",
+      "mimeType": "image/png",
+      "size": 250017,
+      "sha256": "D63316B537D9E99A37C1377045B55C07DCACD9314D49CE0F8DD6FBB8A10B2DE6"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/weponbox_1_5_1.png",
+      "mimeType": "image/png",
+      "size": 248853,
+      "sha256": "48BBF23EE440C699F44BD08D41E5A23145370453077959C008BCCAF0A8CABE54"
+    }
+  ]
+}

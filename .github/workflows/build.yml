@@ -16,7 +16,7 @@ jobs:
         build:
           - name: EndField_Gacha_App_Linux
             platform: linux/amd64
-            os: ubuntu-latest
+            os: ubuntu-24.04
 
           - name: EndField_Gacha_App_Windows_x64.exe
             platform: windows/amd64
@@ -56,7 +56,7 @@ jobs:
           build-platform: ${{ matrix.build.platform }}
           package: false
           disable-release: true
-          go-version: '1.26'
+          go-version: '1.27'
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v6

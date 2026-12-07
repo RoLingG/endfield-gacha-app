@@ -1,0 +1,350 @@
+[
+  {
+    "id": "rerun_wpn_aglina",
+    "type": "weapon",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "飘行申领",
+      "en-us": "Floaty Traveler Issue",
+      "ja-jp": "漂遊・申請",
+      "ko-kr": "표류 신청",
+      "zh-tw": "飄行申領",
+      "ru-ru": "Поставка «Парящий путник»"
+    },
+    "up6Id": "wpn_funnel_0011",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/rerun_wpn_aglina.png"
+    }
+  },
+  {
+    "id": "rerun_wpn_tangtang",
+    "type": "weapon",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "细枝申领",
+      "en-us": "Tender Sprig Issue"
+    },
+    "up6Id": "wpn_pistol_0011",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/rerun_wpn_tangtang.png"
+    }
+  },
+  {
+    "id": "rerun_wpn_yvonne",
+    "type": "weapon",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "点绘申领",
+      "en-us": "Tag Artist Issue"
+    },
+    "up6Id": "wpn_pistol_0010",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/rerun_wpn_yvonne.png"
+    }
+  },
+  {
+    "id": "weaponbox_1_6_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "篆玉申领",
+      "en-us": "Seal of Jade Issue",
+      "ja-jp": "玉書・申請",
+      "ko-kr": "전옥 신청",
+      "zh-tw": "篆玉申領",
+      "ru-ru": "Поставка «Нефритовая печать»"
+    },
+    "up6Id": "wpn_claym_0018",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_1_6_1.png"
+    }
+  },
+  {
+    "id": "weaponbox_1_6_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "月映申领",
+      "en-us": "Moongleam Issue",
+      "ja-jp": "月映・申請",
+      "ko-kr": "월영 신청",
+      "zh-tw": "月映申領",
+      "ru-ru": "Поставка «Лунное сияние»"
+    },
+    "up6Id": "wpn_sword_0025",
+    "assets": {
+      "poolImage": null
+    }
+  },
+  {
+    "id": "weaponbox_1_7_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "恣游申领",
+      "en-us": "Casual Roamer Issue",
+      "ja-jp": "巡旅・申請",
+      "ko-kr": "유영 신청",
+      "zh-tw": "恣遊申領",
+      "ru-ru": "Поставка «Простой странник»"
+    },
+    "up6Id": "wpn_lance_0017",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_1_7_1.png"
+    }
+  },
+  {
+    "id": "weaponbox_constant_1",
+    "type": "weapon",
+    "poolType": "constant",
+    "poolName": {
+      "zh-cn": "坚冰申领",
+      "en-us": "Solid Ice Issue",
+      "ja-jp": "堅氷・申請",
+      "ko-kr": "결빙 신청",
+      "zh-tw": "堅冰申領",
+      "ru-ru": "Поставка «Крепкий лед»"
+    },
+    "up6Id": "wpn_claym_0013",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_constant_1.png"
+    }
+  },
+  {
+    "id": "weaponbox_constant_2",
+    "type": "weapon",
+    "poolType": "constant",
+    "poolName": {
+      "zh-cn": "星声申领",
+      "en-us": "Cosmic Voice Issue",
+      "ja-jp": "星声・申請",
+      "ko-kr": "성음 신청",
+      "zh-tw": "星聲申領",
+      "ru-ru": "Поставка «Космический голос»"
+    },
+    "up6Id": "wpn_funnel_0013",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_constant_2.png"
+    }
+  },
+  {
+    "id": "weaponbox_constant_3",
+    "type": "weapon",
+    "poolType": "constant",
+    "poolName": {
+      "zh-cn": "远途申领",
+      "en-us": "Far Expedition Issue",
+      "ja-jp": "遠路・申請",
+      "ko-kr": "원정 신청",
+      "zh-tw": "遠途申領",
+      "ru-ru": "Поставка «Дальняя экспедиция»"
+    },
+    "up6Id": "wpn_sword_0016",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_constant_3.png"
+    }
+  },
+  {
+    "id": "weaponbox_constant_4",
+    "type": "weapon",
+    "poolType": "constant",
+    "poolName": {
+      "zh-cn": "崇山申领",
+      "en-us": "Rising Mount Issue",
+      "ja-jp": "山岳・申請",
+      "ko-kr": "숭산 신청",
+      "zh-tw": "崇山申領",
+      "ru-ru": "Поставка «Высокий пик»"
+    },
+    "up6Id": "wpn_lance_0012",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_constant_4.png"
+    }
+  },
+  {
+    "id": "weaponbox_constant_5",
+    "type": "weapon",
+    "poolType": "constant",
+    "poolName": {
+      "zh-cn": "雷鸣申领",
+      "en-us": "Thunderous Peal Issue",
+      "ja-jp": "雷光・申請",
+      "ko-kr": "뇌명 신청",
+      "zh-tw": "雷鳴申領",
+      "ru-ru": "Поставка «Громовой раскат»"
+    },
+    "up6Id": "wpn_claym_0007",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weaponbox_constant_5.png"
+    }
+  },
+  {
+    "id": "weponbox_1_0_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "熔铸申领",
+      "en-us": "Smelting Forge Issue"
+    },
+    "up6Id": "wpn_sword_0006",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_0_1.png"
+    }
+  },
+  {
+    "id": "weponbox_1_0_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "绘涂申领",
+      "en-us": "Graffiti Issue"
+    },
+    "up6Id": "wpn_pistol_0010",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_0_2.png"
+    }
+  },
+  {
+    "id": "weponbox_1_0_3",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "迅行申领",
+      "en-us": "Express Delivery Issue"
+    },
+    "up6Id": "wpn_funnel_0011",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_0_3.png"
+    }
+  },
+  {
+    "id": "weponbox_1_1_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "新芽申领",
+      "en-us": "Budding Anew Issue"
+    },
+    "up6Id": "wpn_pistol_0011",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_1_1.png"
+    }
+  },
+  {
+    "id": "weponbox_1_1_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "绯珀申领",
+      "en-us": "Scarlet Pearl Issue"
+    },
+    "up6Id": "wpn_sword_0022",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_1_2.png"
+    }
+  },
+  {
+    "id": "weponbox_1_2_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "行舟申领",
+      "en-us": "Drifting Raft Issue"
+    },
+    "up6Id": "wpn_funnel_0015",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_2_1.png"
+    }
+  },
+  {
+    "id": "weponbox_1_2_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "熔灼申领",
+      "en-us": "Smelting Fire Issue"
+    },
+    "up6Id": "wpn_sword_0006",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_2_2.png"
+    }
+  },
+  {
+    "id": "weponbox_1_2_3",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "疾行申领",
+      "en-us": "Swift Walker Issue"
+    },
+    "up6Id": "wpn_funnel_0011",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_2_3.png"
+    }
+  },
+  {
+    "id": "weponbox_1_3_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "绛结申领",
+      "en-us": "Scarlet Knot Issue"
+    },
+    "up6Id": "wpn_claym_0017",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_3_1.png"
+    }
+  },
+  {
+    "id": "weponbox_1_3_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "染赤申领",
+      "en-us": "Crimson Hued Issue"
+    },
+    "up6Id": "wpn_lance_0015",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_3_2.png"
+    }
+  },
+  {
+    "id": "weponbox_1_4_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "军列申领",
+      "en-us": "Military Grade Issue"
+    },
+    "up6Id": "wpn_funnel_0016",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_4_1.png"
+    }
+  },
+  {
+    "id": "weponbox_1_4_2",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "明曜申领",
+      "en-us": "Bedazzled Issue"
+    },
+    "up6Id": "wpn_lance_0014",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_4_2.png"
+    }
+  },
+  {
+    "id": "weponbox_1_5_1",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "幽寒申领",
+      "en-us": "Deep Cold Issue"
+    },
+    "up6Id": "wpn_funnel_0019",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/weponbox_1_5_1.png"
+    }
+  }
+]

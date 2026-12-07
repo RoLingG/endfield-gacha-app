@@ -1,0 +1,296 @@
+@keyframes app-snackbar-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+  }
+}
+
+@keyframes app-snackbar-out {
+  from {
+    opacity: 1;
+    translate: 0;
+  }
+  to {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 200%;
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stripe-move {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes glowCycle {
+  0%,
+  100% {
+    box-shadow: 0 0 3px rgba(255, 87, 34, 0.6), 0 0 5px rgba(255, 235, 59, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 3px rgba(255, 235, 59, 0.6), 0 0 8px rgba(255, 87, 34, 0.8);
+  }
+}
+
+@keyframes statsChartFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes historySlideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+@keyframes historySlideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+@keyframes historySlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes historySlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialogPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.glow-up-new {
+  animation: glowCycle 3s ease-in-out infinite;
+}
+
+/* === Whole-Page Tab Stage & Directional Transitions === */
+.tab-stage {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+.tab-page-pane {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tab-slide-forward-leave-active,
+.tab-slide-backward-leave-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.12s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.12s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.tab-slide-forward-enter-active,
+.tab-slide-backward-enter-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Forward (left -> right tab): leave left, enter from right */
+.tab-slide-forward-leave-to {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.tab-slide-forward-enter-from {
+  opacity: 0;
+  transform: translateX(26px);
+}
+
+/* Backward (right -> left tab): leave right, enter from left */
+.tab-slide-backward-leave-to {
+  opacity: 0;
+  transform: translateX(22px);
+}
+
+.tab-slide-backward-enter-from {
+  opacity: 0;
+  transform: translateX(-26px);
+}
+
+/* === Pool Banner Internal Crossfade-Slide === */
+.pool-banner-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner-swap-forward-enter-active,
+.banner-swap-backward-enter-active {
+  will-change: transform, opacity;
+  z-index: 2;
+  transition:
+    opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.banner-swap-forward-leave-active,
+.banner-swap-backward-leave-active {
+  will-change: transform, opacity;
+  z-index: 1;
+  pointer-events: none;
+  transition:
+    opacity 0.18s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.banner-swap-forward-enter-from {
+  opacity: 0;
+  transform: translateX(22px);
+}
+
+.banner-swap-forward-leave-to {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+.banner-swap-backward-enter-from {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.banner-swap-backward-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+/* === Pool Selector Active Label Crisp Swap === */
+.pool-label-swap-enter-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pool-label-swap-leave-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in;
+}
+
+.pool-label-swap-enter-from {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.pool-label-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab-slide-forward-leave-active,
+  .tab-slide-forward-enter-active,
+  .tab-slide-backward-leave-active,
+  .tab-slide-backward-enter-active,
+  .banner-swap-forward-enter-active,
+  .banner-swap-forward-leave-active,
+  .banner-swap-backward-enter-active,
+  .banner-swap-backward-leave-active,
+  .pool-label-swap-enter-active,
+  .pool-label-swap-leave-active {
+    transition-duration: 0.01ms !important;
+  }
+
+  .tab-slide-forward-leave-to,
+  .tab-slide-forward-enter-from,
+  .tab-slide-backward-leave-to,
+  .tab-slide-backward-enter-from,
+  .banner-swap-forward-enter-from,
+  .banner-swap-forward-leave-to,
+  .banner-swap-backward-enter-from,
+  .banner-swap-backward-leave-to,
+  .pool-label-swap-enter-from,
+  .pool-label-swap-leave-to {
+    transform: none !important;
+  }
+}

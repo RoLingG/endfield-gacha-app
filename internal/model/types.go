@@ -60,6 +60,8 @@ type EndFieldGachaResponse struct {
 }
 
 type EndFieldWeaponInfo struct {
+	Kind        string `json:"kind,omitempty"`
+	NameText    string `json:"nameText,omitempty"`
 	PoolID      string `json:"poolId"`
 	PoolName    string `json:"poolName"`
 	PoolVersion int    `json:"poolVersion,omitempty"` // 池的期数，用于区分同名复刻池的不同期
@@ -77,9 +79,12 @@ func (w EndFieldWeaponInfo) GetGachaTime() string { return w.GachaTs }
 func (w EndFieldWeaponInfo) GetPoolName() string  { return w.PoolName }
 func (w EndFieldWeaponInfo) GetPoolVersion() int  { return w.PoolVersion }
 
-// IsStale 复刻池的记录必须带期数，其余池本就无此字段
+// IsStale 复刻池的记录必须带期数；同时兼容旧版落盘时被丢弃 kind/nameText 的武器赠礼记录（weaponId 为空且 rarity 为 0）
 func (w EndFieldWeaponInfo) IsStale() bool {
-	return isRerunPool(w.PoolID) && w.PoolVersion == 0
+	if isRerunPool(w.PoolID) && w.PoolVersion == 0 {
+		return true
+	}
+	return w.WeaponID == "" && w.Kind == "" && w.Rarity == 0
 }
 
 type EndFieldWeaponData struct {
@@ -192,8 +197,12 @@ type PoolContentResponse struct {
 			PoolGachaType string `json:"pool_gacha_type"`
 			PoolName      string `json:"pool_name"`
 			PoolType      string `json:"pool_type"`
+			VersionNum    string `json:"version_num"`
 			Up6Name       string `json:"up6_name"`
 			Up6Image      string `json:"up6_image"`
+			Up6Avatar     string `json:"up6_avatar"`
+			Up6Banner     string `json:"up6_banner"`
+			RotateImage   string `json:"rotate_image"`
 			// LinkCharPoolName 武器池关联的角色池名称，武器池响应中才有值。
 			// 用于从角色池反推武器池 ID 时校验两者确实配对。
 			LinkCharPoolName string `json:"link_char_pool_name"`
@@ -214,6 +223,8 @@ type PoolConfig struct {
 	Up6Name     string `json:"up6Name"`
 	Up6CharID   string `json:"up6CharId,omitempty"`
 	Up6WeaponID string `json:"up6WeaponId,omitempty"`
+	Up6Image    string `json:"up6Image,omitempty"`
+	Up6Banner   string `json:"up6Banner,omitempty"`
 	GachaType   string `json:"gachaType"`
 	LastUpdate  string `json:"lastUpdate"`
 }

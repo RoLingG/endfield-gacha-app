@@ -28,6 +28,13 @@ func charDisplayName(c model.EndFieldCharInfo) string {
 	return c.CharName
 }
 
+func weaponDisplayName(w model.EndFieldWeaponInfo) string {
+	if w.NameText != "" {
+		return w.NameText
+	}
+	return w.WeaponName
+}
+
 func SaveToCSV(filePath string, chars []model.EndFieldCharInfo, weapons []model.EndFieldWeaponInfo) error {
 	f, err := os.Create(filePath)
 	if err != nil {
@@ -82,7 +89,7 @@ func SaveToCSV(filePath string, chars []model.EndFieldCharInfo, weapons []model.
 			row := []string{
 				formatTimestamp(weapon.GachaTs),
 				weapon.WeaponID,
-				weapon.WeaponName,
+				weaponDisplayName(weapon),
 				weapon.WeaponType,
 				fmt.Sprintf("%d", weapon.Rarity),
 				weapon.PoolName,

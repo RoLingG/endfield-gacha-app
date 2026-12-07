@@ -1,0 +1,35 @@
+/* Global design tokens & game-scoped themes */
+:root {
+  --ef-yellow: #fffa00;
+  --ef-black: #191919;
+  --ef-dark-grey: #222;
+  --ef-white: #ffffff;
+  --ef-grey: #444444;
+  --ef-chip-border: #ff5722;
+  --ef-chip-text: #ff5722;
+  --ef-chip-bg: rgba(255, 87, 34, 0.1);
+
+  --ef-accent: #fffa00;
+  --ef-text-strong: #cccccc;
+  --ef-text-muted: #666;
+  --ef-divider: #333;
+  --ef-empty: #444;
+
+  /* Rarity accent colors */
+  --rarity-6: #ff5722;
+  --rarity-5: #ffca28;
+  --rarity-4: #9c27b0;
+  --rarity-3: #4fc3f7;
+}
+
+/* Reserved token scope for Phase 2 Arknights game view */
+body[data-game='arknights'] {
+  --ef-yellow: #22bbff;
+  --ef-accent: #22bbff;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: ease-in-out;
+}

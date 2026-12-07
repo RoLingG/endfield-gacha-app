@@ -1,0 +1,2702 @@
+[
+  {
+    "id": "chr_0002_endminm",
+    "type": "character",
+    "md5": "bf32d11ce71874e62c2bc58d053e4bec",
+    "name": {
+      "zh-cn": "管理员",
+      "en-us": "Endministrator",
+      "ja-jp": "管理人",
+      "ko-kr": "관리자",
+      "zh-tw": "管理員",
+      "ru-ru": "Эндминистратор"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0002_endminm.png",
+      "cover": "endfield/images/character/cover/chr_0002_endminm.png",
+      "illustration": "endfield/images/character/illustration/chr_0002_endminm.png"
+    },
+    "skills": [
+      {
+        "id": "585d6316588e27e90aa8f3d9440ebded",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "毁伤序列",
+          "en-us": "Destructive Sequence",
+          "ja-jp": "破壊配列",
+          "ko-kr": "훼손 시퀀스",
+          "zh-tw": "毀傷序列",
+          "ru-ru": "Разрушительный такт"
+        },
+        "icon": "endfield/images/character/skills/585d6316588e27e90aa8f3d9440ebded.png"
+      },
+      {
+        "id": "df032eaf9d6c1bd767fbcc9c4dab90f1",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "构成序列",
+          "en-us": "Constructive Sequence",
+          "ja-jp": "構成配列",
+          "ko-kr": "구성 시퀀스",
+          "zh-tw": "構成序列",
+          "ru-ru": "Созидательный такт"
+        },
+        "icon": "endfield/images/character/skills/df032eaf9d6c1bd767fbcc9c4dab90f1.png"
+      },
+      {
+        "id": "7cb4ba88c4640be8e23f3de946a53d5c",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "锁闭序列",
+          "en-us": "Sealing Sequence",
+          "ja-jp": "封印配列",
+          "ko-kr": "봉인 시퀀스",
+          "zh-tw": "鎖閉序列",
+          "ru-ru": "Запирающий такт"
+        },
+        "icon": "endfield/images/character/skills/7cb4ba88c4640be8e23f3de946a53d5c.png"
+      },
+      {
+        "id": "f39ba86af12eab60112c7a0636b4fe12",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "轰击序列",
+          "en-us": "Bombardment Sequence",
+          "ja-jp": "攻撃配列",
+          "ko-kr": "폭격 시퀀스",
+          "zh-tw": "轟擊序列",
+          "ru-ru": "Бомбардирующий такт"
+        },
+        "icon": "endfield/images/character/skills/f39ba86af12eab60112c7a0636b4fe12.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0003_endminf",
+    "type": "character",
+    "md5": "db6d086bf664455a86eedf67d9439953",
+    "name": {
+      "zh-cn": "管理员",
+      "en-us": "Endministrator",
+      "ja-jp": "管理人",
+      "ko-kr": "관리자",
+      "zh-tw": "管理員",
+      "ru-ru": "Эндминистратор"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0003_endminf.png",
+      "cover": "endfield/images/character/cover/chr_0003_endminf.png",
+      "illustration": "endfield/images/character/illustration/chr_0003_endminf.png"
+    },
+    "skills": [
+      {
+        "id": "4d0a265144641a2305e13dfab4e58804",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "毁伤序列",
+          "en-us": "Destructive Sequence",
+          "ja-jp": "破壊配列",
+          "ko-kr": "훼손 시퀀스",
+          "zh-tw": "毀傷序列",
+          "ru-ru": "Разрушительный такт"
+        },
+        "icon": "endfield/images/character/skills/4d0a265144641a2305e13dfab4e58804.png"
+      },
+      {
+        "id": "158d9d2e94684269595bcd9afcb9e11e",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "构成序列",
+          "en-us": "Constructive Sequence",
+          "ja-jp": "構成配列",
+          "ko-kr": "구성 시퀀스",
+          "zh-tw": "構成序列",
+          "ru-ru": "Созидательный такт"
+        },
+        "icon": "endfield/images/character/skills/158d9d2e94684269595bcd9afcb9e11e.png"
+      },
+      {
+        "id": "22a08aeb0a12f95ca3618796fffd9809",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "锁闭序列",
+          "en-us": "Sealing Sequence",
+          "ja-jp": "封印配列",
+          "ko-kr": "봉인 시퀀스",
+          "zh-tw": "鎖閉序列",
+          "ru-ru": "Запирающий такт"
+        },
+        "icon": "endfield/images/character/skills/22a08aeb0a12f95ca3618796fffd9809.png"
+      },
+      {
+        "id": "b5457621458eaaebd41d7dc1e927e1b7",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "轰击序列",
+          "en-us": "Bombardment Sequence",
+          "ja-jp": "攻撃配列",
+          "ko-kr": "폭격 시퀀스",
+          "zh-tw": "轟擊序列",
+          "ru-ru": "Бомбардирующий такт"
+        },
+        "icon": "endfield/images/character/skills/b5457621458eaaebd41d7dc1e927e1b7.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0004_pelica",
+    "type": "character",
+    "md5": "c4cf7541c23c93f991e2e464ee18bb18",
+    "name": {
+      "zh-cn": "佩丽卡",
+      "en-us": "Perlica",
+      "ja-jp": "ペリカ",
+      "ko-kr": "펠리카",
+      "zh-tw": "佩麗卡",
+      "ru-ru": "Перлика"
+    },
+    "rarity": 5,
+    "profession": "profession_caster",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0004_pelica.png",
+      "cover": "endfield/images/character/cover/chr_0004_pelica.png",
+      "illustration": "endfield/images/character/illustration/chr_0004_pelica.png"
+    },
+    "skills": [
+      {
+        "id": "5bcb587d98299ae6eac0f261273629e5",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "协议α·突破",
+          "en-us": "Protocol α: Breach",
+          "ja-jp": "協約α：突破",
+          "ko-kr": "프로토콜α · 돌파",
+          "zh-tw": "協議α·突破",
+          "ru-ru": "Протокол α: прорыв"
+        },
+        "icon": "endfield/images/character/skills/5bcb587d98299ae6eac0f261273629e5.png"
+      },
+      {
+        "id": "286e7001b2057e650f64f0e391223954",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "协议ω·雷击",
+          "en-us": "Protocol ω: Strike",
+          "ja-jp": "協約ω：雷撃",
+          "ko-kr": "프로토콜ω · 뇌격",
+          "zh-tw": "協議ω·雷擊",
+          "ru-ru": "Протокол ω: удар"
+        },
+        "icon": "endfield/images/character/skills/286e7001b2057e650f64f0e391223954.png"
+      },
+      {
+        "id": "f49d5d010be4480e353521654e215a11",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "即时协议·闪链",
+          "en-us": "Instant Protocol: Chain",
+          "ja-jp": "即時協約：閃光鎖",
+          "ko-kr": "실시간 프로토콜 · 연쇄 섬광",
+          "zh-tw": "即時協議·閃鏈",
+          "ru-ru": "Мгновенный протокол: цепь"
+        },
+        "icon": "endfield/images/character/skills/f49d5d010be4480e353521654e215a11.png"
+      },
+      {
+        "id": "b616572f709440d13664fcc2d28a70eb",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "协议ε·70.41κ",
+          "en-us": "Protocol ε: 70.41K",
+          "ja-jp": "協約ε：70.41κ",
+          "ko-kr": "프로토콜ε · 70.41κ",
+          "zh-tw": "協議ε·70.41κ",
+          "ru-ru": "Протокол ε: 70.41K"
+        },
+        "icon": "endfield/images/character/skills/b616572f709440d13664fcc2d28a70eb.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0005_chen",
+    "type": "character",
+    "md5": "ad1607a2d5a203b1e95762ff0d911bcd",
+    "name": {
+      "zh-cn": "陈千语",
+      "en-us": "Chen Qianyu",
+      "ja-jp": "チェン・センユー",
+      "ko-kr": "진천우",
+      "zh-tw": "陳千語",
+      "ru-ru": "Чэнь Цяньюй"
+    },
+    "rarity": 5,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0005_chen.png",
+      "cover": "endfield/images/character/cover/chr_0005_chen.png",
+      "illustration": "endfield/images/character/illustration/chr_0005_chen.png"
+    },
+    "skills": [
+      {
+        "id": "418e4d8a0893f9b78f80f09a1830afdf",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "破飞霞",
+          "en-us": "Soaring Break",
+          "ja-jp": "飛霞破り",
+          "ko-kr": "파비하",
+          "zh-tw": "破飛霞",
+          "ru-ru": "Головокружительный прорыв"
+        },
+        "icon": "endfield/images/character/skills/418e4d8a0893f9b78f80f09a1830afdf.png"
+      },
+      {
+        "id": "41583c2833e1375a854b010471d7ded3",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "归穹宇",
+          "en-us": "Ascending Strike",
+          "ja-jp": "蒼穹返し",
+          "ko-kr": "귀궁우",
+          "zh-tw": "歸穹宇",
+          "ru-ru": "Восходящий удар"
+        },
+        "icon": "endfield/images/character/skills/41583c2833e1375a854b010471d7ded3.png"
+      },
+      {
+        "id": "fb85e0419523563d546cf91fc62dc45b",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "见天河",
+          "en-us": "Soar to the Stars",
+          "ja-jp": "天河昇",
+          "ko-kr": "견천하",
+          "zh-tw": "見天河",
+          "ru-ru": "К звездам"
+        },
+        "icon": "endfield/images/character/skills/fb85e0419523563d546cf91fc62dc45b.png"
+      },
+      {
+        "id": "d6a30d0c43c7499c35ce1941b131780a",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "冽风霜",
+          "en-us": "Blade Gale",
+          "ja-jp": "凍風斬り",
+          "ko-kr": "예풍상",
+          "zh-tw": "冽風霜",
+          "ru-ru": "Ураган клинков"
+        },
+        "icon": "endfield/images/character/skills/d6a30d0c43c7499c35ce1941b131780a.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0006_wolfgd",
+    "type": "character",
+    "md5": "26e3cc73ac23deb8f6a875038d2243ff",
+    "name": {
+      "zh-cn": "狼卫",
+      "en-us": "Wulfgard",
+      "ja-jp": "ウルフガード",
+      "ko-kr": "울프가드",
+      "zh-tw": "狼衛",
+      "ru-ru": "Вулфгард"
+    },
+    "rarity": 5,
+    "profession": "profession_caster",
+    "property": "char_property_fire",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0006_wolfgd.png",
+      "cover": "endfield/images/character/cover/chr_0006_wolfgd.png",
+      "illustration": "endfield/images/character/illustration/chr_0006_wolfgd.png"
+    },
+    "skills": [
+      {
+        "id": "2548d91cd37ee2a6dc90a57e30321e59",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "多重连射",
+          "en-us": "Rapid Fire Akimbo",
+          "ja-jp": "多重連射",
+          "ko-kr": "다중 연사",
+          "zh-tw": "多重連射",
+          "ru-ru": "Чудеса скорострельности"
+        },
+        "icon": "endfield/images/character/skills/2548d91cd37ee2a6dc90a57e30321e59.png"
+      },
+      {
+        "id": "198c3e43c56836698b70bebbc3c69511",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "灼热弹痕",
+          "en-us": "Thermite Tracers",
+          "ja-jp": "灼熱の弾痕",
+          "ko-kr": "탄흔의 열기",
+          "zh-tw": "灼熱彈痕",
+          "ru-ru": "Обжигающий след"
+        },
+        "icon": "endfield/images/character/skills/198c3e43c56836698b70bebbc3c69511.png"
+      },
+      {
+        "id": "6076e76a11350e18e746bb8b04a5a2a4",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "爆裂手雷·β型",
+          "en-us": "Frag Grenade·β",
+          "ja-jp": "フラググレネード・β",
+          "ko-kr": "폭렬 수류탄 · β형",
+          "zh-tw": "爆裂手榴彈·β型",
+          "ru-ru": "Осколочная граната β"
+        },
+        "icon": "endfield/images/character/skills/6076e76a11350e18e746bb8b04a5a2a4.png"
+      },
+      {
+        "id": "976fe54c0eb2937015ee117140763bfe",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "狼之怒",
+          "en-us": "Wolven Fury",
+          "ja-jp": "狼の怒り",
+          "ko-kr": "늑대의 분노",
+          "zh-tw": "狼之怒",
+          "ru-ru": "Волчья ярость"
+        },
+        "icon": "endfield/images/character/skills/976fe54c0eb2937015ee117140763bfe.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0007_ikut",
+    "type": "character",
+    "md5": "00ff4c582aeeafc237695f81e36969b4",
+    "name": {
+      "zh-cn": "弧光",
+      "en-us": "Arclight",
+      "ja-jp": "アークライト",
+      "ko-kr": "아크라이트",
+      "zh-tw": "弧光",
+      "ru-ru": "Арклайт"
+    },
+    "rarity": 5,
+    "profession": "profession_vanguard",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0007_ikut.png",
+      "cover": "endfield/images/character/cover/chr_0007_ikut.png",
+      "illustration": "endfield/images/character/illustration/chr_0007_ikut.png"
+    },
+    "skills": [
+      {
+        "id": "2e3b9eb2c40e84d627c3b0295ab9cad9",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "循迹逐猎",
+          "en-us": "Seek and Hunt",
+          "ja-jp": "追跡捕獲",
+          "ko-kr": "추적 사냥",
+          "zh-tw": "循跡逐獵",
+          "ru-ru": "Найти и уничтожить"
+        },
+        "icon": "endfield/images/character/skills/2e3b9eb2c40e84d627c3b0295ab9cad9.png"
+      },
+      {
+        "id": "e11f2f0e8cd68d67fce73f3a6afa2712",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "疾风迅雷",
+          "en-us": "Tempestuous Arc",
+          "ja-jp": "疾風迅雷",
+          "ko-kr": "질풍 섬광",
+          "zh-tw": "疾風迅雷",
+          "ru-ru": "Строптивая дуга"
+        },
+        "icon": "endfield/images/character/skills/e11f2f0e8cd68d67fce73f3a6afa2712.png"
+      },
+      {
+        "id": "97b929e5cccfa3fd8c7d51fa2a383120",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "鸣雷",
+          "en-us": "Peal of Thunder",
+          "ja-jp": "雷鳴",
+          "ko-kr": "천둥의 울림",
+          "zh-tw": "鳴雷",
+          "ru-ru": "Раскат грома"
+        },
+        "icon": "endfield/images/character/skills/97b929e5cccfa3fd8c7d51fa2a383120.png"
+      },
+      {
+        "id": "4d7941b34dbbfa8493168a95b3ef9293",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "轰雷掣电",
+          "en-us": "Exploding Blitz",
+          "ja-jp": "轟雷裂電",
+          "ko-kr": "천둥번개",
+          "zh-tw": "轟雷掣電",
+          "ru-ru": "Взрывной блиц"
+        },
+        "icon": "endfield/images/character/skills/4d7941b34dbbfa8493168a95b3ef9293.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0009_azrila",
+    "type": "character",
+    "md5": "ce97268e7469e004a3e7a81e4b09a025",
+    "name": {
+      "zh-cn": "余烬",
+      "en-us": "Ember",
+      "ja-jp": "エンバー",
+      "ko-kr": "엠버",
+      "zh-tw": "餘燼",
+      "ru-ru": "Эмбер"
+    },
+    "rarity": 6,
+    "profession": "profession_defender",
+    "property": "char_property_fire",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0009_azrila.png",
+      "cover": "endfield/images/character/cover/chr_0009_azrila.png",
+      "illustration": "endfield/images/character/illustration/chr_0009_azrila.png"
+    },
+    "skills": [
+      {
+        "id": "de3865f07f8b6fc870c13272bcd96aba",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "陷阵剑术",
+          "en-us": "Sword Art of Assault",
+          "ja-jp": "突陣の剣技",
+          "ko-kr": "돌진 검술",
+          "zh-tw": "陷陣劍術",
+          "ru-ru": "Гнев мастера мечей"
+        },
+        "icon": "endfield/images/character/skills/de3865f07f8b6fc870c13272bcd96aba.png"
+      },
+      {
+        "id": "4c72af23f69262eb45eb5e138e974328",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "进军",
+          "en-us": "Forward March",
+          "ja-jp": "出征",
+          "ko-kr": "진군",
+          "zh-tw": "進軍",
+          "ru-ru": "Шагом марш"
+        },
+        "icon": "endfield/images/character/skills/4c72af23f69262eb45eb5e138e974328.png"
+      },
+      {
+        "id": "f8fb961b68a6e9d2a07fa6ac56cca8a3",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "前线援护",
+          "en-us": "Frontline Support",
+          "ja-jp": "前線支援",
+          "ko-kr": "전선에서의 지원",
+          "zh-tw": "前線援護",
+          "ru-ru": "Поддержка на передовой"
+        },
+        "icon": "endfield/images/character/skills/f8fb961b68a6e9d2a07fa6ac56cca8a3.png"
+      },
+      {
+        "id": "3802b082179103ad7fcbd95415a1df38",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "重燃誓约",
+          "en-us": "Re-Ignited Oath",
+          "ja-jp": "誓約の炎",
+          "ko-kr": "다시 불타오르는 맹세",
+          "zh-tw": "重燃誓約",
+          "ru-ru": "Воскрешенная клятва"
+        },
+        "icon": "endfield/images/character/skills/3802b082179103ad7fcbd95415a1df38.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0011_seraph",
+    "type": "character",
+    "md5": "3839d35948216cc09368cd62167c7368",
+    "name": {
+      "zh-cn": "赛希",
+      "en-us": "Xaihi",
+      "ja-jp": "ザイヒ",
+      "ko-kr": "자이히",
+      "zh-tw": "賽希",
+      "ru-ru": "Сайхи"
+    },
+    "rarity": 5,
+    "profession": "profession_supporter",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0011_seraph.png",
+      "cover": "endfield/images/character/cover/chr_0011_seraph.png",
+      "illustration": "endfield/images/character/illustration/chr_0011_seraph.png"
+    },
+    "skills": [
+      {
+        "id": "59c33146250667cd6f515cb7c269dd2a",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "冷却",
+          "en-us": "Cooldown",
+          "ja-jp": "クールダウン",
+          "ko-kr": "쿨타임",
+          "zh-tw": "冷卻",
+          "ru-ru": "Перезарядка"
+        },
+        "icon": "endfield/images/character/skills/59c33146250667cd6f515cb7c269dd2a.png"
+      },
+      {
+        "id": "05eae3c5f15e64ea065ca3b8a8b5670a",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "分布式拒绝服务",
+          "en-us": "Distributed DoS",
+          "ja-jp": "DDoS",
+          "ko-kr": "디도스",
+          "zh-tw": "分散式阻斷服務",
+          "ru-ru": "DDoS-атака"
+        },
+        "icon": "endfield/images/character/skills/05eae3c5f15e64ea065ca3b8a8b5670a.png"
+      },
+      {
+        "id": "9b989356364917cab939c6deba48f67c",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "压力测试",
+          "en-us": "Stress Testing",
+          "ja-jp": "ストレステスト",
+          "ko-kr": "스트레스 테스트",
+          "zh-tw": "壓力測試",
+          "ru-ru": "Стресс-тест"
+        },
+        "icon": "endfield/images/character/skills/9b989356364917cab939c6deba48f67c.png"
+      },
+      {
+        "id": "3a3a6c9dac031eaea4d730bb56b7a5bd",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "栈溢出",
+          "en-us": "Stack Overflow",
+          "ja-jp": "スタックオーバーフロー",
+          "ko-kr": "스택 오버플로",
+          "zh-tw": "堆疊溢位",
+          "ru-ru": "Переполнение стека"
+        },
+        "icon": "endfield/images/character/skills/3a3a6c9dac031eaea4d730bb56b7a5bd.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0012_avywen",
+    "type": "character",
+    "md5": "e7b91cae9108d01f550922498747a45e",
+    "name": {
+      "zh-cn": "艾维文娜",
+      "en-us": "Avywenna",
+      "ja-jp": "アイビーエナ",
+      "ko-kr": "아비웨나",
+      "zh-tw": "艾維文娜",
+      "ru-ru": "Авивенна"
+    },
+    "rarity": 5,
+    "profession": "profession_assault",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0012_avywen.png",
+      "cover": "endfield/images/character/cover/chr_0012_avywen.png",
+      "illustration": "endfield/images/character/illustration/chr_0012_avywen.png"
+    },
+    "skills": [
+      {
+        "id": "a32c3f07cc26de185049024438ff565b",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "雷枪·疾袭",
+          "en-us": "Thunderlance: Blitz",
+          "ja-jp": "雷槍・迅撃",
+          "ko-kr": "썬더랜스 · 신속 공격",
+          "zh-tw": "雷槍·疾襲",
+          "ru-ru": "Громокопье: блиц"
+        },
+        "icon": "endfield/images/character/skills/a32c3f07cc26de185049024438ff565b.png"
+      },
+      {
+        "id": "9223851e5b616c8a1f4407c02cdecd22",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "雷枪·截回",
+          "en-us": "Thunderlance: Interdiction",
+          "ja-jp": "雷槍・逆襲",
+          "ko-kr": "썬더랜스 · 가로채기",
+          "zh-tw": "雷槍·截回",
+          "ru-ru": "Громокопье: пресечение"
+        },
+        "icon": "endfield/images/character/skills/9223851e5b616c8a1f4407c02cdecd22.png"
+      },
+      {
+        "id": "852bfa7e80f6e049ff9349be75f2929b",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "雷枪·掣击",
+          "en-us": "Thunderlance: Strike",
+          "ja-jp": "雷槍・閃撃",
+          "ko-kr": "썬더랜스 · 번개 타격",
+          "zh-tw": "雷槍·掣擊",
+          "ru-ru": "Громокопье: удар"
+        },
+        "icon": "endfield/images/character/skills/852bfa7e80f6e049ff9349be75f2929b.png"
+      },
+      {
+        "id": "93abca3046d7054c80f3686ac9c3c640",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "雷枪·决颤",
+          "en-us": "Thunderlance: Final Shock",
+          "ja-jp": "雷槍・決震",
+          "ko-kr": "썬더랜스 · 결전의 떨림",
+          "zh-tw": "雷槍·決顫",
+          "ru-ru": "Громокопье: заключительный шок"
+        },
+        "icon": "endfield/images/character/skills/93abca3046d7054c80f3686ac9c3c640.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0013_aglina",
+    "type": "character",
+    "md5": "0295282ff895bd1b7242d137da99dc94",
+    "name": {
+      "zh-cn": "洁尔佩塔",
+      "en-us": "Gilberta",
+      "ja-jp": "ギルベルタ",
+      "ko-kr": "질베르타",
+      "zh-tw": "潔爾佩塔",
+      "ru-ru": "Гилберта"
+    },
+    "rarity": 6,
+    "profession": "profession_supporter",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0013_aglina.png",
+      "cover": "endfield/images/character/cover/chr_0013_aglina.png",
+      "illustration": "endfield/images/character/illustration/chr_0013_aglina.png"
+    },
+    "skills": [
+      {
+        "id": "4b61747d3cabda59a2caa14e59837820",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "秘杖·束能技艺",
+          "en-us": "Arcane Staff: Beam Cohesion Arts",
+          "ja-jp": "秘杖・エネルギー束縛",
+          "ko-kr": "아케인 스태프 · 에너지 제어 기술",
+          "zh-tw": "秘杖·束能技藝",
+          "ru-ru": "Чудотворный посох: искусства когезии лучей"
+        },
+        "icon": "endfield/images/character/skills/4b61747d3cabda59a2caa14e59837820.png"
+      },
+      {
+        "id": "6b57863d03c8c028455d07a3fad0cb60",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "秘杖·引力模式",
+          "en-us": "Arcane Staff: Gravity Mode",
+          "ja-jp": "秘杖・引力モード",
+          "ko-kr": "아케인 스태프 · 중력 모드",
+          "zh-tw": "秘杖·引力模式",
+          "ru-ru": "Чудотворный посох: гравитационный режим"
+        },
+        "icon": "endfield/images/character/skills/6b57863d03c8c028455d07a3fad0cb60.png"
+      },
+      {
+        "id": "2460942248ea8093adc76ca1c0569bc7",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "秘杖·矩阵位移",
+          "en-us": "Arcane Staff: Matrix Displacement",
+          "ja-jp": "秘杖・マトリックス転移",
+          "ko-kr": "아케인 스태프 · 매트릭스 이동",
+          "zh-tw": "秘杖·矩陣位移",
+          "ru-ru": "Чудотворный посох: матрица смещения"
+        },
+        "icon": "endfield/images/character/skills/2460942248ea8093adc76ca1c0569bc7.png"
+      },
+      {
+        "id": "6d045102ba1ea889361af657c6164164",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "秘杖·重力场",
+          "en-us": "Arcane Staff: Gravity Field",
+          "ja-jp": "秘杖・重力場",
+          "ko-kr": "아케인 스태프 · 중력장",
+          "zh-tw": "秘杖·重力場",
+          "ru-ru": "Чудотворный посох: гравитационное поле"
+        },
+        "icon": "endfield/images/character/skills/6d045102ba1ea889361af657c6164164.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0014_aurora",
+    "type": "character",
+    "md5": "06ba43ff26befc881fd106eaa5ef1b81",
+    "name": {
+      "zh-cn": "昼雪",
+      "en-us": "Snowshine",
+      "ja-jp": "スノーシャイン",
+      "ko-kr": "스노우샤인",
+      "zh-tw": "晝雪",
+      "ru-ru": "Светоснежка"
+    },
+    "rarity": 5,
+    "profession": "profession_defender",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0014_aurora.png",
+      "cover": "endfield/images/character/cover/chr_0014_aurora.png",
+      "illustration": "endfield/images/character/illustration/chr_0014_aurora.png"
+    },
+    "skills": [
+      {
+        "id": "0b911fbc68d12fed35866d8c2938171f",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "失温猛击",
+          "en-us": "Hypothermic Assault",
+          "ja-jp": "極低温猛撃",
+          "ko-kr": "저체온 강타",
+          "zh-tw": "失溫猛擊",
+          "ru-ru": "Гипотермический натиск"
+        },
+        "icon": "endfield/images/character/skills/0b911fbc68d12fed35866d8c2938171f.png"
+      },
+      {
+        "id": "989a9ded833366184b85fb34f9d647f4",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "饱和性防御",
+          "en-us": "Saturated Defense",
+          "ja-jp": "限界防御",
+          "ko-kr": "포화성 방어",
+          "zh-tw": "飽和性防禦",
+          "ru-ru": "Сосредоточенная защита"
+        },
+        "icon": "endfield/images/character/skills/989a9ded833366184b85fb34f9d647f4.png"
+      },
+      {
+        "id": "a141dba473f57dcbc049f6219226e862",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "极地救援",
+          "en-us": "Polar Rescue",
+          "ja-jp": "極地救援",
+          "ko-kr": "극지 구조",
+          "zh-tw": "極地救援",
+          "ru-ru": "Спасение в снегах"
+        },
+        "icon": "endfield/images/character/skills/a141dba473f57dcbc049f6219226e862.png"
+      },
+      {
+        "id": "f63df3d48f7be190da5c2d4f0ad97114",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "凛冽寒霜",
+          "en-us": "Frigid Snowfield",
+          "ja-jp": "凍てつく寒霜",
+          "ko-kr": "살얼음 추위",
+          "zh-tw": "凜冽寒霜",
+          "ru-ru": "Стылое снежное поле"
+        },
+        "icon": "endfield/images/character/skills/f63df3d48f7be190da5c2d4f0ad97114.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0015_lifeng",
+    "type": "character",
+    "md5": "d00440e32deaec195361d4fe6b011cda",
+    "name": {
+      "zh-cn": "黎风",
+      "en-us": "Lifeng",
+      "ja-jp": "リーフォン",
+      "ko-kr": "여풍",
+      "zh-tw": "黎風",
+      "ru-ru": "Лифэн"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0015_lifeng.png",
+      "cover": "endfield/images/character/cover/chr_0015_lifeng.png",
+      "illustration": "endfield/images/character/illustration/chr_0015_lifeng.png"
+    },
+    "skills": [
+      {
+        "id": "8fddbb5522d1364a43209813291d277f",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "摧破",
+          "en-us": "Ruination",
+          "ja-jp": "摧破",
+          "ko-kr": "업보 파괴",
+          "zh-tw": "摧破",
+          "ru-ru": "Полное разрушение"
+        },
+        "icon": "endfield/images/character/skills/8fddbb5522d1364a43209813291d277f.png"
+      },
+      {
+        "id": "77c9e9250f6d02ca231bae7a96d86742",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "荡浊身",
+          "en-us": "Turbid Avatar",
+          "ja-jp": "浄化身",
+          "ko-kr": "신체 정화",
+          "zh-tw": "蕩濁身",
+          "ru-ru": "Аватар помутнения"
+        },
+        "icon": "endfield/images/character/skills/77c9e9250f6d02ca231bae7a96d86742.png"
+      },
+      {
+        "id": "05ba1421bc94c1cc3c997061670c3fb4",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "忿怒相",
+          "en-us": "Aspect of Wrath",
+          "ja-jp": "忿怒形",
+          "ko-kr": "분노의 형상",
+          "zh-tw": "忿怒相",
+          "ru-ru": "Аспект гнева"
+        },
+        "icon": "endfield/images/character/skills/05ba1421bc94c1cc3c997061670c3fb4.png"
+      },
+      {
+        "id": "0ba2076e0c9e94ee7b8074b4c92af0df",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "不动心",
+          "en-us": "Heart of the Unmoving",
+          "ja-jp": "不動心",
+          "ko-kr": "움직이지 않는 마음",
+          "zh-tw": "不動心",
+          "ru-ru": "Сердце непоколебимости"
+        },
+        "icon": "endfield/images/character/skills/0ba2076e0c9e94ee7b8074b4c92af0df.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0016_laevat",
+    "type": "character",
+    "md5": "0b199a0eaae5a9b37a5d3c990b6c8bca",
+    "name": {
+      "zh-cn": "莱万汀",
+      "en-us": "Laevatain",
+      "ja-jp": "レーヴァテイン",
+      "ko-kr": "레바테인",
+      "zh-tw": "萊萬汀",
+      "ru-ru": "Лэватейн"
+    },
+    "rarity": 6,
+    "profession": "profession_assault",
+    "property": "char_property_fire",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0016_laevat.png",
+      "cover": "endfield/images/character/cover/chr_0016_laevat.png",
+      "illustration": "endfield/images/character/illustration/chr_0016_laevat.png"
+    },
+    "skills": [
+      {
+        "id": "b2c072b0b15f8157f0b11da1c955de74",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "燃烬",
+          "en-us": "Flaming Cinders",
+          "ja-jp": "残り火",
+          "ko-kr": "재",
+          "zh-tw": "燃燼",
+          "ru-ru": "Пылающие угли"
+        },
+        "icon": "endfield/images/character/skills/b2c072b0b15f8157f0b11da1c955de74.png"
+      },
+      {
+        "id": "3299d991a0f8417c245adc2997263ae6",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "焚灭",
+          "en-us": "Smouldering Fire",
+          "ja-jp": "焼滅",
+          "ko-kr": "불타오르는 화염",
+          "zh-tw": "焚滅",
+          "ru-ru": "Тлеющий огонь"
+        },
+        "icon": "endfield/images/character/skills/3299d991a0f8417c245adc2997263ae6.png"
+      },
+      {
+        "id": "166d38ccfe9f7486047e9721e7d6adde",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "沸腾",
+          "en-us": "Seethe",
+          "ja-jp": "烈火",
+          "ko-kr": "열화",
+          "zh-tw": "沸騰",
+          "ru-ru": "Кипение"
+        },
+        "icon": "endfield/images/character/skills/166d38ccfe9f7486047e9721e7d6adde.png"
+      },
+      {
+        "id": "ff40dad4b22b95c4a2a765bd6b4f2d8e",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "黄昏",
+          "en-us": "Twilight",
+          "ja-jp": "ラグナロク",
+          "ko-kr": "황혼",
+          "zh-tw": "黃昏",
+          "ru-ru": "Сумерки"
+        },
+        "icon": "endfield/images/character/skills/ff40dad4b22b95c4a2a765bd6b4f2d8e.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0017_yvonne",
+    "type": "character",
+    "md5": "05047b063867199b953b30ac8df9a853",
+    "name": {
+      "zh-cn": "伊冯",
+      "en-us": "Yvonne",
+      "ja-jp": "イヴォンヌ",
+      "ko-kr": "이본",
+      "zh-tw": "伊馮",
+      "ru-ru": "Ивонна"
+    },
+    "rarity": 6,
+    "profession": "profession_assault",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0017_yvonne.png",
+      "cover": "endfield/images/character/cover/chr_0017_yvonne.png",
+      "illustration": "endfield/images/character/illustration/chr_0017_yvonne.png"
+    },
+    "skills": [
+      {
+        "id": "4306de3203fb26e363496b319cf74092",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "雀跃扳机",
+          "en-us": "Exuberant Trigger",
+          "ja-jp": "超絶トリガー",
+          "ko-kr": "점프 트리거",
+          "zh-tw": "雀躍扳機",
+          "ru-ru": "Бойкая стрельба"
+        },
+        "icon": "endfield/images/character/skills/4306de3203fb26e363496b319cf74092.png"
+      },
+      {
+        "id": "af9dfbbc7cdbfc7c661d65e5de49fa4b",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "冰冰弹·β型",
+          "en-us": "Brr-Brr-Bomb β",
+          "ja-jp": "ひえひえビーム・β型",
+          "ko-kr": "얼음 폭탄 · β형",
+          "zh-tw": "冰冰彈·β型",
+          "ru-ru": "Брр-брр-бомба β"
+        },
+        "icon": "endfield/images/character/skills/af9dfbbc7cdbfc7c661d65e5de49fa4b.png"
+      },
+      {
+        "id": "a6f79d99f103e6da0eb478f922fb979e",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "速冻仔·υ37",
+          "en-us": "Flashfreezer υ37",
+          "ja-jp": "アイスちゃん・υ37",
+          "ko-kr": "꽁꽁이 · υ37",
+          "zh-tw": "速凍仔·υ37",
+          "ru-ru": "Скорозамораживатель υ37"
+        },
+        "icon": "endfield/images/character/skills/a6f79d99f103e6da0eb478f922fb979e.png"
+      },
+      {
+        "id": "fe670a39d488d71e1aa1ff4f0c263ab1",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "冷冻射手",
+          "en-us": "Cryoblasting Pistolier",
+          "ja-jp": "アイスシューター",
+          "ko-kr": "아이스 슈터",
+          "zh-tw": "冷凍射手",
+          "ru-ru": "Криовзрывной стрелок"
+        },
+        "icon": "endfield/images/character/skills/fe670a39d488d71e1aa1ff4f0c263ab1.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0018_dapan",
+    "type": "character",
+    "md5": "55ab3b3d98fa76a045347d29da1abbca",
+    "name": {
+      "zh-cn": "大潘",
+      "en-us": "Da Pan",
+      "ja-jp": "ダパン",
+      "ko-kr": "판",
+      "zh-tw": "大潘",
+      "ru-ru": "Да Пан"
+    },
+    "rarity": 5,
+    "profession": "profession_assault",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0018_dapan.png",
+      "cover": "endfield/images/character/cover/chr_0018_dapan.png",
+      "illustration": "endfield/images/character/illustration/chr_0018_dapan.png"
+    },
+    "skills": [
+      {
+        "id": "b26f3cc291540cc7510e16d1a3c16d6b",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "滚刀切！",
+          "en-us": "ROLLING CUT!",
+          "ja-jp": "乱切り！",
+          "ko-kr": "돌려가며 썰기!",
+          "zh-tw": "滾刀切！",
+          "ru-ru": "ЧИК — И ГОТОВО!"
+        },
+        "icon": "endfield/images/character/skills/b26f3cc291540cc7510e16d1a3c16d6b.png"
+      },
+      {
+        "id": "a8464594aeaaecc68c62842b5b73f180",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "颠勺！",
+          "en-us": "FLIP DA WOK!",
+          "ja-jp": "鍋振り！",
+          "ko-kr": "뒤집어 주지!",
+          "zh-tw": "翻鍋！",
+          "ru-ru": "ВОТ ТАК ВОК!"
+        },
+        "icon": "endfield/images/character/skills/a8464594aeaaecc68c62842b5b73f180.png"
+      },
+      {
+        "id": "c170410e4d2f19b1bd1bd75c7ebcf8c7",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "加料！",
+          "en-us": "MORE SPICE!",
+          "ja-jp": "調味料！",
+          "ko-kr": "조미료 뿌리기!",
+          "zh-tw": "加料！",
+          "ru-ru": "МАЛОВАТО БУДЕТ!"
+        },
+        "icon": "endfield/images/character/skills/c170410e4d2f19b1bd1bd75c7ebcf8c7.png"
+      },
+      {
+        "id": "ed9d75f5de77e5f5648eca0184cdb94c",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "切丝入锅！",
+          "en-us": "CHOP 'N DUNK!",
+          "ja-jp": "具材投入！",
+          "ko-kr": "채 썰어 웍에 넣기!",
+          "zh-tw": "切絲入鍋！",
+          "ru-ru": "КРОШУ, КРУШУ!"
+        },
+        "icon": "endfield/images/character/skills/ed9d75f5de77e5f5648eca0184cdb94c.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0019_karin",
+    "type": "character",
+    "md5": "a0591d65311b190e7d5e09faa0ed1cdd",
+    "name": {
+      "zh-cn": "秋栗",
+      "en-us": "Akekuri",
+      "ja-jp": "アケクリ",
+      "ko-kr": "아케쿠리",
+      "zh-tw": "秋栗",
+      "ru-ru": "Акэкури"
+    },
+    "rarity": 4,
+    "profession": "profession_vanguard",
+    "property": "char_property_fire",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0019_karin.png",
+      "cover": "endfield/images/character/cover/chr_0019_karin.png",
+      "illustration": "endfield/images/character/illustration/chr_0019_karin.png"
+    },
+    "skills": [
+      {
+        "id": "08a5381dcb8c2ba1a99f7a2b3bde4062",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "进取剑锋",
+          "en-us": "Sword of Aspiration",
+          "ja-jp": "切磋琢磨",
+          "ko-kr": "진취의 검날",
+          "zh-tw": "進取劍鋒",
+          "ru-ru": "Меч стремления"
+        },
+        "icon": "endfield/images/character/skills/08a5381dcb8c2ba1a99f7a2b3bde4062.png"
+      },
+      {
+        "id": "2407197665e3f04bc97202f14a699a3e",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "热情迸发",
+          "en-us": "Burst of Passion",
+          "ja-jp": "ほとばしる情熱",
+          "ko-kr": "열정 분출",
+          "zh-tw": "熱情迸發",
+          "ru-ru": "Порыв страсти"
+        },
+        "icon": "endfield/images/character/skills/2407197665e3f04bc97202f14a699a3e.png"
+      },
+      {
+        "id": "e9d1a6d458c93d78ccd6c3d31cd41ca1",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "快闪冲击",
+          "en-us": "Flash and Dash",
+          "ja-jp": "突撃一閃",
+          "ko-kr": "섬광 돌진",
+          "zh-tw": "快閃衝擊",
+          "ru-ru": "Вспышка и рывок"
+        },
+        "icon": "endfield/images/character/skills/e9d1a6d458c93d78ccd6c3d31cd41ca1.png"
+      },
+      {
+        "id": "705337bf3cd331a535f8d948d6b798e9",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "小队，集结！",
+          "en-us": "SQUAD! ON ME!",
+          "ja-jp": "全員、集合！",
+          "ko-kr": "소대, 집합!",
+          "zh-tw": "小隊，集結！",
+          "ru-ru": "ОТРЯД, ЗА МНОЙ!"
+        },
+        "icon": "endfield/images/character/skills/705337bf3cd331a535f8d948d6b798e9.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0020_meurs",
+    "type": "character",
+    "md5": "e6c2a3e9f0b1917eb0b1fe29a4b94b3d",
+    "name": {
+      "zh-cn": "卡契尔",
+      "en-us": "Catcher",
+      "ja-jp": "キャッチャー",
+      "ko-kr": "카치르",
+      "zh-tw": "卡契爾",
+      "ru-ru": "Кэтчер"
+    },
+    "rarity": 4,
+    "profession": "profession_defender",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0020_meurs.png",
+      "cover": "endfield/images/character/cover/chr_0020_meurs.png",
+      "illustration": "endfield/images/character/illustration/chr_0020_meurs.png"
+    },
+    "skills": [
+      {
+        "id": "492623fb505f551feb131ebc21e5fe3b",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "基础战术",
+          "en-us": "Basic Tactics",
+          "ja-jp": "基礎戦術",
+          "ko-kr": "기초 전술",
+          "zh-tw": "基礎戰術",
+          "ru-ru": "Базовая тактика"
+        },
+        "icon": "endfield/images/character/skills/492623fb505f551feb131ebc21e5fe3b.png"
+      },
+      {
+        "id": "ae6f2c3347e9b741f6ae7371aa70183a",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "刚性阻击",
+          "en-us": "Rigid Interdiction",
+          "ja-jp": "強制ブロック",
+          "ko-kr": "강력한 저지",
+          "zh-tw": "剛性阻擊",
+          "ru-ru": "Жесткий запрет"
+        },
+        "icon": "endfield/images/character/skills/ae6f2c3347e9b741f6ae7371aa70183a.png"
+      },
+      {
+        "id": "536131a4b1969225a7200f45f18cbef5",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "即时压制",
+          "en-us": "Timely Suppression",
+          "ja-jp": "即時制圧",
+          "ko-kr": "실시간 억제",
+          "zh-tw": "即時壓制",
+          "ru-ru": "Своевременное подавление"
+        },
+        "icon": "endfield/images/character/skills/536131a4b1969225a7200f45f18cbef5.png"
+      },
+      {
+        "id": "2f22b543adb0f02a2ae6adaf94414b19",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "教科书式猛攻",
+          "en-us": "Textbook Assault",
+          "ja-jp": "教科書通り",
+          "ko-kr": "교과서적인 맹공",
+          "zh-tw": "教科書式猛攻",
+          "ru-ru": "Образцовый штурм"
+        },
+        "icon": "endfield/images/character/skills/2f22b543adb0f02a2ae6adaf94414b19.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0021_whiten",
+    "type": "character",
+    "md5": "50515754ef6085bb6a8ddc21ab18a825",
+    "name": {
+      "zh-cn": "埃特拉",
+      "en-us": "Estella",
+      "ja-jp": "エステーラ",
+      "ko-kr": "에스텔라",
+      "zh-tw": "埃特拉",
+      "ru-ru": "Эстелла"
+    },
+    "rarity": 4,
+    "profession": "profession_guard",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0021_whiten.png",
+      "cover": "endfield/images/character/cover/chr_0021_whiten.png",
+      "illustration": "endfield/images/character/illustration/chr_0021_whiten.png"
+    },
+    "skills": [
+      {
+        "id": "4633c05f585f98ef73943d2cf93659ca",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "噪点",
+          "en-us": "Audio Noise",
+          "ja-jp": "ノイズ",
+          "ko-kr": "노이즈",
+          "zh-tw": "噪點",
+          "ru-ru": "Звуковые помехи"
+        },
+        "icon": "endfield/images/character/skills/4633c05f585f98ef73943d2cf93659ca.png"
+      },
+      {
+        "id": "c99cb3e84246f53a9f025dcbe0e43159",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "凝声",
+          "en-us": "Onomatopoeia",
+          "ja-jp": "オノマトペ",
+          "ko-kr": "서스테인",
+          "zh-tw": "凝聲",
+          "ru-ru": "Звукоподражание"
+        },
+        "icon": "endfield/images/character/skills/c99cb3e84246f53a9f025dcbe0e43159.png"
+      },
+      {
+        "id": "9b13b486d8e2250be15aeb8e751c82b6",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "失真",
+          "en-us": "Distortion",
+          "ja-jp": "ディストーション",
+          "ko-kr": "디스토션",
+          "zh-tw": "失真",
+          "ru-ru": "Искажение"
+        },
+        "icon": "endfield/images/character/skills/9b13b486d8e2250be15aeb8e751c82b6.png"
+      },
+      {
+        "id": "9c8b5d7df6aac4ecb495f892979bb7b3",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "震音",
+          "en-us": "Tremolo",
+          "ja-jp": "トレモロ",
+          "ko-kr": "트레몰로",
+          "zh-tw": "震音",
+          "ru-ru": "Тремоло"
+        },
+        "icon": "endfield/images/character/skills/9c8b5d7df6aac4ecb495f892979bb7b3.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0022_bounda",
+    "type": "character",
+    "md5": "bcb564ed05eb0912d4b0f86d1e193c9f",
+    "name": {
+      "zh-cn": "萤石",
+      "en-us": "Fluorite",
+      "ja-jp": "フローライト",
+      "ko-kr": "플루라이트",
+      "zh-tw": "螢石",
+      "ru-ru": "Флюорит"
+    },
+    "rarity": 4,
+    "profession": "profession_caster",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0022_bounda.png",
+      "cover": "endfield/images/character/cover/chr_0022_bounda.png",
+      "illustration": "endfield/images/character/illustration/chr_0022_bounda.png"
+    },
+    "skills": [
+      {
+        "id": "1b0c4204ac2bf9c7aeef1e631fe3c280",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "独门射击法",
+          "en-us": "Signature Gun Kata",
+          "ja-jp": "自己流射撃法",
+          "ko-kr": "독자적인 사격술",
+          "zh-tw": "獨門射擊法",
+          "ru-ru": "Мастер ган-ката"
+        },
+        "icon": "endfield/images/character/skills/1b0c4204ac2bf9c7aeef1e631fe3c280.png"
+      },
+      {
+        "id": "6c9c7e48de94424967500de2f22dbd6a",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "小惊喜",
+          "en-us": "Tiny Surprise",
+          "ja-jp": "ちょっとイタズラ",
+          "ko-kr": "서프라이즈?",
+          "zh-tw": "小驚喜",
+          "ru-ru": "Крошечный сюрприз"
+        },
+        "icon": "endfield/images/character/skills/6c9c7e48de94424967500de2f22dbd6a.png"
+      },
+      {
+        "id": "eaa2ba83a129098ff6a9c9a101684414",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "免费赠礼",
+          "en-us": "Free Giveaway",
+          "ja-jp": "特別サービス",
+          "ko-kr": "특별 보너스",
+          "zh-tw": "免費贈禮",
+          "ru-ru": "Приятный бонус"
+        },
+        "icon": "endfield/images/character/skills/eaa2ba83a129098ff6a9c9a101684414.png"
+      },
+      {
+        "id": "8896e8838e36a58e3e26585199a9c9da",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "巅峰闹剧",
+          "en-us": "Apex Prankster",
+          "ja-jp": "つまんない茶番",
+          "ko-kr": "난장판으로 만들어주지",
+          "zh-tw": "巔峰鬧劇",
+          "ru-ru": "Апогей юмора"
+        },
+        "icon": "endfield/images/character/skills/8896e8838e36a58e3e26585199a9c9da.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0023_antal",
+    "type": "character",
+    "md5": "1b441436fd73326614cfcd14c640e068",
+    "name": {
+      "zh-cn": "安塔尔",
+      "en-us": "Antal",
+      "ja-jp": "アンタル",
+      "ko-kr": "안탈",
+      "zh-tw": "安塔爾",
+      "ru-ru": "Антал"
+    },
+    "rarity": 4,
+    "profession": "profession_supporter",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0023_antal.png",
+      "cover": "endfield/images/character/cover/chr_0023_antal.png",
+      "illustration": "endfield/images/character/illustration/chr_0023_antal.png"
+    },
+    "skills": [
+      {
+        "id": "c386c9e9f367d8b91e63982ef73bab8f",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "交换电流",
+          "en-us": "Exchange Current",
+          "ja-jp": "交換電流",
+          "ko-kr": "교환 전류",
+          "zh-tw": "交換電流",
+          "ru-ru": "Обменный ток"
+        },
+        "icon": "endfield/images/character/skills/c386c9e9f367d8b91e63982ef73bab8f.png"
+      },
+      {
+        "id": "468ed7cbb35c3d0185ab5a8a1047486e",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "指定研究对象",
+          "en-us": "Specified Research Subject",
+          "ja-jp": "指定研究対象",
+          "ko-kr": "지정 연구 대상",
+          "zh-tw": "指定研究對象",
+          "ru-ru": "Особый объект исследования"
+        },
+        "icon": "endfield/images/character/skills/468ed7cbb35c3d0185ab5a8a1047486e.png"
+      },
+      {
+        "id": "8f575b059d36758d56753416dbf7c756",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "磁暴试验场",
+          "en-us": "EMP Test Site",
+          "ja-jp": "磁気嵐実験場",
+          "ko-kr": "자기 폭풍 실험장",
+          "zh-tw": "磁暴實驗場",
+          "ru-ru": "Испытание ЭМИ"
+        },
+        "icon": "endfield/images/character/skills/8f575b059d36758d56753416dbf7c756.png"
+      },
+      {
+        "id": "5f9ba45d5f953c3739ba0930a360148b",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "超频时刻",
+          "en-us": "Overclocked Moment",
+          "ja-jp": "リミッター、解除",
+          "ko-kr": "오버클록 타임",
+          "zh-tw": "超頻時刻",
+          "ru-ru": "Момент разгона"
+        },
+        "icon": "endfield/images/character/skills/5f9ba45d5f953c3739ba0930a360148b.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0024_deepfin",
+    "type": "character",
+    "md5": "7e6df1575604cc5872590f22af757e40",
+    "name": {
+      "zh-cn": "阿列什",
+      "en-us": "Alesh",
+      "ja-jp": "アレッシュ",
+      "ko-kr": "알레쉬",
+      "zh-tw": "阿列什",
+      "ru-ru": "Алеш"
+    },
+    "rarity": 5,
+    "profession": "profession_vanguard",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0024_deepfin.png",
+      "cover": "endfield/images/character/cover/chr_0024_deepfin.png",
+      "illustration": "endfield/images/character/illustration/chr_0024_deepfin.png"
+    },
+    "skills": [
+      {
+        "id": "2ac4128794ba91ef070785e25be82688",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "基本挥竿法",
+          "en-us": "Basic Rod Casting",
+          "ja-jp": "キャストの基本",
+          "ko-kr": "캐스팅의 기본",
+          "zh-tw": "基本揮竿法",
+          "ru-ru": "Азы заброса удочки"
+        },
+        "icon": "endfield/images/character/skills/2ac4128794ba91ef070785e25be82688.png"
+      },
+      {
+        "id": "be8caed0421804679038def16cf01437",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "非常规路亚",
+          "en-us": "Unconventional Lure",
+          "ja-jp": "型破りのルアー",
+          "ko-kr": "비정규 루어",
+          "zh-tw": "非普通路亞",
+          "ru-ru": "Необычная приманка"
+        },
+        "icon": "endfield/images/character/skills/be8caed0421804679038def16cf01437.png"
+      },
+      {
+        "id": "859f2ce5c5527eb8b6aade671ae2ffeb",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "凿孔底钓术",
+          "en-us": "Auger Angling",
+          "ja-jp": "穴釣り術",
+          "ko-kr": "얼음낚시 기술",
+          "zh-tw": "鑿孔底釣術",
+          "ru-ru": "Подледная ловля"
+        },
+        "icon": "endfield/images/character/skills/859f2ce5c5527eb8b6aade671ae2ffeb.png"
+      },
+      {
+        "id": "968b8b372c87e70d54400804fe7ff718",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "大鳞，上钩！",
+          "en-us": "One Monster Catch!",
+          "ja-jp": "大物、ヒット！",
+          "ko-kr": "월척이다!",
+          "zh-tw": "大鱗，上鉤！",
+          "ru-ru": "Монстр пойман!"
+        },
+        "icon": "endfield/images/character/skills/968b8b372c87e70d54400804fe7ff718.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0025_ardelia",
+    "type": "character",
+    "md5": "bfb4ba13f819568c69c2ae46d8f5b869",
+    "name": {
+      "zh-cn": "艾尔黛拉",
+      "en-us": "Ardelia",
+      "ja-jp": "アルデリア",
+      "ko-kr": "아델리아",
+      "zh-tw": "艾爾黛拉",
+      "ru-ru": "Арделия"
+    },
+    "rarity": 6,
+    "profession": "profession_supporter",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0025_ardelia.png",
+      "cover": "endfield/images/character/cover/chr_0025_ardelia.png",
+      "illustration": "endfield/images/character/illustration/chr_0025_ardelia.png"
+    },
+    "skills": [
+      {
+        "id": "49ab9859462d2f66352f0b3c4d859fb9",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "岩石的轻语",
+          "en-us": "Rocky Whispers",
+          "ja-jp": "岩の囁き",
+          "ko-kr": "바위의 속삭임",
+          "zh-tw": "岩石的輕語",
+          "ru-ru": "Шепот скал"
+        },
+        "icon": "endfield/images/character/skills/49ab9859462d2f66352f0b3c4d859fb9.png"
+      },
+      {
+        "id": "686ef52fdb1e963e0de4d87f2ad9d4de",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "奔腾的多利",
+          "en-us": "Dolly Rush",
+          "ja-jp": "ドリーラッシュ",
+          "ko-kr": "질주하는 돌리",
+          "zh-tw": "奔騰的多利",
+          "ru-ru": "Натиск Долли"
+        },
+        "icon": "endfield/images/character/skills/686ef52fdb1e963e0de4d87f2ad9d4de.png"
+      },
+      {
+        "id": "0c89f0a86c28e62038b8c7fa6ce47f2f",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "火山蘑菇云",
+          "en-us": "Eruption Column",
+          "ja-jp": "イラプション・コラム",
+          "ko-kr": "화산 분화",
+          "zh-tw": "火山蘑菇雲",
+          "ru-ru": "Вулканический столб"
+        },
+        "icon": "endfield/images/character/skills/0c89f0a86c28e62038b8c7fa6ce47f2f.png"
+      },
+      {
+        "id": "789ac67442f3f9ecbf77dec139c832d1",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "毛茸茸派对",
+          "en-us": "Wooly Party",
+          "ja-jp": "もふもふパーティー",
+          "ko-kr": "복슬복슬 파티",
+          "zh-tw": "毛茸茸派對",
+          "ru-ru": "Шерстяная вечеринка"
+        },
+        "icon": "endfield/images/character/skills/789ac67442f3f9ecbf77dec139c832d1.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0026_lastrite",
+    "type": "character",
+    "md5": "12ccf3692d76c7bddd3ef84eddd3f3c1",
+    "name": {
+      "zh-cn": "别礼",
+      "en-us": "Last Rite",
+      "ja-jp": "ラストライト",
+      "ko-kr": "라스트 라이트",
+      "zh-tw": "別禮",
+      "ru-ru": "Панихида"
+    },
+    "rarity": 6,
+    "profession": "profession_assault",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0026_lastrite.png",
+      "cover": "endfield/images/character/cover/chr_0026_lastrite.png",
+      "illustration": "endfield/images/character/illustration/chr_0026_lastrite.png"
+    },
+    "skills": [
+      {
+        "id": "47206cb6d1b39fdc03f8dad111ab1234",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "严霜之舞",
+          "en-us": "Dance of Rime",
+          "ja-jp": "氷霜の舞",
+          "ko-kr": "혹한의 춤",
+          "zh-tw": "嚴霜之舞",
+          "ru-ru": "Танец инея"
+        },
+        "icon": "endfield/images/character/skills/47206cb6d1b39fdc03f8dad111ab1234.png"
+      },
+      {
+        "id": "cdb1b30172b8851ad182b301a0ed222e",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "塞什卡的秘传",
+          "en-us": "Esoteric Legacy of Seš'qa",
+          "ja-jp": "セシュカの秘伝",
+          "ko-kr": "세쉬카의 비전",
+          "zh-tw": "塞什卡的秘傳",
+          "ru-ru": "Эзотерическое наследие Сеш’ка"
+        },
+        "icon": "endfield/images/character/skills/cdb1b30172b8851ad182b301a0ed222e.png"
+      },
+      {
+        "id": "761b739b0f95d905ce17f547df21376b",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "噬冬",
+          "en-us": "Winter's Devourer",
+          "ja-jp": "冬喰",
+          "ko-kr": "겨울 포식자",
+          "zh-tw": "噬冬",
+          "ru-ru": "Пожиратель зимы"
+        },
+        "icon": "endfield/images/character/skills/761b739b0f95d905ce17f547df21376b.png"
+      },
+      {
+        "id": "1f79b2c79488aa9b18777b3cd8606dbd",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "临终别礼",
+          "en-us": "Vigil Services",
+          "ja-jp": "終の別れ",
+          "ko-kr": "마지막 인사",
+          "zh-tw": "臨終別禮",
+          "ru-ru": "Заупокойная служба"
+        },
+        "icon": "endfield/images/character/skills/1f79b2c79488aa9b18777b3cd8606dbd.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0027_tangtang",
+    "type": "character",
+    "md5": "ee3bf7197a05580397b45ba2fb1de28e",
+    "name": {
+      "zh-cn": "汤汤",
+      "en-us": "Tangtang",
+      "ja-jp": "タンタン",
+      "ko-kr": "탕탕",
+      "zh-tw": "湯湯",
+      "ru-ru": "Тантан"
+    },
+    "rarity": 6,
+    "profession": "profession_caster",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0027_tangtang.png",
+      "cover": "endfield/images/character/cover/chr_0027_tangtang.png",
+      "illustration": "endfield/images/character/illustration/chr_0027_tangtang.png"
+    },
+    "skills": [
+      {
+        "id": "d4d592a186c2b114d53b5f1a15008381",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "崩你脑壳！",
+          "en-us": "I'LL BLOW YOUR MIND!",
+          "ja-jp": "脳天ぶち抜く！",
+          "ko-kr": "정신 똑바로 차려!",
+          "zh-tw": "崩你腦袋！",
+          "ru-ru": "Крышеснос!"
+        },
+        "icon": "endfield/images/character/skills/d4d592a186c2b114d53b5f1a15008381.png"
+      },
+      {
+        "id": "8b550363e3e6ce95f03b30a2e3526ffa",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "踏潮卷浪！",
+          "en-us": "IMA WAVERIDAAH!",
+          "ja-jp": "波が来るぜ！",
+          "ko-kr": "우당탕탕 파도!",
+          "zh-tw": "踏潮捲浪！",
+          "ru-ru": "Лови волну!"
+        },
+        "icon": "endfield/images/character/skills/8b550363e3e6ce95f03b30a2e3526ffa.png"
+      },
+      {
+        "id": "3256e7bed3f397a894c0f44c524845c8",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "河水，助我！",
+          "en-us": "RIVER, TO ME!",
+          "ja-jp": "川よ、俺様に従え！",
+          "ko-kr": "야, 강물! 도와줘!",
+          "zh-tw": "河水，助我！",
+          "ru-ru": "КО МНЕ, РЕКА!"
+        },
+        "icon": "endfield/images/character/skills/3256e7bed3f397a894c0f44c524845c8.png"
+      },
+      {
+        "id": "b2d6edc461b21c9383d9ca22e25891ff",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "大当家盯着呢！",
+          "en-us": "DA CHIEF SEES YOU!",
+          "ja-jp": "大親分が見てっぞ！",
+          "ko-kr": "대당가께서 지켜보고 계신다!",
+          "zh-tw": "大當家盯著呢！",
+          "ru-ru": "ПРЕДВОДИТЕЛЬНИЦА БДИТ!"
+        },
+        "icon": "endfield/images/character/skills/b2d6edc461b21c9383d9ca22e25891ff.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0028_wulfa",
+    "type": "character",
+    "md5": "395d6ad94f5b166d78c1831263262386",
+    "name": {
+      "zh-cn": "洛茜",
+      "en-us": "Rossi",
+      "ja-jp": "ロッシ",
+      "ko-kr": "로시",
+      "zh-tw": "洛西",
+      "ru-ru": "Росси"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0028_wulfa.png",
+      "cover": "endfield/images/character/cover/chr_0028_wulfa.png",
+      "illustration": "endfield/images/character/illustration/chr_0028_wulfa.png"
+    },
+    "skills": [
+      {
+        "id": "6ca3dc84c19704864d1fa1153be1c233",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "沸腾狼血",
+          "en-us": "Seething Wolfblood",
+          "ja-jp": "滾る狼血",
+          "ko-kr": "끓어오르는 늑대의 피",
+          "zh-tw": "沸騰狼血",
+          "ru-ru": "Кипящая волчья кровь"
+        },
+        "icon": "endfield/images/character/skills/6ca3dc84c19704864d1fa1153be1c233.png"
+      },
+      {
+        "id": "8726e496b14aa392c009c57fd05cb2bc",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "血红之影",
+          "en-us": "Crimson Shadow",
+          "ja-jp": "真紅の影",
+          "ko-kr": "붉은색의 그림자",
+          "zh-tw": "血紅之影",
+          "ru-ru": "Багровая тень"
+        },
+        "icon": "endfield/images/character/skills/8726e496b14aa392c009c57fd05cb2bc.png"
+      },
+      {
+        "id": "b66d015c7ebd46eef115cdc89e031bf0",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "燎影时刻",
+          "en-us": "Moment of Blazing Shadow",
+          "ja-jp": "刹那の影",
+          "ko-kr": "그림자가 타오르는 순간",
+          "zh-tw": "燎影時刻",
+          "ru-ru": "Миг пылающей тени"
+        },
+        "icon": "endfield/images/character/skills/b66d015c7ebd46eef115cdc89e031bf0.png"
+      },
+      {
+        "id": "38871b8c4131cc3e605f3dbc096f6073",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "“利爪”奇袭",
+          "en-us": "\"Razorclaw\" Ambuscade",
+          "ja-jp": "“鋭爪”奇襲",
+          "ko-kr": "기습 '날카로운 발톱'",
+          "zh-tw": "「利爪」奇襲",
+          "ru-ru": "Засада «Коготь-бритва»"
+        },
+        "icon": "endfield/images/character/skills/38871b8c4131cc3e605f3dbc096f6073.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0029_pograni",
+    "type": "character",
+    "md5": "9c4a116d4dba884c3db9b7f46ea7ea20",
+    "name": {
+      "zh-cn": "骏卫",
+      "en-us": "Pogranichnik",
+      "ja-jp": "ポグラニチニク",
+      "ko-kr": "포그라니치니크",
+      "zh-tw": "駿衛",
+      "ru-ru": "Пограничник"
+    },
+    "rarity": 6,
+    "profession": "profession_vanguard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0029_pograni.png",
+      "cover": "endfield/images/character/cover/chr_0029_pograni.png",
+      "illustration": "endfield/images/character/illustration/chr_0029_pograni.png"
+    },
+    "skills": [
+      {
+        "id": "655da1cbb0775b7cf8ebae196a35928e",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "全面攻势",
+          "en-us": "All-Out Offensive",
+          "ja-jp": "全面攻勢",
+          "ko-kr": "전면 공세",
+          "zh-tw": "全面攻勢",
+          "ru-ru": "Тотальное наступление"
+        },
+        "icon": "endfield/images/character/skills/655da1cbb0775b7cf8ebae196a35928e.png"
+      },
+      {
+        "id": "b2ef8b719b891bca2afd8dd3c8eac8d9",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "粉碎阵线",
+          "en-us": "The Pulverizing Front",
+          "ja-jp": "戦線粉砕",
+          "ko-kr": "전선 분쇄",
+          "zh-tw": "粉碎陣線",
+          "ru-ru": "Сокрушительный фронт"
+        },
+        "icon": "endfield/images/character/skills/b2ef8b719b891bca2afd8dd3c8eac8d9.png"
+      },
+      {
+        "id": "d1fba777003d39933d53b23f6c53edee",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "盈月邀击",
+          "en-us": "Full Moon Slash",
+          "ja-jp": "満月迎撃",
+          "ko-kr": "보름달 참격",
+          "zh-tw": "盈月邀擊",
+          "ru-ru": "Удар полнолуния"
+        },
+        "icon": "endfield/images/character/skills/d1fba777003d39933d53b23f6c53edee.png"
+      },
+      {
+        "id": "9fb7bc232ded52e4c0404cfc10d9c5da",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "盾卫旗队，上前",
+          "en-us": "Shieldguard Banner, Forward",
+          "ja-jp": "盾兵旗隊、進め",
+          "ko-kr": "방패병 부대, 전진",
+          "zh-tw": "盾衛旗隊，上前",
+          "ru-ru": "Щитоносцы, вперед!"
+        },
+        "icon": "endfield/images/character/skills/9fb7bc232ded52e4c0404cfc10d9c5da.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0030_zhuangfy",
+    "type": "character",
+    "md5": "c2fa8a588cab489795166bed5161fefc",
+    "name": {
+      "zh-cn": "庄方宜",
+      "en-us": "Zhuang Fangyi",
+      "ja-jp": "ゾアン・ファンイ",
+      "ko-kr": "장방이",
+      "zh-tw": "莊方宜",
+      "ru-ru": "Чжуан Фанъи"
+    },
+    "rarity": 6,
+    "profession": "profession_assault",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0030_zhuangfy.png",
+      "cover": "endfield/images/character/cover/chr_0030_zhuangfy.png",
+      "illustration": "endfield/images/character/illustration/chr_0030_zhuangfy.png"
+    },
+    "skills": [
+      {
+        "id": "6d3c127dbd81a7fc7ad045037d91208d",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "疾电法",
+          "en-us": "Jolting Arts",
+          "ja-jp": "迅雷法",
+          "ko-kr": "전격술",
+          "zh-tw": "疾電法",
+          "ru-ru": "Шокирующие искусства"
+        },
+        "icon": "endfield/images/character/skills/6d3c127dbd81a7fc7ad045037d91208d.png"
+      },
+      {
+        "id": "394ad0becbaa6ef17061d7b76d5b29dc",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "惊霆诀",
+          "en-us": "Mantra of Sundering",
+          "ja-jp": "驚雷訣",
+          "ko-kr": "뇌정의 부름",
+          "zh-tw": "驚霆訣",
+          "ru-ru": "Мантра раскола"
+        },
+        "icon": "endfield/images/character/skills/394ad0becbaa6ef17061d7b76d5b29dc.png"
+      },
+      {
+        "id": "98075f04fc950139f3bb95a53821e38d",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "一息万变",
+          "en-us": "Breath of Transformation",
+          "ja-jp": "一息万変",
+          "ko-kr": "변화의 숨결",
+          "zh-tw": "一息萬變",
+          "ru-ru": "Дыхание преображения"
+        },
+        "icon": "endfield/images/character/skills/98075f04fc950139f3bb95a53821e38d.png"
+      },
+      {
+        "id": "738d67102c99dcd5762a2be9e0cd460a",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "万钧风雷",
+          "en-us": "Smiting Tempest",
+          "ja-jp": "風雷轟轟",
+          "ko-kr": "심판의 폭풍",
+          "zh-tw": "萬鈞風雷",
+          "ru-ru": "Сокрушительная буря"
+        },
+        "icon": "endfield/images/character/skills/738d67102c99dcd5762a2be9e0cd460a.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0031_mifu",
+    "type": "character",
+    "md5": "e2b6290e50c9228f30a180ce1d73cc7c",
+    "name": {
+      "zh-cn": "弭弗",
+      "en-us": "Mi Fu",
+      "ja-jp": "ミ・フ",
+      "ko-kr": "미브",
+      "zh-tw": "弭弗",
+      "ru-ru": "Ми Фу"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0031_mifu.png",
+      "cover": "endfield/images/character/cover/chr_0031_mifu.png",
+      "illustration": "endfield/images/character/illustration/chr_0031_mifu.png"
+    },
+    "skills": [
+      {
+        "id": "ec27cf47e416b7d47790a9c3034310db",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "剑行拳意",
+          "en-us": "Fistmancer of Blades",
+          "ja-jp": "剣に拳の意あり",
+          "ko-kr": "검권 합일",
+          "zh-tw": "劍行拳意",
+          "ru-ru": "Мастер кулаков и клинков"
+        },
+        "icon": "endfield/images/character/skills/ec27cf47e416b7d47790a9c3034310db.png"
+      },
+      {
+        "id": "44eeb2c76857d85f332454da86879f6e",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "清波三艺",
+          "en-us": "Qingbo Triplex",
+          "ja-jp": "清波三芸",
+          "ko-kr": "청파 삼형",
+          "zh-tw": "清波三藝",
+          "ru-ru": "Триада Циньбо"
+        },
+        "icon": "endfield/images/character/skills/44eeb2c76857d85f332454da86879f6e.png"
+      },
+      {
+        "id": "c6ec646c548765075a0536f67594dc41",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "拳出无悔",
+          "en-us": "Fists of No Regrets",
+          "ja-jp": "拳に悔い無し",
+          "ko-kr": "후회 없는 주먹",
+          "zh-tw": "拳出無悔",
+          "ru-ru": "Бой без сожалений"
+        },
+        "icon": "endfield/images/character/skills/c6ec646c548765075a0536f67594dc41.png"
+      },
+      {
+        "id": "0a152690b588c6addc763d52cf509e41",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "绝心",
+          "en-us": "Pile of No Mercy",
+          "ja-jp": "心絶やす",
+          "ko-kr": "절심",
+          "zh-tw": "絕心",
+          "ru-ru": "Безжалостный бросок"
+        },
+        "icon": "endfield/images/character/skills/0a152690b588c6addc763d52cf509e41.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0032_lizhiyan",
+    "type": "character",
+    "md5": "989411af662b6e9b3f0cef53e9d32f1a",
+    "name": {
+      "zh-cn": "诀",
+      "en-us": "Arcane",
+      "ja-jp": "オクギ",
+      "ko-kr": "결",
+      "zh-tw": "訣",
+      "ru-ru": "Премудрость"
+    },
+    "rarity": 6,
+    "profession": "profession_caster",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0032_lizhiyan.png",
+      "cover": "endfield/images/character/cover/chr_0032_lizhiyan.png",
+      "illustration": "endfield/images/character/illustration/chr_0032_lizhiyan.png"
+    },
+    "skills": [
+      {
+        "id": "bd5e5e34a3bc8fc3df32d546db04fe0b",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "重火力截击",
+          "en-us": "Artillery Interdiction",
+          "ja-jp": "重火力迎撃",
+          "ko-kr": "중화력 요격",
+          "zh-tw": "重火力截擊",
+          "ru-ru": "Артиллерийский перехват"
+        },
+        "icon": "endfield/images/character/skills/bd5e5e34a3bc8fc3df32d546db04fe0b.png"
+      },
+      {
+        "id": "5b34173d060c374d1b5caa51b9617cd4",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "摧玉网格",
+          "en-us": "Jadecrushing Grid",
+          "ja-jp": "砕玉領域",
+          "ko-kr": "결정 파쇄 그리드",
+          "zh-tw": "摧玉網格",
+          "ru-ru": "Ударная нефритовая сеть"
+        },
+        "icon": "endfield/images/character/skills/5b34173d060c374d1b5caa51b9617cd4.png"
+      },
+      {
+        "id": "b07ec51cd9f61fb230d47ab38d9bd26c",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "应龙四式",
+          "en-us": "Yinglung Stance IV",
+          "ja-jp": "応龍四式",
+          "ko-kr": "응룡 4식",
+          "zh-tw": "應龍四式",
+          "ru-ru": "Стойка «Инлуна» IV"
+        },
+        "icon": "endfield/images/character/skills/b07ec51cd9f61fb230d47ab38d9bd26c.png"
+      },
+      {
+        "id": "dffeda5772873aa8669bf4425df1ce04",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "破晦",
+          "en-us": "Gloompurge",
+          "ja-jp": "破晦",
+          "ko-kr": "어스름 파훼",
+          "zh-tw": "破晦",
+          "ru-ru": "Очищение от мрака"
+        },
+        "icon": "endfield/images/character/skills/dffeda5772873aa8669bf4425df1ce04.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0033_camille",
+    "type": "character",
+    "md5": "a4113264b569e6c2a6b18b951f216464",
+    "name": {
+      "zh-cn": "卡缪",
+      "en-us": "Camille",
+      "ja-jp": "カミーユ",
+      "ko-kr": "카뮤",
+      "zh-tw": "卡繆",
+      "ru-ru": "Камиль"
+    },
+    "rarity": 6,
+    "profession": "profession_vanguard",
+    "property": "char_property_fire",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0033_camille.png",
+      "cover": "endfield/images/character/cover/chr_0033_camille.png",
+      "illustration": "endfield/images/character/illustration/chr_0033_camille.png"
+    },
+    "skills": [
+      {
+        "id": "c8face7bab45d0d0f845b00702ac74b5",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "歃血涤罪",
+          "en-us": "Sanguine Absolution",
+          "ja-jp": "血の償い",
+          "ko-kr": "피의 속죄",
+          "zh-tw": "歃血滌罪",
+          "ru-ru": "Кровавое прощение"
+        },
+        "icon": "endfield/images/character/skills/c8face7bab45d0d0f845b00702ac74b5.png"
+      },
+      {
+        "id": "d36cb8548b25fcc85cc71aa7c3697210",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "驱火焚影",
+          "en-us": "Blazing Exorcism",
+          "ja-jp": "影祓う",
+          "ko-kr": "사르는 불꽃",
+          "zh-tw": "驅火焚影",
+          "ru-ru": "Пламя экзорцизма"
+        },
+        "icon": "endfield/images/character/skills/d36cb8548b25fcc85cc71aa7c3697210.png"
+      },
+      {
+        "id": "715c26313f81373be3d966e99289ed79",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "锥心之棘",
+          "en-us": "Heartstake Thorn",
+          "ja-jp": "心抉る棘",
+          "ko-kr": "영혼의 가시",
+          "zh-tw": "錐心之棘",
+          "ru-ru": "Пронзающий шип"
+        },
+        "icon": "endfield/images/character/skills/715c26313f81373be3d966e99289ed79.png"
+      },
+      {
+        "id": "361b3d6d56ea3f7c029d5e498ea5a061",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "猩红坠雨",
+          "en-us": "Sanguine Downpour",
+          "ja-jp": "降り注ぐ深紅",
+          "ko-kr": "선혈의 비",
+          "zh-tw": "猩紅墜雨",
+          "ru-ru": "Кровавый ливень"
+        },
+        "icon": "endfield/images/character/skills/361b3d6d56ea3f7c029d5e498ea5a061.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0034_typhoea",
+    "type": "character",
+    "md5": "9de117d5969945ecfdbd70dac3a632e6",
+    "name": {
+      "zh-cn": "提弗洛斯",
+      "en-us": "Typhoeus",
+      "ja-jp": "ティフォロス",
+      "ko-kr": "티프로스",
+      "zh-tw": "提弗洛斯",
+      "ru-ru": "Тифея"
+    },
+    "rarity": 6,
+    "profession": "profession_assault",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0034_typhoea.png",
+      "cover": "endfield/images/character/cover/chr_0034_typhoea.png",
+      "illustration": "endfield/images/character/illustration/chr_0034_typhoea.png"
+    },
+    "skills": [
+      {
+        "id": "bb154d53122d26f5fb6c7b6d49c8d959",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "追猎荒原",
+          "en-us": "Wildlands Huntress",
+          "ja-jp": "荒原の狩猟",
+          "ko-kr": "황무지의 사냥꾼",
+          "zh-tw": "追獵荒原",
+          "ru-ru": "Охотница бездорожья"
+        },
+        "icon": "endfield/images/character/skills/bb154d53122d26f5fb6c7b6d49c8d959.png"
+      },
+      {
+        "id": "9e2c05f7a8f25f5f3bbe128715f756c3",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "风矢穿林",
+          "en-us": "Piercing Arrows of the Woods",
+          "ja-jp": "風裂く一矢",
+          "ko-kr": "바람을 가르는 화살",
+          "zh-tw": "風矢穿林",
+          "ru-ru": "Пронзающие стрелы лесов"
+        },
+        "icon": "endfield/images/character/skills/9e2c05f7a8f25f5f3bbe128715f756c3.png"
+      },
+      {
+        "id": "f96160380e9ac60f512be9bcd7e8af6f",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "野棘丛生",
+          "en-us": "Rampant Thorns",
+          "ja-jp": "荒れ狂うトゲ",
+          "ko-kr": "가시덤불 쇄도",
+          "zh-tw": "野棘叢生",
+          "ru-ru": "Безудержные шипы"
+        },
+        "icon": "endfield/images/character/skills/f96160380e9ac60f512be9bcd7e8af6f.png"
+      },
+      {
+        "id": "1cfd93752182b96bdca01bde7a172a66",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "冰山呼告",
+          "en-us": "Call of Ice Mountain",
+          "ja-jp": "氷山の呼び声",
+          "ko-kr": "설산의 포효",
+          "zh-tw": "冰山呼告",
+          "ru-ru": "Зов ледяной горы"
+        },
+        "icon": "endfield/images/character/skills/1cfd93752182b96bdca01bde7a172a66.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0035_liino",
+    "type": "character",
+    "md5": "3a5f50e8cc825f31214c1ee832a36b97",
+    "name": {
+      "zh-cn": "梨诺",
+      "en-us": "Liino",
+      "ja-jp": "リーノ",
+      "ko-kr": "리노",
+      "zh-tw": "梨諾",
+      "ru-ru": "Лиино"
+    },
+    "rarity": 6,
+    "profession": "profession_supporter",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0035_liino.png",
+      "cover": "endfield/images/character/cover/chr_0035_liino.png",
+      "illustration": "endfield/images/character/illustration/chr_0035_liino.png"
+    },
+    "skills": [
+      {
+        "id": "43fcb3e2a891a672ae98c763356fb094",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "怦然星动",
+          "en-us": "Starry Heart Throb",
+          "ja-jp": "キラめきハート",
+          "ko-kr": "반짝이는 하트",
+          "zh-tw": "怦然星動",
+          "ru-ru": "Трепет звездного сердца"
+        },
+        "icon": "endfield/images/character/skills/43fcb3e2a891a672ae98c763356fb094.png"
+      },
+      {
+        "id": "84a62e0ccac8d83c679f6ff6a177470b",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "闪耀焦点",
+          "en-us": "Dazzling Focus",
+          "ja-jp": "キラキラフォーカス",
+          "ko-kr": "스포트라이트",
+          "zh-tw": "閃耀焦點",
+          "ru-ru": "Ослепительная фокусировка"
+        },
+        "icon": "endfield/images/character/skills/84a62e0ccac8d83c679f6ff6a177470b.png"
+      },
+      {
+        "id": "06af843499f81d93c31b7838e1cb56a9",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "悦心音调",
+          "en-us": "Delightful Harmonics",
+          "ja-jp": "ときめきメロディー",
+          "ko-kr": "기쁨의 멜로디",
+          "zh-tw": "悅心音調",
+          "ru-ru": "Дивные ритмы"
+        },
+        "icon": "endfield/images/character/skills/06af843499f81d93c31b7838e1cb56a9.png"
+      },
+      {
+        "id": "09417c617ce7cedffe7122577a894c0b",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "晨星的协奏曲",
+          "en-us": "Dawnstar Concerto",
+          "ja-jp": "綺羅星コンチェルト",
+          "ko-kr": "샛별의 협주곡",
+          "zh-tw": "晨星的協奏曲",
+          "ru-ru": "Концерт утренней звезды"
+        },
+        "icon": "endfield/images/character/skills/09417c617ce7cedffe7122577a894c0b.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0036_jsspsi",
+    "type": "character",
+    "md5": "38bc410d7e134743ed8ee881d8400833",
+    "name": {
+      "zh-cn": "祀",
+      "en-us": "Si",
+      "ja-jp": "スー",
+      "ko-kr": "사",
+      "zh-tw": "祀",
+      "ru-ru": "Си"
+    },
+    "rarity": 6,
+    "profession": "profession_supporter",
+    "property": "char_property_cryst",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0036_jsspsi.png",
+      "cover": "endfield/images/character/cover/chr_0036_jsspsi.png",
+      "illustration": "endfield/images/character/illustration/chr_0036_jsspsi.png"
+    },
+    "skills": [
+      {
+        "id": "f1e54c2df7e7e7cf88618d48398e23e0",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "乘兴起笔",
+          "en-us": "Artistic Urge",
+          "ja-jp": "卒意",
+          "ko-kr": "흥에 겨운 붓놀림",
+          "zh-tw": "乘興起筆",
+          "ru-ru": "Творческий порыв"
+        },
+        "icon": "endfield/images/character/skills/f1e54c2df7e7e7cf88618d48398e23e0.png"
+      },
+      {
+        "id": "9a67822025131abdada5280c4b9e4d88",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "河山共影",
+          "en-us": "Brushwork Realm",
+          "ja-jp": "山河を映して",
+          "ko-kr": "강산을 한 폭에",
+          "zh-tw": "河山共影",
+          "ru-ru": "Царство кисти"
+        },
+        "icon": "endfield/images/character/skills/9a67822025131abdada5280c4b9e4d88.png"
+      },
+      {
+        "id": "0a85544e6342ee37993dbf6736be39d9",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "成竹在胸",
+          "en-us": "Fully Envisioned",
+          "ja-jp": "胸中に成竹在り",
+          "ko-kr": "먹빛은 이미 정해졌으니",
+          "zh-tw": "成竹在胸",
+          "ru-ru": "Полное воплощение"
+        },
+        "icon": "endfield/images/character/skills/0a85544e6342ee37993dbf6736be39d9.png"
+      },
+      {
+        "id": "27913a55d4845c2d3f671d17a7157d25",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "谁都不许扫兴",
+          "en-us": "No One Spoils the Fun",
+          "ja-jp": "白けさせるでない！",
+          "ko-kr": "누가 감히 흥을 깨랴",
+          "zh-tw": "誰都不許掃興",
+          "ru-ru": "Никто не испортит веселье"
+        },
+        "icon": "endfield/images/character/skills/27913a55d4845c2d3f671d17a7157d25.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0037_minghe",
+    "type": "character",
+    "md5": "0e691c08a09d81bc7f8fa14a1cb03561",
+    "name": {
+      "zh-cn": "明河",
+      "en-us": "Argent Flow",
+      "ja-jp": "ミンホ",
+      "ko-kr": "명하",
+      "zh-tw": "明河",
+      "ru-ru": "Серебристый Поток"
+    },
+    "rarity": 6,
+    "profession": "profession_guard",
+    "property": "char_property_pulse",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0037_minghe.png",
+      "cover": "endfield/images/character/cover/chr_0037_minghe.png",
+      "illustration": "endfield/images/character/illustration/chr_0037_minghe.png"
+    },
+    "skills": [
+      {
+        "id": "81f10c95ea9ce154c628cbbb709f3df7",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "曜尘",
+          "en-us": "Dust Resplendent",
+          "ja-jp": "輝塵",
+          "ko-kr": "광휘의 잔재",
+          "zh-tw": "曜塵",
+          "ru-ru": "Сверкающая пыль"
+        },
+        "icon": "endfield/images/character/skills/81f10c95ea9ce154c628cbbb709f3df7.png"
+      },
+      {
+        "id": "4172cc6bb5c6c80f61582fe5bfd84885",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "镇影",
+          "en-us": "Darkness Cowed",
+          "ja-jp": "鎮影",
+          "ko-kr": "그림자 제압",
+          "zh-tw": "鎮影",
+          "ru-ru": "Укрощенная тьма"
+        },
+        "icon": "endfield/images/character/skills/4172cc6bb5c6c80f61582fe5bfd84885.png"
+      },
+      {
+        "id": "a31e226a75fc2fbd6b729214b7f5741d",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "星移",
+          "en-us": "Stars Shifted",
+          "ja-jp": "星霜",
+          "ko-kr": "별의 궤적",
+          "zh-tw": "星移",
+          "ru-ru": "Смещение звезд"
+        },
+        "icon": "endfield/images/character/skills/a31e226a75fc2fbd6b729214b7f5741d.png"
+      },
+      {
+        "id": "dcb0b03e31e4a34494942053c5935db4",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "裂天",
+          "en-us": "Heavens Sundered",
+          "ja-jp": "破天",
+          "ko-kr": "천공 가르기",
+          "zh-tw": "裂天",
+          "ru-ru": "Расколотые небеса"
+        },
+        "icon": "endfield/images/character/skills/dcb0b03e31e4a34494942053c5935db4.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0038_purrche",
+    "type": "character",
+    "md5": "785633c59ed6665c0cf4a3fda3c66f2d",
+    "name": {
+      "zh-cn": "噗切娜",
+      "en-us": "Purrchena",
+      "ja-jp": "プチエナ",
+      "ko-kr": "푸치나",
+      "zh-tw": "噗切娜",
+      "ru-ru": "Муррчена"
+    },
+    "rarity": 5,
+    "profession": "profession_defender",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0038_purrche.png",
+      "cover": "endfield/images/character/cover/chr_0038_purrche.png",
+      "illustration": "endfield/images/character/illustration/chr_0038_purrche.png"
+    },
+    "skills": [
+      {
+        "id": "6ba59ffe6da4f8d31a353b15919d4291",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "点心，尝尝！",
+          "en-us": "DESSERT! HAVE SOME!",
+          "ja-jp": "お菓子、どうぞ～！",
+          "ko-kr": "디저트, 먹어 봐!",
+          "zh-tw": "點心，嚐嚐！",
+          "ru-ru": "ДЕСЕРТ! УГОЩАЙТЕСЬ!"
+        },
+        "icon": "endfield/images/character/skills/6ba59ffe6da4f8d31a353b15919d4291.png"
+      },
+      {
+        "id": "82a7228662fcac75dcaede280aa410f2",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "我没有睡着！",
+          "en-us": "I'M NOT SLEEPING!",
+          "ja-jp": "寝てませんよ！",
+          "ko-kr": "나 안 잤어!",
+          "zh-tw": "我沒有睡著！",
+          "ru-ru": "Я НЕ СПЛЮ!"
+        },
+        "icon": "endfield/images/character/skills/82a7228662fcac75dcaede280aa410f2.png"
+      },
+      {
+        "id": "f572427289c169427b36a054f8b3af93",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "点心还是“礼物”",
+          "en-us": "CAKE OR \"PREZZIE\"",
+          "ja-jp": "お菓子or“プレゼント”",
+          "ko-kr": "디저트인가, 아니면 '선물'인가",
+          "zh-tw": "點心還是「禮物」",
+          "ru-ru": "ТОРТ ИЛИ «ПОДАРОЧЕК»"
+        },
+        "icon": "endfield/images/character/skills/f572427289c169427b36a054f8b3af93.png"
+      },
+      {
+        "id": "38e1b06bbf5b435a74717941590d7ce4",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "不许干坏事！",
+          "en-us": "NAUGHTY IS BANNED!",
+          "ja-jp": "悪いことは許しませ～ん！",
+          "ko-kr": "말썽 피우면 안 돼!",
+          "zh-tw": "不許幹壞事！",
+          "ru-ru": "ШАЛОСТИ ПОД ЗАПРЕТОМ!"
+        },
+        "icon": "endfield/images/character/skills/38e1b06bbf5b435a74717941590d7ce4.png"
+      }
+    ]
+  },
+  {
+    "id": "chr_0040_sweetpie",
+    "type": "character",
+    "md5": "4bd6b9cffb427b24a3adf5767197a8c4",
+    "name": {
+      "zh-cn": "小刻",
+      "en-us": "Kay",
+      "ja-jp": "ケーちゃん",
+      "ko-kr": "케르",
+      "zh-tw": "小刻",
+      "ru-ru": "Кей"
+    },
+    "rarity": 6,
+    "profession": "profession_vanguard",
+    "property": "char_property_natural",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0040_sweetpie.png",
+      "cover": "endfield/images/character/cover/chr_0040_sweetpie.png",
+      "illustration": "endfield/images/character/illustration/chr_0040_sweetpie.png"
+    },
+    "skills": [
+      {
+        "id": "d54e605eb3374507ef9f4517e16bb69b",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "野性打击",
+          "en-us": "Wild Wacky-Whack",
+          "ja-jp": "やせいのだげき",
+          "ko-kr": "야성의 일격",
+          "zh-tw": "野性打擊",
+          "ru-ru": "«Дикая колотушка»"
+        },
+        "icon": "endfield/images/character/skills/d54e605eb3374507ef9f4517e16bb69b.png"
+      },
+      {
+        "id": "a2e827e97a7a05496a25ca8e9ee355f2",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "“很重地打”",
+          "en-us": "\"Really Heavy Bash\"",
+          "ja-jp": "“おもいいちげき”",
+          "ko-kr": "'엄청 묵직한' 한 방",
+          "zh-tw": "「很重地打」",
+          "ru-ru": "«Очень тяжелый удар»"
+        },
+        "icon": "endfield/images/character/skills/a2e827e97a7a05496a25ca8e9ee355f2.png"
+      },
+      {
+        "id": "6fa344f618ab0842a8b61bf492a79b67",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "“很快地砸”",
+          "en-us": "\"Really Kwik Smash\"",
+          "ja-jp": "“はやいいちげき”",
+          "ko-kr": "'엄청 빠른' 내려치기",
+          "zh-tw": "「很快地砸」",
+          "ru-ru": "«Очень быстрый удар»"
+        },
+        "icon": "endfield/images/character/skills/6fa344f618ab0842a8b61bf492a79b67.png"
+      },
+      {
+        "id": "c86542be22b7c8ad4e2fd46bba40ce8a",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "“超甜蜜复合重锤！”",
+          "en-us": "\"Really Sweet Combi-Bonker!\"",
+          "ja-jp": "“超あまあま特製ハンマー”",
+          "ko-kr": "'엄청 달콤한' 합체 망치!",
+          "zh-tw": "「超甜蜜複合重錘！」",
+          "ru-ru": "«Очень славная комбостукалка!»"
+        },
+        "icon": "endfield/images/character/skills/c86542be22b7c8ad4e2fd46bba40ce8a.png"
+      }
+    ]
+  }
+]

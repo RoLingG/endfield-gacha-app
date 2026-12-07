@@ -26,6 +26,14 @@ export function ExportDataDirect(arg1, arg2) {
   return window['go']['main']['App']['ExportDataDirect'](arg1, arg2);
 }
 
+export function GetEndFieldMetadataIndex() {
+  return window['go']['main']['App']['GetEndFieldMetadataIndex']();
+}
+
+export function GetMetadataStatus() {
+  return window['go']['main']['App']['GetMetadataStatus']();
+}
+
 export function GetPoolConfig() {
   return window['go']['main']['App']['GetPoolConfig']();
 }
@@ -56,6 +64,14 @@ export function ReloadFrontend() {
 
 export function SyncDataByChoice(arg1, arg2, arg3, arg4) {
   return window['go']['main']['App']['SyncDataByChoice'](arg1, arg2, arg3, arg4);
+}
+
+export function SyncMetadata(arg1) {
+  return window['go']['main']['App']['SyncMetadata'](arg1);
+}
+
+export function SyncMetadataAuto() {
+  return window['go']['main']['App']['SyncMetadataAuto']();
 }
 
 export function UpdatePoolConfig() {

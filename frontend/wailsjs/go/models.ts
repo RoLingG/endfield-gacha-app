@@ -81,6 +81,234 @@ export namespace main {
 
 }
 
+export namespace metadata {
+	
+	export class AssetMeta {
+	    id: string;
+	    name: string;
+	    rarity: number;
+	    iconPath?: string;
+	    iconHash?: string;
+	    profession?: string;
+	    property?: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new AssetMeta(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.name = source["name"];
+	        this.rarity = source["rarity"];
+	        this.iconPath = source["iconPath"];
+	        this.iconHash = source["iconHash"];
+	        this.profession = source["profession"];
+	        this.property = source["property"];
+	    }
+	}
+	export class GiftIndex {
+	    schemaVersion: number;
+	    generatedAt?: string;
+	    source?: string;
+	    intelBookIcon?: string;
+	    jointTokenBoxIcon?: string;
+	    defaultWeaponBoxIcon?: string;
+	    charPoolIntelBookIcons?: Record<string, string>;
+	    charPoolTokenIcons?: Record<string, string>;
+	    charTokenIcons?: Record<string, string>;
+	    weaponPoolBoxIcons?: Record<string, string>;
+	    weaponPoolGiftWeapons?: Record<string, string>;
+	    iconHashes?: Record<string, string>;
+	
+	    static createFrom(source: any = {}) {
+	        return new GiftIndex(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.schemaVersion = source["schemaVersion"];
+	        this.generatedAt = source["generatedAt"];
+	        this.source = source["source"];
+	        this.intelBookIcon = source["intelBookIcon"];
+	        this.jointTokenBoxIcon = source["jointTokenBoxIcon"];
+	        this.defaultWeaponBoxIcon = source["defaultWeaponBoxIcon"];
+	        this.charPoolIntelBookIcons = source["charPoolIntelBookIcons"];
+	        this.charPoolTokenIcons = source["charPoolTokenIcons"];
+	        this.charTokenIcons = source["charTokenIcons"];
+	        this.weaponPoolBoxIcons = source["weaponPoolBoxIcons"];
+	        this.weaponPoolGiftWeapons = source["weaponPoolGiftWeapons"];
+	        this.iconHashes = source["iconHashes"];
+	    }
+	}
+	export class PoolAssetMeta {
+	    poolId: string;
+	    poolName: string;
+	    poolType: string;
+	    gachaType: string;
+	    up6Id?: string;
+	    up6Name?: string;
+	    bannerPath?: string;
+	    bannerHash?: string;
+	    fallbackImageUrl?: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new PoolAssetMeta(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.poolId = source["poolId"];
+	        this.poolName = source["poolName"];
+	        this.poolType = source["poolType"];
+	        this.gachaType = source["gachaType"];
+	        this.up6Id = source["up6Id"];
+	        this.up6Name = source["up6Name"];
+	        this.bannerPath = source["bannerPath"];
+	        this.bannerHash = source["bannerHash"];
+	        this.fallbackImageUrl = source["fallbackImageUrl"];
+	    }
+	}
+	export class EndFieldMetadataIndex {
+	    packageVersion: string;
+	    source: string;
+	    characters: Record<string, AssetMeta>;
+	    weapons: Record<string, AssetMeta>;
+	    charPools: Record<string, PoolAssetMeta>;
+	    weaponPools: Record<string, PoolAssetMeta>;
+	    charNameToId: Record<string, string>;
+	    weaponNameToId: Record<string, string>;
+	    poolNameToId: Record<string, string>;
+	    gifts?: GiftIndex;
+	
+	    static createFrom(source: any = {}) {
+	        return new EndFieldMetadataIndex(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.packageVersion = source["packageVersion"];
+	        this.source = source["source"];
+	        this.characters = this.convertValues(source["characters"], AssetMeta, true);
+	        this.weapons = this.convertValues(source["weapons"], AssetMeta, true);
+	        this.charPools = this.convertValues(source["charPools"], PoolAssetMeta, true);
+	        this.weaponPools = this.convertValues(source["weaponPools"], PoolAssetMeta, true);
+	        this.charNameToId = source["charNameToId"];
+	        this.weaponNameToId = source["weaponNameToId"];
+	        this.poolNameToId = source["poolNameToId"];
+	        this.gifts = this.convertValues(source["gifts"], GiftIndex);
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	
+	export class SourceDef {
+	    id: string;
+	    name: string;
+	    baseUrl: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new SourceDef(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
+	        this.name = source["name"];
+	        this.baseUrl = source["baseUrl"];
+	    }
+	}
+	export class MetadataStatus {
+	    packageVersion: string;
+	    generatedAt: string;
+	    source: string;
+	    localDir: string;
+	    fileCount: number;
+	    hasLocalCache: boolean;
+	    sources: SourceDef[];
+	
+	    static createFrom(source: any = {}) {
+	        return new MetadataStatus(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.packageVersion = source["packageVersion"];
+	        this.generatedAt = source["generatedAt"];
+	        this.source = source["source"];
+	        this.localDir = source["localDir"];
+	        this.fileCount = source["fileCount"];
+	        this.hasLocalCache = source["hasLocalCache"];
+	        this.sources = this.convertValues(source["sources"], SourceDef);
+	    }
+	
+		convertValues(a: any, classs: any, asMap: boolean = false): any {
+		    if (!a) {
+		        return a;
+		    }
+		    if (a.slice && a.map) {
+		        return (a as any[]).map(elem => this.convertValues(elem, classs));
+		    } else if ("object" === typeof a) {
+		        if (asMap) {
+		            for (const key of Object.keys(a)) {
+		                a[key] = new classs(a[key]);
+		            }
+		            return a;
+		        }
+		        return new classs(a);
+		    }
+		    return a;
+		}
+	}
+	
+	
+	export class SyncResult {
+	    sourceName: string;
+	    sourceBaseUrl: string;
+	    packageVersion: string;
+	    totalFiles: number;
+	    downloaded: number;
+	    skipped: number;
+	    removed: number;
+	    updated: boolean;
+	    dryRun: boolean;
+	
+	    static createFrom(source: any = {}) {
+	        return new SyncResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.sourceName = source["sourceName"];
+	        this.sourceBaseUrl = source["sourceBaseUrl"];
+	        this.packageVersion = source["packageVersion"];
+	        this.totalFiles = source["totalFiles"];
+	        this.downloaded = source["downloaded"];
+	        this.skipped = source["skipped"];
+	        this.removed = source["removed"];
+	        this.updated = source["updated"];
+	        this.dryRun = source["dryRun"];
+	    }
+	}
+
+}
+
 export namespace model {
 	
 	export class EndFieldCharInfo {
@@ -118,6 +346,8 @@ export namespace model {
 	    }
 	}
 	export class EndFieldWeaponInfo {
+	    kind?: string;
+	    nameText?: string;
 	    poolId: string;
 	    poolName: string;
 	    poolVersion?: number;
@@ -135,6 +365,8 @@ export namespace model {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.kind = source["kind"];
+	        this.nameText = source["nameText"];
 	        this.poolId = source["poolId"];
 	        this.poolName = source["poolName"];
 	        this.poolVersion = source["poolVersion"];
@@ -194,6 +426,8 @@ export namespace model {
 	    up6Name: string;
 	    up6CharId?: string;
 	    up6WeaponId?: string;
+	    up6Image?: string;
+	    up6Banner?: string;
 	    gachaType: string;
 	    lastUpdate: string;
 	
@@ -209,6 +443,8 @@ export namespace model {
 	        this.up6Name = source["up6Name"];
 	        this.up6CharId = source["up6CharId"];
 	        this.up6WeaponId = source["up6WeaponId"];
+	        this.up6Image = source["up6Image"];
+	        this.up6Banner = source["up6Banner"];
 	        this.gachaType = source["gachaType"];
 	        this.lastUpdate = source["lastUpdate"];
 	    }

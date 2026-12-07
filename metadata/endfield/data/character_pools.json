@@ -1,0 +1,310 @@
+[
+  {
+    "id": "beginner",
+    "type": "character",
+    "poolType": "newbie",
+    "poolName": {
+      "zh-cn": "启程寻访",
+      "en-us": "New Horizons",
+      "ja-jp": "旅立ちスカウト",
+      "ko-kr": "여정의 시작 헤드헌팅",
+      "zh-tw": "啟程尋訪",
+      "ru-ru": "Новые горизонты"
+    },
+    "up6Id": null,
+    "assets": {
+      "poolImage": null
+    }
+  },
+  {
+    "id": "joint_1_2_2",
+    "type": "character",
+    "poolType": "extra",
+    "poolName": {
+      "zh-cn": "辉光庆典",
+      "en-us": "Fest of Brilliance"
+    },
+    "up6Id": "chr_0016_laevat",
+    "assets": {
+      "poolImage": null
+    }
+  },
+  {
+    "id": "rerun_chr_aglina",
+    "type": "character",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "致每一个飘游之愿",
+      "en-us": "To Every Wish Adrift",
+      "ja-jp": "ひらり漂うすべての願いへ",
+      "ko-kr": "떠도는 모든 소망에게",
+      "zh-tw": "致每一個飄遊之願",
+      "ru-ru": "Адресовано парящим желаниям"
+    },
+    "up6Id": "chr_0013_aglina",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/rerun_chr_aglina.png"
+    }
+  },
+  {
+    "id": "rerun_chr_tangtang",
+    "type": "character",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "祖泉的新流",
+      "en-us": "Ancestral Spring Flows Anew"
+    },
+    "up6Id": "chr_0027_tangtang",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/rerun_chr_tangtang.png"
+    }
+  },
+  {
+    "id": "rerun_chr_yvonne",
+    "type": "character",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "绚丽异彩",
+      "en-us": "Resplendent Spectrum"
+    },
+    "up6Id": "chr_0017_yvonne",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/rerun_chr_yvonne.png"
+    }
+  },
+  {
+    "id": "special_1_0_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "熔火灼痕",
+      "en-us": "Scars of the Forge",
+      "ja-jp": "灼熱焔痕",
+      "ko-kr": "불꽃에 그을린 상흔",
+      "zh-tw": "熔火灼痕",
+      "ru-ru": "Раскаленные шрамы"
+    },
+    "up6Id": "chr_0016_laevat",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_0_1.png"
+    }
+  },
+  {
+    "id": "special_1_0_2",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "热烈色彩",
+      "en-us": "Hues of Passion",
+      "ja-jp": "超イケイケカラフル",
+      "ko-kr": "격정의 색채",
+      "zh-tw": "熱烈色彩",
+      "ru-ru": "Оттенки страсти"
+    },
+    "up6Id": "chr_0017_yvonne",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_0_2.png"
+    }
+  },
+  {
+    "id": "special_1_0_3",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "轻飘飘的信使",
+      "en-us": "The Floaty Messenger",
+      "ja-jp": "ふわふわトランスポーター",
+      "ko-kr": "전달자의 바람",
+      "zh-tw": "輕飄飄的信使",
+      "ru-ru": "Летучий гонец"
+    },
+    "up6Id": "chr_0013_aglina",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_0_3.png"
+    }
+  },
+  {
+    "id": "special_1_1_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "河流的女儿",
+      "en-us": "River's Daughter",
+      "ja-jp": "水の申し子",
+      "ko-kr": "강에서 태어난 소녀",
+      "zh-tw": "河流的女兒",
+      "ru-ru": "Дочь рек"
+    },
+    "up6Id": "chr_0027_tangtang",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_1_1.png"
+    }
+  },
+  {
+    "id": "special_1_1_2",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "狼珀",
+      "en-us": "Wolf Pearl",
+      "ja-jp": "ウルフパール",
+      "ko-kr": "울프펄",
+      "zh-tw": "狼珀",
+      "ru-ru": "Жемчужина Стаи"
+    },
+    "up6Id": "chr_0028_wulfa",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_1_2.png"
+    }
+  },
+  {
+    "id": "special_1_2_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "春雷动，万物生",
+      "en-us": "Thunder of Renewal"
+    },
+    "up6Id": "chr_0030_zhuangfy",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_2_1.png"
+    }
+  },
+  {
+    "id": "special_1_3_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "拳出无悔",
+      "en-us": "Fists of No Regrets"
+    },
+    "up6Id": "chr_0031_mifu",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_3_1.png"
+    }
+  },
+  {
+    "id": "special_1_3_2",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "逐罪者",
+      "en-us": "Expunger of Sin"
+    },
+    "up6Id": "chr_0033_camille",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_3_2.png"
+    }
+  },
+  {
+    "id": "special_1_4_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "临渊望北",
+      "en-us": "North Yearns the Rift Vigile"
+    },
+    "up6Id": "chr_0032_lizhiyan",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_4_1.png"
+    }
+  },
+  {
+    "id": "special_1_4_2",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "晨星于此闪耀",
+      "en-us": "Good Morning from Your Dawnstar"
+    },
+    "up6Id": "chr_0035_liino",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_4_2.png"
+    }
+  },
+  {
+    "id": "special_1_5_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "冬猎",
+      "en-us": "Winter Hunt",
+      "ja-jp": "冬狩",
+      "ko-kr": "겨울 사냥",
+      "zh-tw": "冬獵",
+      "ru-ru": "Зимняя охота"
+    },
+    "up6Id": "chr_0034_typhoea",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_5_1.png"
+    }
+  },
+  {
+    "id": "special_1_6_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "万物更新",
+      "en-us": "Rejuvenation",
+      "ja-jp": "万象一新",
+      "ko-kr": "만물의 재구성",
+      "zh-tw": "萬物更新",
+      "ru-ru": "Преображение"
+    },
+    "up6Id": "chr_0036_jsspsi",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_6_1.png"
+    }
+  },
+  {
+    "id": "special_1_6_2",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "烟火邀星河",
+      "en-us": "The Hearth Fire Beckons the Starry Flow",
+      "ja-jp": "人煙の牽く天河",
+      "ko-kr": "은하수를 부르는 불꽃",
+      "zh-tw": "煙火邀星河",
+      "ru-ru": "Звездный поток бежит навстречу очагу"
+    },
+    "up6Id": "chr_0037_minghe",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_6_2.png"
+    }
+  },
+  {
+    "id": "special_1_7_1",
+    "type": "character",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "锻砧、行囊与蜜糖",
+      "en-us": "Anvil, Backpack, Plus A Pot o'Honey",
+      "ja-jp": "「かじ」とバッグとハチミツ！",
+      "ko-kr": "모루, 배낭, 그리고 벌꿀",
+      "zh-tw": "鍛砧、行囊與蜜糖",
+      "ru-ru": "Наковальня, рюкзак да горшочек меда"
+    },
+    "up6Id": "chr_0040_sweetpie",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/special_1_7_1.png"
+    }
+  },
+  {
+    "id": "standard",
+    "type": "character",
+    "poolType": "normal",
+    "poolName": {
+      "zh-cn": "基础寻访",
+      "en-us": "Basic Headhunting",
+      "ja-jp": "通常スカウト",
+      "ko-kr": "기초 헤드헌팅",
+      "zh-tw": "基礎尋訪",
+      "ru-ru": "Стандартный наем"
+    },
+    "up6Id": null,
+    "assets": {
+      "poolImage": null
+    }
+  }
+]

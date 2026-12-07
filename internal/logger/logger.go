@@ -51,7 +51,7 @@ func InitLogger() {
 	core := zapcore.NewTee(fileCore, consoleCore)
 	Log = zap.New(core, zap.AddCaller())
 
-	Log.Info("Endfield Terminal System Startup", zap.String("version", "v1.8.1"))
+	Log.Info("Endfield Terminal System Startup", zap.String("version", "v2.0.0"))
 }
 
 func Sync() {

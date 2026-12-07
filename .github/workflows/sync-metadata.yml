@@ -1,0 +1,50 @@
+name: Sync Metadata
+
+on:
+  schedule:
+    # Every ~10 days (1st, 11th, 21st at 04:00 UTC / 12:00 UTC+8)
+    - cron: '0 4 1,11,21 * *'
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Metadata scope to sync'
+        required: false
+        default: 'endfield'
+      source:
+        description: 'Optional custom mirror base URL'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+
+      - name: Run metadata sync tool
+        run: |
+          SCOPE="${{ github.event.inputs.scope || 'endfield' }}"
+          SOURCE="${{ github.event.inputs.source || '' }}"
+          go run ./cmd/sync-metadata -scope="${SCOPE}" -out="metadata" -source="${SOURCE}" -concurrency=8
+
+      - name: Check for changes and commit
+        run: |
+          if [ -z "$(git status --porcelain metadata/)" ]; then
+            echo "Metadata is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metadata/
+          VERSION=$(grep -m1 '"packageVersion"' metadata/manifest.json | sed -E 's/.*"packageVersion": *"([^"]+)".*/\1/')
+          git commit -m "chore(metadata): sync endfield metadata (${VERSION}) [skip ci]"
+          git push

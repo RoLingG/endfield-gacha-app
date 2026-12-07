@@ -5,6 +5,7 @@ import (
 	"Go_Arknights_Gacha_App/internal/auth"
 	"Go_Arknights_Gacha_App/internal/export"
 	"Go_Arknights_Gacha_App/internal/logger"
+	"Go_Arknights_Gacha_App/internal/metadata"
 	"Go_Arknights_Gacha_App/internal/model"
 	"Go_Arknights_Gacha_App/internal/storage"
 	"Go_Arknights_Gacha_App/internal/update"
@@ -31,11 +32,14 @@ type App struct {
 	ctx        context.Context
 	cancelFunc context.CancelFunc
 	mu         sync.Mutex
+	metaMgr    *metadata.Manager
 }
 
 // NewApp creates a new App application struct
-func NewApp() *App {
-	return &App{}
+func NewApp(metaMgr *metadata.Manager) *App {
+	return &App{
+		metaMgr: metaMgr,
+	}
 }
 
 func (a *App) startup(ctx context.Context) {
@@ -490,6 +494,8 @@ func buildWeaponConfig(poolID string, resp *model.PoolContentResponse, currentTi
 		PoolName:   resp.Data.Pool.PoolName,
 		PoolType:   resp.Data.Pool.PoolType,
 		Up6Name:    resp.Data.Pool.Up6Name,
+		Up6Image:   resp.Data.Pool.Up6Image,
+		Up6Banner:  resp.Data.Pool.Up6Banner,
 		GachaType:  resp.Data.Pool.PoolGachaType,
 		LastUpdate: currentTime,
 	}
@@ -557,6 +563,8 @@ func (a *App) UpdatePoolConfig() (string, error) {
 			PoolName:   resp.Data.Pool.PoolName,
 			PoolType:   resp.Data.Pool.PoolType,
 			Up6Name:    resp.Data.Pool.Up6Name,
+			Up6Image:   resp.Data.Pool.Up6Image,
+			Up6Banner:  resp.Data.Pool.Up6Banner,
 			GachaType:  resp.Data.Pool.PoolGachaType,
 			LastUpdate: currentTime,
 		}
@@ -593,6 +601,8 @@ func (a *App) UpdatePoolConfig() (string, error) {
 			PoolName:   resp.Data.Pool.PoolName,
 			PoolType:   resp.Data.Pool.PoolType,
 			Up6Name:    resp.Data.Pool.Up6Name,
+			Up6Image:   resp.Data.Pool.Up6Image,
+			Up6Banner:  resp.Data.Pool.Up6Banner,
 			GachaType:  resp.Data.Pool.PoolGachaType,
 			LastUpdate: currentTime,
 		}
@@ -704,6 +714,80 @@ func (a *App) GetPoolConfig() (*model.PoolConfigList, error) {
 		return nil, err
 	}
 	return config, nil
+}
+
+// ================= Metadata Management =================
+
+// GetMetadataStatus 返回当前 Metadata 版本、来源（local/bundled）及可用镜像列表
+func (a *App) GetMetadataStatus() metadata.MetadataStatus {
+	if a.metaMgr == nil {
+		return metadata.MetadataStatus{Source: "none", Sources: metadata.DefaultSources()}
+	}
+	return a.metaMgr.GetStatus()
+}
+
+// GetEndFieldMetadataIndex 返回融合了 ArkMetaData 与本地官方 pool_config 的轻量化资源索引
+func (a *App) GetEndFieldMetadataIndex() (*metadata.EndFieldMetadataIndex, error) {
+	if a.metaMgr == nil {
+		return nil, fmt.Errorf("metadata manager not initialized")
+	}
+	poolCfg, err := storage.LoadPoolConfig()
+	if err != nil {
+		logger.Log.Warn("Failed to load pool config while building metadata index", zap.Error(err))
+	}
+	return a.metaMgr.BuildEndFieldIndex(poolCfg), nil
+}
+
+// SyncMetadata 从远程镜像增量更新 EndField Metadata 到 userdata/metadata/
+func (a *App) SyncMetadata(customBaseURL string) (*metadata.SyncResult, error) {
+	logger.Log.Info("Frontend requested: SyncMetadata", zap.String("custom_base_url", customBaseURL))
+	if a.metaMgr == nil {
+		return nil, fmt.Errorf("metadata manager not initialized")
+	}
+	ctx := a.startCancellableOperation()
+	defer a.clearCancelFunc()
+
+	res, err := a.metaMgr.SyncEndField(ctx, customBaseURL, func(p metadata.SyncProgress) {
+		if a.ctx != nil {
+			wailsRuntime.EventsEmit(a.ctx, "metadata-sync-progress", p)
+		}
+	})
+	if err != nil {
+		logger.Log.Error("Metadata sync failed", zap.Error(err))
+		return nil, err
+	}
+	logger.Log.Info("Metadata synced",
+		zap.String("source", res.SourceName),
+		zap.String("version", res.PackageVersion),
+		zap.Int("downloaded", res.Downloaded),
+		zap.Int("skipped", res.Skipped),
+	)
+	return res, nil
+}
+
+// SyncMetadataAuto 在 Loading 阶段自动增量同步缺失或更新的素材图片（带超时保护，不影响主流程）
+func (a *App) SyncMetadataAuto() (*metadata.SyncResult, error) {
+	logger.Log.Info("Frontend requested: SyncMetadataAuto")
+	if a.metaMgr == nil {
+		return nil, fmt.Errorf("metadata manager not initialized")
+	}
+
+	res, err := a.metaMgr.SyncEndFieldAuto(context.Background(), func(p metadata.SyncProgress) {
+		if a.ctx != nil {
+			wailsRuntime.EventsEmit(a.ctx, "metadata-sync-progress", p)
+		}
+	})
+	if err != nil {
+		logger.Log.Warn("Auto metadata sync failed (non-fatal)", zap.Error(err))
+		return nil, err
+	}
+	logger.Log.Info("Auto metadata sync completed",
+		zap.String("source", res.SourceName),
+		zap.String("version", res.PackageVersion),
+		zap.Int("downloaded", res.Downloaded),
+		zap.Int("skipped", res.Skipped),
+	)
+	return res, nil
 }
 
 // CheckUpdate 检测是否有新版本，检测失败时 HasUpdate 为 false

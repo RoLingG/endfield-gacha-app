@@ -121,7 +121,7 @@ func mapWeaponToRow(w model.EndFieldWeaponInfo) []interface{} {
 	return []interface{}{
 		w.GachaTs,
 		w.WeaponID,
-		w.WeaponName,
+		weaponDisplayName(w),
 		w.WeaponType,
 		w.Rarity,
 		w.PoolName,
