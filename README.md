@@ -5,19 +5,19 @@
 一个极简、安全且具有沉浸式**终末地 (Endfield) 工业风格**的官服/B服抽卡记录分析工具。
 基于 Wails v2 + Vue 3 构建，无需上传数据，完全本地处理数据，提供良好的数据可视化与素材展示体验。
 
-![Preview](assets/efaimgs1.png)
+![启动主页 - 双栏终端控制台](assets/preview_01_home.png)
 
-![Preview](assets/efaimgs2.png)
+![Web Token 凭证接入](assets/preview_02_token.png)
 
-![Preview](assets/efaimgs3.png)
+![数据同步与素材加载](assets/preview_03_loading.png)
 
-![Preview](assets/efaimgs4.png)
+![单池概览与卡池 Banner 卡片](assets/preview_04_pool_overview.png)
 
-![Preview](assets/efaimgs5.png)
+![全部寻访汇总与记录明细](assets/preview_05_all_summary.png)
 
-![Preview](assets/efaimgs6.png)
+![单池统计分析与池子剖面](assets/preview_06_pool_stats.png)
 
-![Preview](assets/efaimgs7.png)
+![全局抽数分布与月度趋势](assets/preview_07_global_stats.png)
 
 ## ✨ 特性 (Features)
 
