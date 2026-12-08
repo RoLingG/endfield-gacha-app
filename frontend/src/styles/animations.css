@@ -1,3 +1,4 @@
+/* === 通用关键帧动画 === */
 @keyframes app-snackbar-in {
   from {
     opacity: 0;
@@ -138,7 +139,7 @@
   animation: glowCycle 3s ease-in-out infinite;
 }
 
-/* === Whole-Page Tab Stage & Directional Transitions === */
+/* === 主内容页签切换与方向过渡 === */
 .tab-stage {
   width: 100%;
   display: flex;
@@ -172,7 +173,7 @@
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Forward (left -> right tab): leave left, enter from right */
+/* 正向切换（左 → 右页签）：向左离场，从右入场 */
 .tab-slide-forward-leave-to {
   opacity: 0;
   transform: translateX(-22px);
@@ -183,7 +184,7 @@
   transform: translateX(26px);
 }
 
-/* Backward (right -> left tab): leave right, enter from left */
+/* 反向切换（右 → 左页签）：向右离场，从左入场 */
 .tab-slide-backward-leave-to {
   opacity: 0;
   transform: translateX(22px);
@@ -194,7 +195,7 @@
   transform: translateX(-26px);
 }
 
-/* === Pool Banner Internal Crossfade-Slide === */
+/* === 卡池横幅内部交叉滑动过渡 === */
 .pool-banner-layer {
   position: absolute;
   inset: 0;
@@ -242,7 +243,7 @@
   transform: translateX(16px);
 }
 
-/* === Pool Selector Active Label Crisp Swap === */
+/* === 卡池选择器当前项切换过渡 === */
 .pool-label-swap-enter-active {
   will-change: transform, opacity;
   transition:
@@ -267,6 +268,7 @@
   transform: translateY(-4px);
 }
 
+/* === 减弱动态效果适配 === */
 @media (prefers-reduced-motion: reduce) {
   .tab-slide-forward-leave-active,
   .tab-slide-forward-enter-active,

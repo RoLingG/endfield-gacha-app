@@ -1,3 +1,9 @@
+// Package metadata 提供终末地游戏元数据的分层存储、增量同步、索引构建与 HTTP 静态资源服务。
+//
+// 存储架构采用两层回退查找顺序：
+//  1. 用户可写目录（{userdata}/metadata）：运行时增量同步落盘的清单、JSON 与核心图片，优先级最高；
+//  2. 二进制内嵌 embed.FS（metadata/）：编译期静态打包的 manifest.json、endfield/data/*.json 及 3 张赠礼官图，
+//     保证离线首启可用，同时避免将大体积角色/武器/卡池图片打入安装包。
 package metadata
 
 import (
@@ -12,9 +18,10 @@ import (
 	"time"
 )
 
+// UserMetadataDirName 为用户数据目录下存放运行时元数据缓存的子目录名称。
 const UserMetadataDirName = "metadata"
 
-// MetadataStatus reports current active metadata state to the frontend.
+// MetadataStatus 向前端汇报当前生效的元数据版本、数据来源及可用镜像列表。
 type MetadataStatus struct {
 	PackageVersion string      `json:"packageVersion"`
 	GeneratedAt    string      `json:"generatedAt"`
@@ -25,18 +32,18 @@ type MetadataStatus struct {
 	Sources        []SourceDef `json:"sources"`
 }
 
-// Manager provides layered access to metadata assets:
-//  1. User local directory ({userdata}/metadata) — populated by runtime incremental sync
-//  2. Embedded fallback FS (bundled metadata/) — built into the binary (JSON indexes only)
+// Manager 管理元数据的分层只读访问与增量同步调度，查找顺序严格为：
+//  1. 本地用户目录（{userdata}/metadata），覆盖内嵌资源以支持运行时热更新；
+//  2. 编译期静态嵌入的 embed.FS（包含 JSON 索引与 3 张赠礼官图），作为离线兜底。
 type Manager struct {
 	mu          sync.RWMutex
 	userDir     string
 	bundledFS   fs.FS
-	bundledRoot string // prefix inside bundledFS, e.g. "metadata"
+	bundledRoot string // bundledFS 内的根路径前缀，例如 "metadata"
 }
 
-// NewManager creates a layered metadata manager.
-// bundledFS may be nil in unit tests or headless tools.
+// NewManager 创建分层元数据管理器。
+// bundledFS 允许传入 nil（例如单元测试或无内嵌资源的 CLI 工具场景）。
 func NewManager(userMetadataDir string, bundledFS fs.FS, bundledRoot string) *Manager {
 	return &Manager{
 		userDir:     userMetadataDir,
@@ -45,7 +52,7 @@ func NewManager(userMetadataDir string, bundledFS fs.FS, bundledRoot string) *Ma
 	}
 }
 
-// UserDir returns the local writable metadata directory path.
+// UserDir 返回本地可写元数据缓存目录路径。
 func (m *Manager) UserDir() string {
 	return m.userDir
 }
@@ -57,8 +64,8 @@ func (m *Manager) bundledPath(rel string) string {
 	return rel
 }
 
-// ReadFile reads a metadata file with layered lookup (local userDir first, bundledFS fallback).
-// Returns file bytes, an ETag token (short SHA256 or mtime-size), and error.
+// ReadFile 按“本地用户目录优先、内嵌 embed.FS 回退”的分层顺序读取元数据文件。
+// 路径会先经 SanitizeRelPath 防路径穿越校验；返回值依次为文件字节内容、16 位大写 SHA-256 摘要（用作 HTTP ETag）与错误。
 func (m *Manager) ReadFile(relPath string) ([]byte, string, error) {
 	clean, err := SanitizeRelPath(relPath)
 	if err != nil {
@@ -68,7 +75,7 @@ func (m *Manager) ReadFile(relPath string) ([]byte, string, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 
-	// 1. Check user local override directory first.
+	// 优先读取本地覆盖目录，使增量同步的新资源无需重启即可覆盖内嵌版本。
 	if m.userDir != "" {
 		diskPath := filepath.Join(m.userDir, filepath.FromSlash(clean))
 		if data, readErr := os.ReadFile(diskPath); readErr == nil {
@@ -77,7 +84,7 @@ func (m *Manager) ReadFile(relPath string) ([]byte, string, error) {
 		}
 	}
 
-	// 2. Fallback to embedded bundled FS.
+	// 本地未命中时回退至编译期内嵌的 embed.FS。
 	if m.bundledFS != nil {
 		if data, readErr := fs.ReadFile(m.bundledFS, m.bundledPath(clean)); readErr == nil {
 			etag := ComputeBytesSHA256(data)[:16]
@@ -88,8 +95,8 @@ func (m *Manager) ReadFile(relPath string) ([]byte, string, error) {
 	return nil, "", os.ErrNotExist
 }
 
-// ReadManifest loads the active manifest (prefers userDir/manifest.json if present,
-// otherwise falls back to bundledFS/manifest.json).
+// ReadManifest 加载当前生效的 manifest.json 及其来源标识（"local" | "bundled" | "none"）。
+// 优先读取本地用户目录清单；若本地清单不存在、损坏或 Files 为空，则自动回退到内嵌清单。
 func (m *Manager) ReadManifest() (*Manifest, string, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -116,7 +123,7 @@ func (m *Manager) ReadManifest() (*Manifest, string, error) {
 	return nil, "none", os.ErrNotExist
 }
 
-// ReadBundledManifest loads only the embedded manifest.
+// ReadBundledManifest 仅从内嵌 embed.FS 读取静态清单，不查询本地用户目录；不可用时返回 nil。
 func (m *Manager) ReadBundledManifest() *Manifest {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
@@ -135,9 +142,9 @@ func (m *Manager) ReadBundledManifest() *Manifest {
 	return &mf
 }
 
-// BundledFileHashes returns relPath -> SHA256 ONLY for files that actually exist inside bundledFS.
-// When the binary embeds only JSON metadata (manifest.json + endfield/data/*.json), image files
-// listed in manifest.json are excluded so SyncToDir downloads them to userdata/metadata/.
+// BundledFileHashes 返回仅包含“实际存在于 embed.FS 且非空”文件的“相对路径 -> 大写 SHA-256”映射。
+// 之所以必须逐个 Stat 验证，是因为内嵌的 manifest.json 仍记录了所有核心图片条目，但二进制仅嵌入了 JSON 数据；
+// 过滤掉未实际内嵌的图片后，SyncToDir 的二级去重才会正确跳过未变更的 JSON 并下载缺失的核心图片。
 func (m *Manager) BundledFileHashes() map[string]string {
 	bm := m.ReadBundledManifest()
 	if bm == nil || m.bundledFS == nil {
@@ -160,8 +167,8 @@ func (m *Manager) BundledFileHashes() map[string]string {
 	return res
 }
 
-// HasAllCoreImagesOnDisk checks whether every image listed in the active manifest
-// already exists on local disk (or in bundledFS).
+// HasAllCoreImagesOnDisk 检查当前生效清单中的所有核心图片是否均已在本地目录或内嵌 FS 中就绪。
+// 用于启动期自动同步区分“首次冷启动补图”与“日常增量检查”两种超时预算。
 func (m *Manager) HasAllCoreImagesOnDisk() bool {
 	mf, _, err := m.ReadManifest()
 	if err != nil || mf == nil {
@@ -200,19 +207,7 @@ func (m *Manager) HasAllCoreImagesOnDisk() bool {
 	return imageCount > 0
 }
 
-// HasAllGiftIconsOnDisk checks whether every gift icon referenced by the active
-// GiftIndex exists on local disk (or in bundledFS).
-func (m *Manager) HasAllGiftIconsOnDisk() bool {
-	m.mu.RLock()
-	userDir := m.userDir
-	bundledFS := m.bundledFS
-	bundledRoot := m.bundledRoot
-	m.mu.RUnlock()
-
-	return HasAllGiftIconsAvailable(userDir, bundledFS, bundledRoot)
-}
-
-// GetStatus returns current metadata version and source status.
+// GetStatus 汇总当前生效的元数据版本、来源、本地缓存存在状态及默认镜像列表。
 func (m *Manager) GetStatus() MetadataStatus {
 	status := MetadataStatus{
 		Source:   "none",
@@ -234,9 +229,8 @@ func (m *Manager) GetStatus() MetadataStatus {
 	return status
 }
 
-// SyncEndField incrementally updates userdata/metadata from remote mirrors (manual sync).
-// Primary source is bhaoo/ArkMetaData with RoLingG/endfield-gacha-app as fallback mirror;
-// supplemental EndField gift assets are synced afterwards with index-based fallback.
+// SyncEndField 执行手动增量同步，将变更的核心元数据更新至 userdata/metadata。
+// 若传入 customBaseURL，会将其置为最高优先级镜像源，其后依次回退 ArkMetaData 上游源与自建镜像。
 func (m *Manager) SyncEndField(ctx context.Context, customBaseURL string, onProgress func(SyncProgress)) (*SyncResult, error) {
 	if m.userDir == "" {
 		return nil, fmt.Errorf("user metadata directory not initialized")
@@ -252,7 +246,7 @@ func (m *Manager) SyncEndField(ctx context.Context, customBaseURL string, onProg
 	}
 	sources = append(sources, DefaultSources()...)
 
-	res, err := SyncToDir(ctx, SyncOptions{
+	return SyncToDir(ctx, SyncOptions{
 		Scope:         ScopeEndfield,
 		TargetDir:     m.userDir,
 		Sources:       sources,
@@ -262,52 +256,26 @@ func (m *Manager) SyncEndField(ctx context.Context, customBaseURL string, onProg
 		Timeout:       25 * time.Second,
 		OnProgress:    onProgress,
 	})
-	if err != nil {
-		return nil, err
-	}
-
-	// Supplemental automated gift metadata sync; if GameData tables fail, fall back
-	// to syncing missing icons listed in the existing/bundled gifts.json.
-	giftOpts := GiftSyncOptions{
-		TargetDir:   m.userDir,
-		BundledFS:   m.bundledFS,
-		BundledRoot: m.bundledRoot,
-		Concurrency: 8,
-		PruneUnused: true,
-		Timeout:     20 * time.Second,
-		OnProgress:  onProgress,
-	}
-	giftRes, giftErr := SyncEndFieldGifts(ctx, giftOpts)
-	if giftErr != nil {
-		giftRes, _ = SyncGiftIconsFromExistingIndex(ctx, giftOpts)
-	}
-	mergeGiftSyncResult(res, giftRes)
-
-	return res, nil
 }
 
-// SyncEndFieldAuto runs a fast, bounded incremental sync designed for the Loading screen:
-//   - On first launch (when images are not yet cached on disk), downloads missing core & gift
-//     images concurrently into userdata/metadata/ with a 60s overall budget.
-//   - On subsequent launches (all images already on disk & manifest unchanged), skips the 3 MB
-//     ItemTable.json check so Loading finishes in ~150-300ms.
-//   - Never panics or corrupts local files if offline or timed out.
+// SyncEndFieldAuto 面向启动 Loading 界面执行有超时边界的增量同步：
+//   - 首次启动（核心图片尚未落地）：放宽总预算至 60s（单请求 12s），并发补齐缺失图片至 userdata/metadata/；
+//   - 后续启动（核心图片已就绪且清单无变更）：收敛总预算为 12s（单请求 8s），常规网络下约 150-300ms 零下载完成；
+//   - 离线或超时时由 Fail-Fast 与原子写盘保证不破坏已有本地缓存。
 func (m *Manager) SyncEndFieldAuto(ctx context.Context, onProgress func(SyncProgress)) (*SyncResult, error) {
-	return m.syncEndFieldAutoWithSources(ctx, DefaultSources(), DefaultGiftDataSources(), DefaultGiftIconSources(), onProgress)
+	return m.syncEndFieldAutoWithSources(ctx, DefaultSources(), onProgress)
 }
 
 func (m *Manager) syncEndFieldAutoWithSources(
 	ctx context.Context,
 	sources []SourceDef,
-	giftDataSources []SourceDef,
-	giftIconSources []GiftIconSourceDef,
 	onProgress func(SyncProgress),
 ) (*SyncResult, error) {
 	if m.userDir == "" {
 		return nil, fmt.Errorf("user metadata directory not initialized")
 	}
 
-	needsInitialImages := !m.HasAllCoreImagesOnDisk() || !m.HasAllGiftIconsOnDisk()
+	needsInitialImages := !m.HasAllCoreImagesOnDisk()
 	overallTimeout := 12 * time.Second
 	reqTimeout := 8 * time.Second
 	if needsInitialImages {
@@ -315,18 +283,14 @@ func (m *Manager) syncEndFieldAutoWithSources(
 		reqTimeout = 12 * time.Second
 	}
 
+	// 尊重调用方外部已设置的 Deadline，避免覆盖更严格的取消时限。
 	if _, hasDeadline := ctx.Deadline(); !hasDeadline {
 		var cancel context.CancelFunc
 		ctx, cancel = context.WithTimeout(ctx, overallTimeout)
 		defer cancel()
 	}
 
-	bundledVersion := ""
-	if bm := m.ReadBundledManifest(); bm != nil {
-		bundledVersion = bm.PackageVersion
-	}
-
-	res, err := SyncToDir(ctx, SyncOptions{
+	return SyncToDir(ctx, SyncOptions{
 		Scope:         ScopeEndfield,
 		TargetDir:     m.userDir,
 		Sources:       sources,
@@ -336,60 +300,4 @@ func (m *Manager) syncEndFieldAutoWithSources(
 		Timeout:       reqTimeout,
 		OnProgress:    onProgress,
 	})
-	if err != nil {
-		return nil, err
-	}
-
-	allGiftsPresent := m.HasAllGiftIconsOnDisk()
-	versionMatchesBundled := bundledVersion != "" && res.PackageVersion == bundledVersion
-
-	// Fast-path: core manifest unchanged AND all gift icons already on disk -> skip 3 MB ItemTable.json.
-	if !res.Updated && res.Downloaded == 0 && allGiftsPresent {
-		return res, nil
-	}
-
-	giftOpts := GiftSyncOptions{
-		TargetDir:   m.userDir,
-		DataSources: giftDataSources,
-		IconSources: giftIconSources,
-		BundledFS:   m.bundledFS,
-		BundledRoot: m.bundledRoot,
-		Concurrency: 8,
-		PruneUnused: true,
-		Timeout:     reqTimeout,
-		OnProgress:  onProgress,
-	}
-
-	var giftRes *GiftSyncResult
-	if versionMatchesBundled {
-		// Bundled gifts.json already matches this upstream release — just download missing gift PNGs
-		// directly (skips the 3 MB ItemTable.json for a much faster first launch).
-		if !allGiftsPresent {
-			giftRes, _ = SyncGiftIconsFromExistingIndex(ctx, giftOpts)
-		}
-	} else {
-		// Remote manifest is newer than the binary's bundled release -> sync full gift tables,
-		// falling back to existing index icons if GameData channels are temporarily unreachable.
-		var giftErr error
-		giftRes, giftErr = SyncEndFieldGifts(ctx, giftOpts)
-		if giftErr != nil {
-			giftRes, _ = SyncGiftIconsFromExistingIndex(ctx, giftOpts)
-		}
-	}
-	mergeGiftSyncResult(res, giftRes)
-
-	return res, nil
-}
-
-func mergeGiftSyncResult(res *SyncResult, giftRes *GiftSyncResult) {
-	if res == nil || giftRes == nil {
-		return
-	}
-	res.TotalFiles += giftRes.TotalIcons
-	res.Downloaded += giftRes.Downloaded
-	res.Skipped += giftRes.Skipped
-	res.Removed += giftRes.Removed
-	if giftRes.Updated {
-		res.Updated = true
-	}
 }

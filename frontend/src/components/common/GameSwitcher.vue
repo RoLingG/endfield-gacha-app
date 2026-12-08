@@ -1,6 +1,5 @@
 <script setup lang="ts">
-// Reserved multi-game switcher slot for Phase 2 (Arknights merge).
-// Currently hidden while only Endfield is enabled.
+// 预留多游戏切换插槽（供后续接入明日方舟视图），当前仅启用终末地时保持隐藏
 defineProps<{
   visible?: boolean;
 }>();

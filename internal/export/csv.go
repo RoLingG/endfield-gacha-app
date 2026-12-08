@@ -12,15 +12,16 @@ import (
 	"go.uber.org/zap"
 )
 
+// formatTimestamp 将毫秒级 Unix 时间戳字符串格式化为本地时间；解析失败时原样返回。
 func formatTimestamp(ts string) string {
-	// 十进制 Unix 时间戳转换成 int64 类型
 	ms, err := strconv.ParseInt(ts, 10, 64)
 	if err != nil {
-		return ts // 解析失败返回原值
+		return ts
 	}
 	return time.UnixMilli(ms).Format("2006-01-02 15:04:05")
 }
 
+// charDisplayName 返回角色导出显示名，优先使用含特殊赠礼文案的 NameText，为空时回退到 CharName。
 func charDisplayName(c model.EndFieldCharInfo) string {
 	if c.NameText != "" {
 		return c.NameText
@@ -28,6 +29,7 @@ func charDisplayName(c model.EndFieldCharInfo) string {
 	return c.CharName
 }
 
+// weaponDisplayName 返回武器导出显示名，优先使用含特殊赠礼文案的 NameText，为空时回退到 WeaponName。
 func weaponDisplayName(w model.EndFieldWeaponInfo) string {
 	if w.NameText != "" {
 		return w.NameText
@@ -35,6 +37,8 @@ func weaponDisplayName(w model.EndFieldWeaponInfo) string {
 	return w.WeaponName
 }
 
+// SaveToCSV 将角色与武器寻访记录导出为 UTF-8（带 BOM）编码的 CSV 文件。
+// 当两类记录均非空时会在分区之间插入空行分隔；任一切片为空时跳过对应分区。
 func SaveToCSV(filePath string, chars []model.EndFieldCharInfo, weapons []model.EndFieldWeaponInfo) error {
 	f, err := os.Create(filePath)
 	if err != nil {
@@ -45,7 +49,7 @@ func SaveToCSV(filePath string, chars []model.EndFieldCharInfo, weapons []model.
 			fmt.Printf("关闭文件失败: %v\n", cerr)
 		}
 	}()
-	// 写入 BOM 标记为 UTF-8 字符
+	// 写入 UTF-8 BOM，避免 Excel 直接打开 CSV 时中文乱码
 	if _, err := f.Write([]byte{0xEF, 0xBB, 0xBF}); err != nil {
 		return fmt.Errorf("写入BOM失败: %v", err)
 	}

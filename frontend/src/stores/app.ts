@@ -17,6 +17,7 @@ import {
 import { wailsApi } from '@/services/wails';
 import { t } from '@/i18n';
 
+/** 全屏加载遮罩动画阶段 */
 export type LoadingPhase = 'hidden' | 'entering' | 'shown' | 'exiting';
 
 const THEME_CONFIGS: Record<
@@ -57,31 +58,34 @@ const THEME_CONFIGS: Record<
 let snackbarIdSeq = 0;
 let loadingSeq = 0;
 
+/** 全局应用状态 Store：负责主题切换、加载遮罩状态机、消息队列、确认弹窗与版本更新检查 */
 export const useAppStore = defineStore('app', () => {
-  // Multi-game state (Phase 2 reserves 'arknights')
+  // 多游戏与全局界面状态（预留 'arknights' 供后续扩展）
   const activeGame = ref<GameId>('endfield');
   const theme = ref<ThemeMode>('night');
   const themeVersion = ref(0);
   const isMaximized = ref(false);
 
-  // Loading & Fetching state
+  // 数据抓取与全屏加载遮罩状态
   const isFetching = ref(false);
   const loadingPhase = ref<LoadingPhase>('hidden');
   const loadingMainText = ref('SYSTEM SYNCHRONIZING...');
   const loadingSubText = ref('ACCESSING HG_WEBVIEW_LOG // SECURE');
 
-  // App loaded (main view vs auth card)
+  // 主视图挂载标记（false 显示认证页，true 显示主分析视图）
   const appLoaded = ref(false);
 
-  // Snackbars & Dialog
+  // 全局提示队列与确认弹窗
   const snackbars = ref<SnackbarItem[]>([]);
   const activeDialog = ref<DialogRequest | null>(null);
 
+  /** 切换当前游戏标识并同步到 `body[data-game]` 主题作用域 */
   function setGame(game: GameId): void {
     activeGame.value = game;
     document.body.setAttribute('data-game', game);
   }
 
+  /** 应用指定主题，同步 CSS 变量、Chart.js 全局配色并递增 `themeVersion` 通知图表重绘 */
   function applyTheme(next: ThemeMode): void {
     theme.value = next;
     const cfg = THEME_CONFIGS[next] || THEME_CONFIGS.night;
@@ -105,11 +109,16 @@ export const useAppStore = defineStore('app', () => {
     themeVersion.value++;
   }
 
+  /** 启动时从 `localStorage` 恢复用户主题偏好（缺省为 `'night'`） */
   function initTheme(): void {
     const saved = (localStorage.getItem(THEME_STORAGE_KEY) as ThemeMode | null) || 'night';
     applyTheme(saved === 'day' ? 'day' : 'night');
   }
 
+  /**
+   * 切换昼/夜主题并持久化偏好。
+   * 优先通过 View Transition API 播放全屏渐变过渡，不支持时自动回退为直接切换，并忽略过渡中断异常。
+   */
   function toggleTheme(): void {
     const next: ThemeMode = theme.value === 'day' ? 'night' : 'day';
     localStorage.setItem(THEME_STORAGE_KEY, next);
@@ -133,6 +142,7 @@ export const useAppStore = defineStore('app', () => {
     }
   }
 
+  /** 推入一条自动定时关闭的全局 Snackbar 提示，返回其唯一 ID */
   function showSnackbar(options: {
     message: string;
     type?: SnackbarType;
@@ -159,6 +169,7 @@ export const useAppStore = defineStore('app', () => {
     return id;
   }
 
+  /** 触发指定 Snackbar 的退场动画，并在动画结束后从队列移除 */
   function dismissSnackbar(id: number): void {
     const item = snackbars.value.find((s) => s.id === id);
     if (!item || item.leaving) return;
@@ -168,6 +179,7 @@ export const useAppStore = defineStore('app', () => {
     }, 520);
   }
 
+  /** 弹出全局确认对话框并返回用户是否确认的 Promise */
   function confirmDialog(options: {
     headline: string;
     description: string;
@@ -187,6 +199,7 @@ export const useAppStore = defineStore('app', () => {
     });
   }
 
+  /** 关闭当前确认弹窗并向调用方派发确认结果 */
   function closeDialog(confirmed: boolean): void {
     const dlg = activeDialog.value;
     activeDialog.value = null;
@@ -195,6 +208,7 @@ export const useAppStore = defineStore('app', () => {
     }
   }
 
+  /** 显示全屏加载遮罩；通过双帧 rAF 触发入场过渡，并用 `loadingSeq` 守卫防止竞态 */
   function showLoading(mainText: string, subText: string): void {
     const seq = ++loadingSeq;
     loadingMainText.value = mainText;
@@ -210,31 +224,34 @@ export const useAppStore = defineStore('app', () => {
     });
   }
 
+  /** 实时更新加载遮罩的主/副文案 */
   function updateLoadingText(mainText?: string, subText?: string): void {
     if (mainText !== undefined) loadingMainText.value = mainText;
     if (subText !== undefined) loadingSubText.value = subText;
   }
 
+  /**
+   * 播放加载遮罩退场序列并无缝切入主界面（配合 `loadingSeq` 防止中途被新操作打断后错乱）。
+   * 时序与 CSS 退场动画对齐：0..400ms 进度条收起 → 400..800ms 徽标/文案淡出 → 800..1400ms 幕布上拉时挂载主界面，最后卸载遮罩。
+   */
   async function finishLoadingToApp(): Promise<void> {
     const seq = ++loadingSeq;
     loadingPhase.value = 'exiting';
-    // Stage 1 (0..400ms): progress track collapses
-    // Stage 2 (400..800ms): logo & text exit
     await new Promise((r) => setTimeout(r, 780));
     if (seq !== loadingSeq) return;
-    // Mount main view underneath right as the curtain lifts (800..1400ms)
     appLoaded.value = true;
     await new Promise((r) => setTimeout(r, 650));
     if (seq !== loadingSeq) return;
-    // Curtain is 100% off-screen at translateY(-100%); unmount cleanly with zero slide-back
     loadingPhase.value = 'hidden';
   }
 
+  /** 立即隐藏加载遮罩并使所有在途的加载/退场序列失效 */
   function hideLoadingImmediate(): void {
     loadingSeq++;
     loadingPhase.value = 'hidden';
   }
 
+  /** 检查应用版本更新；`silent` 为 true 时仅在检测到新版本时弹出下载提示 */
   async function checkAppUpdate(silent: boolean): Promise<void> {
     try {
       const info = await wailsApi.checkUpdate();

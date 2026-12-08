@@ -16,7 +16,7 @@ const poolConfigFileName = "pool_config.json"
 const discoveredPoolIDsFileName = "discovered_pool_ids.json"
 const poolConfigDirName = "poolConfig"
 
-// getPoolConfigDir 获取卡池配置目录，不存在则创建
+// getPoolConfigDir 返回卡池配置目录（userdata/poolConfig），目录不存在时自动创建。
 func getPoolConfigDir() (string, error) {
 	dataDir, err := GetStorageDir()
 	if err != nil {
@@ -29,22 +29,21 @@ func getPoolConfigDir() (string, error) {
 	return poolConfigDir, nil
 }
 
-// DiscoveredPoolIDs 已发现的卡池ID列表
+// DiscoveredPoolIDs 表示持久化在 discovered_pool_ids.json 中的已发现卡池 ID 集合。
 type DiscoveredPoolIDs struct {
 	CharPoolIDs   []string `json:"charPoolIds"`
 	WeaponPoolIDs []string `json:"weaponPoolIds"`
 	LastUpdate    string   `json:"lastUpdate"`
 }
 
-// SaveDiscoveredPoolIDs 保存发现的卡池ID
+// SaveDiscoveredPoolIDs 将新发现的角色或武器卡池 ID 去重后追加保存到 discovered_pool_ids.json。
+// isWeapon 为 true 时更新武器池列表，否则更新角色池列表；无新增 ID 时跳过写盘。
 func SaveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
-	// 先加载现有的
 	existing, err := LoadDiscoveredPoolIDs()
 	if err != nil {
 		return fmt.Errorf("加载现有pool_id失败: %v", err)
 	}
 
-	// 根据类型选择对应的字段
 	var existingIDs *[]string
 	if isWeapon {
 		existingIDs = &existing.WeaponPoolIDs
@@ -52,13 +51,11 @@ func SaveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 		existingIDs = &existing.CharPoolIDs
 	}
 
-	// 构建现有 ID 集合
 	existingSet := make(map[string]bool)
 	for _, id := range *existingIDs {
 		existingSet[id] = true
 	}
 
-	// 追加不重复的 pool_id
 	addedCount := 0
 	for _, id := range poolIDs {
 		if !existingSet[id] {
@@ -71,7 +68,7 @@ func SaveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 	existing.LastUpdate = time.Now().Format(time.DateTime)
 
 	if addedCount == 0 {
-		return nil // 没有新增，不需要写入
+		return nil
 	}
 
 	poolConfigDir, err := getPoolConfigDir()
@@ -101,23 +98,20 @@ func SaveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 	return nil
 }
 
-// RemoveDiscoveredPoolIDs 从 discovered_pool_ids.json 剔除指定卡池ID（死池清理）
-// 仅应在 FetchPoolContent 明确返回 404/Pool not found（官方无开放此池数据）时调用
-// 网络超时等临时错误不得调用，防止误杀活池，剔除后原子重写文件
+// RemoveDiscoveredPoolIDs 从 discovered_pool_ids.json 中剔除指定卡池 ID（死池清理），并通过 .tmp 重命名原子重写文件。
+// 仅应在 FetchPoolContent 明确返回 404 或 "Pool not found"（官方未开放该池数据）时调用；
+// 网络超时等临时错误严禁调用，防止误删活池。无匹配项时跳过写盘。
 func RemoveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
-	// 先加载现有列表
 	existing, err := LoadDiscoveredPoolIDs()
 	if err != nil {
 		return fmt.Errorf("加载现有pool_id失败: %v", err)
 	}
 
-	// 构建待剔除集合
 	removeSet := make(map[string]bool, len(poolIDs))
 	for _, id := range poolIDs {
 		removeSet[id] = true
 	}
 
-	// 根据类型选择目标字段并过滤
 	var target *[]string
 	if isWeapon {
 		target = &existing.WeaponPoolIDs
@@ -137,7 +131,7 @@ func RemoveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 	*target = filtered
 
 	if removedCount == 0 {
-		return nil // 没有可剔除项，不写文件
+		return nil
 	}
 
 	existing.LastUpdate = time.Now().Format(time.DateTime)
@@ -153,7 +147,7 @@ func RemoveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 		return fmt.Errorf("序列化失败: %v", err)
 	}
 
-	// 先写 .tmp 再 rename，避免写一半崩溃导致 ID 列表损坏
+	// 先写入 .tmp 再重命名替换，避免写入中途崩溃导致卡池 ID 列表损坏
 	tmpPath := configPath + ".tmp"
 	if err := os.WriteFile(tmpPath, data, 0644); err != nil {
 		return fmt.Errorf("写入临时文件失败: %v", err)
@@ -175,7 +169,8 @@ func RemoveDiscoveredPoolIDs(poolIDs []string, isWeapon bool) error {
 	return nil
 }
 
-// LoadDiscoveredPoolIDs 加载已发现的卡池ID列表
+// LoadDiscoveredPoolIDs 加载本地持久化的已发现卡池 ID 列表。
+// 文件不存在时返回包含空切片的结构体而非错误，且保证返回的切片字段非 nil。
 func LoadDiscoveredPoolIDs() (*DiscoveredPoolIDs, error) {
 	poolConfigDir, err := getPoolConfigDir()
 	if err != nil {
@@ -196,7 +191,7 @@ func LoadDiscoveredPoolIDs() (*DiscoveredPoolIDs, error) {
 		return nil, fmt.Errorf("解析文件失败: %v", err)
 	}
 
-	// 确保切片不为 nil
+	// 避免 JSON 序列化返回给前端时切片字段变为 null
 	if result.CharPoolIDs == nil {
 		result.CharPoolIDs = []string{}
 	}
@@ -207,15 +202,15 @@ func LoadDiscoveredPoolIDs() (*DiscoveredPoolIDs, error) {
 	return &result, nil
 }
 
-// SavePoolConfig 保存卡池配置到文件（追加写入，自动去重）
+// SavePoolConfig 将新卡池配置去重后追加保存到 pool_config.json，并返回更新摘要文案。
+// isWeapon 为 true 时仅合并武器池配置，否则仅合并角色池配置；
+// 去重优先使用 PoolID，若旧数据中 PoolID 为空则回退按 PoolName 匹配。
 func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, error) {
-	// 先加载现有配置
 	existing, err := LoadPoolConfig()
 	if err != nil {
 		return "", fmt.Errorf("加载现有配置失败: %v", err)
 	}
 
-	// 根据类型选择对应的字段
 	var existingPools *[]model.PoolConfig
 	if isWeapon {
 		existingPools = &existing.WeaponPools
@@ -223,8 +218,7 @@ func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, err
 		existingPools = &existing.CharPools
 	}
 
-	// 构建现有卡池的去重键集合，用于快速查重
-	// 优先用 PoolID，老数据 PoolID 为空串时回退按 PoolName 匹配
+	// 优先以 PoolID 去重；兼容早期落盘数据 PoolID 为空的情况，回退按 PoolName 匹配
 	existingKeys := make(map[string]bool)
 	for _, pool := range *existingPools {
 		key := pool.PoolID
@@ -234,7 +228,6 @@ func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, err
 		existingKeys[key] = true
 	}
 
-	// 根据类型选择对应的新卡池列表
 	var newPools []model.PoolConfig
 	if isWeapon {
 		newPools = configList.WeaponPools
@@ -242,8 +235,6 @@ func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, err
 		newPools = configList.CharPools
 	}
 
-	// 追加不重复的新卡池，去除重复键值
-	// 优先 PoolID，老数据回退按 PoolName
 	addedCount := 0
 	for _, newPool := range newPools {
 		key := newPool.PoolID
@@ -262,7 +253,6 @@ func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, err
 		msg = "卡池配置无变动 / Pool config unchanged"
 	}
 
-	// 更新时间戳
 	if configList.LastUpdate != "" {
 		existing.LastUpdate = configList.LastUpdate
 	}
@@ -295,7 +285,8 @@ func SavePoolConfig(configList model.PoolConfigList, isWeapon bool) (string, err
 	return msg, nil
 }
 
-// LoadPoolConfig 加载卡池配置
+// LoadPoolConfig 加载本地持久化的卡池配置列表（pool_config.json）。
+// 配置文件不存在时返回包含空切片的结构体而非错误，且保证返回的切片字段非 nil。
 func LoadPoolConfig() (*model.PoolConfigList, error) {
 	poolConfigDir, err := getPoolConfigDir()
 	if err != nil {
@@ -316,7 +307,7 @@ func LoadPoolConfig() (*model.PoolConfigList, error) {
 		return nil, fmt.Errorf("解析配置文件失败: %v", err)
 	}
 
-	// 确保切片不为 nil
+	// 避免 JSON 序列化返回给前端时切片字段变为 null
 	if configList.CharPools == nil {
 		configList.CharPools = []model.PoolConfig{}
 	}

@@ -5,8 +5,9 @@ import (
 	"strings"
 )
 
-// IsNewer 比较两个版本号，latest 大于 current 时返回 true
-// 版本形如 v1.7.0 或 1.7.0，逐段按数值比较，避免 1.10.0 被误判为小于 1.9.0
+// IsNewer 比较两个 SemVer 风格的版本号，当 latest 高于 current 时返回 true。
+// 支持带或不带 v/V 前缀（如 v1.7.0、1.7.0），逐段按整数比较以避免 1.10.0 被误判为小于 1.9.0；
+// 段数不一致时缺失段按 0 补齐，预发布后缀（如 -beta）仅取其前的数字段参与比较。
 func IsNewer(latest, current string) bool {
 	l := parseSegments(latest)
 	c := parseSegments(current)
@@ -29,7 +30,7 @@ func IsNewer(latest, current string) bool {
 	return false
 }
 
-// parseSegments 剥离 v 前缀后按 . 切分并转数字，非数字段按 0 处理
+// parseSegments 剥离空白及 v/V 前缀后按 "." 切分为整数段；非数字段按 0 处理。
 func parseSegments(v string) []int {
 	v = strings.TrimSpace(v)
 	v = strings.TrimPrefix(v, "v")
@@ -40,7 +41,7 @@ func parseSegments(v string) []int {
 	parts := strings.Split(v, ".")
 	segments := make([]int, 0, len(parts))
 	for _, p := range parts {
-		// 容忍 1.7.0-beta 这类后缀，取数字前缀
+		// 容忍 1.7.0-beta 等预发布后缀，仅提取每段开头的数字前缀
 		digit := p
 		for i, r := range p {
 			if r < '0' || r > '9' {

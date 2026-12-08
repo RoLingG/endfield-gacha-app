@@ -1,6 +1,11 @@
 import { onUnmounted, shallowRef, type Ref } from 'vue';
 import Chart, { type ChartConfiguration, type ChartType } from 'chart.js/auto';
 
+/**
+ * Chart.js 实例生命周期封装。
+ * 卸载时若 canvas 仍挂载在 DOM 中（说明父级 `<Transition>` 正在播放离场动画），
+ * 延迟 200ms 再销毁实例，避免离场瞬间画布闪白。
+ */
 export function useChart<TType extends ChartType = ChartType>(
   canvasRef: Ref<HTMLCanvasElement | null>,
 ) {
@@ -26,9 +31,7 @@ export function useChart<TType extends ChartType = ChartType>(
     const instance = chart.value;
     if (!instance) return;
     chart.value = null;
-    // If the canvas is still connected to the DOM during unmount, a parent
-    // <Transition> is animating it out — defer Chart.js destroy() so the
-    // painted chart stays visible throughout the leave glide instead of flashing blank.
+    // canvas 仍在 DOM 内时延后销毁，确保父级离场过渡期间图表画面保持可见
     if (instance.canvas?.isConnected) {
       window.setTimeout(() => {
         instance.destroy();

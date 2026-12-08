@@ -38,7 +38,7 @@ const pityChart = useChart<'bar'>(pityCanvasRef);
 const monthlyChart = useChart<'bar'>(monthlyCanvasRef);
 const cumChart = useChart<'line'>(cumCanvasRef);
 
-// Sort state for UP Hit Record table
+// UP 命中战绩表排序状态
 type UpHitSortKey = keyof Pick<
   UpHitRecord,
   'upName' | 'poolName' | 'pulls' | 'sixStarCount' | 'rate' | 'avgPity' | 'offRate' | 'deepest'
@@ -56,7 +56,7 @@ function getGridColor(): string {
   return appStore.theme === 'day' ? '#cfcfc7' : '#444';
 }
 
-// ---- Stat Cards ----
+// ---- 顶部汇总指标卡片 ----
 const avgResult = computed(() => calculateAvgPity(items.value));
 const droughtResult = computed(() => calculateMaxDrought(items.value));
 
@@ -112,7 +112,7 @@ const upHitInfoRows = computed<[string, string][]>(() => [
   [t('stats.infoRuleUpNone'), t('stats.infoRuleUpNoneVal')],
 ]);
 
-// ---- Charts Data ----
+// ---- 图表数据计算 ----
 const pityDist = computed(() => calculatePityDistribution(items.value, efStore.poolConfig));
 const monthlyData = computed(() =>
   isAll.value ? calculateMonthlyStats(items.value, efStore.poolConfig) : [],
@@ -133,7 +133,7 @@ const hasCumulativePoints = computed(() => {
   return Boolean(c && (c.main.length > 1 || c.rerun.length > 1));
 });
 
-// ---- UP Hit Records Table ----
+// ---- UP 命中战绩表（全池模式）----
 const upHitCols: { key: UpHitSortKey; label: string; align: 'left' | 'center' }[] = [
   { key: 'upName', label: t('stats.upTarget'), align: 'left' },
   { key: 'poolName', label: t('stats.upPools'), align: 'left' },
@@ -182,7 +182,7 @@ function toggleUpSort(key: UpHitSortKey): void {
   }
 }
 
-// ---- Pool Profile & Rarity Stack (Single Pool Mode) ----
+// ---- 单池剖面与星级堆叠（单池模式）----
 const singlePoolProfile = computed(() => {
   if (isAll.value) return null;
   const poolKey = efStore.currentPoolKey;
@@ -223,7 +223,7 @@ const singleRarityStack = computed(() => {
   };
 });
 
-// ---- Chart Rendering ----
+// ---- Chart.js 图表渲染 ----
 function renderPityChart(): void {
   if (!hasItems.value) {
     pityChart.destroy();
@@ -495,7 +495,7 @@ function renderCumulativeOrWeaponChart(): void {
     return;
   }
 
-  // Character cumulative curve
+  // 角色池累计 6★ 曲线（含理论期望参考线及复刻链）
   const data = charCumulative.value;
   if (!data) return;
   const mainPoints = data.main;
@@ -631,7 +631,7 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
 
 <template>
   <div class="stats-panel">
-    <!-- Top Summary Cards -->
+    <!-- 顶部指标摘要卡 -->
     <div v-if="hasItems" class="stats-cards-row">
       <div class="stats-card">
         <div class="stats-card-label">{{ t('stats.avgPity') }}</div>
@@ -664,9 +664,9 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
       </div>
     </div>
 
-    <!-- Charts -->
+    <!-- 统计图表区 -->
     <div class="stats-charts">
-      <!-- Pity Distribution -->
+      <!-- 出货水位区间分布 -->
       <div class="stats-chart-box">
         <div class="stats-chart-title">
           <span>{{ t('stats.pityDistribution') }}</span>
@@ -682,7 +682,7 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
         </div>
       </div>
 
-      <!-- Monthly Trend (ALL mode) -->
+      <!-- 月度抽卡趋势（全池模式） -->
       <div v-if="hasItems && isAll" class="stats-chart-box">
         <div class="stats-chart-title">
           <span>{{ t('stats.monthlyTrend') }}</span>
@@ -697,7 +697,7 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
         </div>
       </div>
 
-      <!-- Cumulative 6★ Curve (ALL mode) -->
+      <!-- 累计 6★ 曲线（全池模式） -->
       <div v-if="hasItems && isAll" class="stats-chart-box">
         <div class="stats-chart-title">
           <span>{{ t('stats.cumulative') }}</span>
@@ -714,9 +714,9 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
       </div>
     </div>
 
-    <!-- Bottom Tables / Profiles -->
+    <!-- 底部战绩表 / 单池剖面区 -->
     <div v-if="hasItems" class="stats-charts">
-      <!-- UP Hit Records Table (ALL mode) -->
+      <!-- UP 命中战绩表（全池模式） -->
       <div v-if="isAll" class="stats-chart-box stats-chart-box--compact">
         <div class="stats-chart-title">
           <span>{{ t('stats.upHitRecord') }}</span>
@@ -792,7 +792,7 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
         </div>
       </div>
 
-      <!-- Single Pool Profile & Rarity Stack -->
+      <!-- 单池出货剖面与星级占比（单池模式） -->
       <template v-else>
         <div class="stats-chart-box stats-chart-box--compact">
           <div class="stats-chart-title">{{ t('stats.poolProfile') }}</div>

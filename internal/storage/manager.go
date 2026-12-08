@@ -14,8 +14,10 @@ import (
 	"go.uber.org/zap"
 )
 
+// DataDirectoryName 为本地用户存档根目录名（位于可执行文件同级目录下）。
 const DataDirectoryName = "userdata"
 
+// GetStorageDir 返回本地存档根目录（<exeDir>/userdata）的绝对路径，目录不存在时自动创建。
 func GetStorageDir() (string, error) {
 	exePath, err := os.Executable()
 	if err != nil {
@@ -31,7 +33,7 @@ func GetStorageDir() (string, error) {
 	return dataDir, nil
 }
 
-// cleanTempFiles 清理目录中的 .tmp 文件
+// cleanTempFiles 清理存档目录中因异常中断残留的 .tmp 临时文件。
 func cleanTempFiles(dir string) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
@@ -46,7 +48,8 @@ func cleanTempFiles(dir string) {
 	}
 }
 
-// GetProfileDir 获取 UID 对应的存档目录
+// GetProfileDir 获取指定 UID 对应的本地存档目录（命名格式为 "<uid>_<timestamp>"）。
+// 若已存在同 UID 前缀的目录则清理残留临时文件后直接复用，否则新建目录；uid 为空时返回错误。
 func GetProfileDir(uid string) (string, error) {
 	baseDir, err := GetStorageDir()
 	if err != nil {
@@ -60,19 +63,16 @@ func GetProfileDir(uid string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("扫描 userdata 失败: %w", err)
 	}
-	// 遍历目录，寻找 uid 对应的文件夹
 	for _, entry := range entries {
 		if entry.IsDir() {
 			name := entry.Name()
 			if strings.HasPrefix(name, uid+"_") {
-				// 找到目录
 				targetDir := filepath.Join(baseDir, name)
 				cleanTempFiles(targetDir)
 				return targetDir, nil
 			}
 		}
 	}
-	// 未找到目录，则创建目录
 	timeStr := time.Now().Format("2006-01-02_15-04-05")
 	newDirName := fmt.Sprintf("%s_%s", uid, timeStr)
 	finalPath := filepath.Join(baseDir, newDirName)
@@ -82,7 +82,8 @@ func GetProfileDir(uid string) (string, error) {
 	return finalPath, nil
 }
 
-// getFilePath 内部辅助函数
+// getFilePath 构造指定账号、区服与记录分类对应的历史 JSON 文件路径（如 official_char_history.json）。
+// 非 B 站区服统一归入官服文件前缀。
 func getFilePath(uid, serverType, category string) (string, error) {
 	dir, err := GetProfileDir(uid)
 	if err != nil {
@@ -92,19 +93,20 @@ func getFilePath(uid, serverType, category string) (string, error) {
 	if serverType == model.ServerBilibili {
 		prefix = model.ServerBilibili
 	}
-	// e.g. official_char_history.json
 	filename := fmt.Sprintf("%s_%s_history.json", prefix, category)
 	return filepath.Join(dir, filename), nil
 }
 
-// MergeAndSaveData 读取 -> 合并 -> 去重 -> 排序 -> 保存
+// MergeAndSaveData 将新抓取的寻访记录与本地已有历史合并、按 SeqID 去重并按时间降序排列后持久化。
+// 同 SeqID 冲突时以 newData 覆盖旧记录，以支持缺失字段回填；
+// 落盘采用「写 .tmp -> 备份旧文件为 .bak -> 重命名替换 -> 清理 .bak」的安全写入流程，
+// 替换失败时自动从 .bak 恢复旧文件。若写盘失败仍返回内存中的合并结果与错误。
 func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category string) ([]T, error) {
 	filePath, err := getFilePath(uid, serverType, category)
 	if err != nil {
 		return nil, err
 	}
 
-	// 读取旧数据
 	var localData []T
 	fileContent, err := os.ReadFile(filePath)
 	if err == nil {
@@ -113,7 +115,7 @@ func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category 
 		}
 	}
 
-	// 去重 (使用 Map, Key = SeqID)
+	// 以 SeqID 为键合并去重；后写入 newData 使新拉取的完整记录覆盖旧记录
 	expectedSize := len(localData) + len(newData)
 	dataMap := make(map[string]T, expectedSize)
 	for _, item := range localData {
@@ -123,13 +125,12 @@ func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category 
 		dataMap[item.GetSeqID()] = item
 	}
 
-	// 转回切片
 	mergedList := make([]T, 0, len(dataMap))
 	for _, item := range dataMap {
 		mergedList = append(mergedList, item)
 	}
 
-	// 排序 (按时间倒序，如果时间相同按SeqID倒序)
+	// 按寻访时间降序排列；同时间戳（如十连抽）按 SeqID 降序保证顺序稳定
 	sort.Slice(mergedList, func(i, j int) bool {
 		if mergedList[i].GetGachaTime() == mergedList[j].GetGachaTime() {
 			return mergedList[i].GetSeqID() > mergedList[j].GetSeqID()
@@ -137,33 +138,30 @@ func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category 
 		return mergedList[i].GetGachaTime() > mergedList[j].GetGachaTime()
 	})
 
-	// 保存
 	outputData, err := json.MarshalIndent(mergedList, "", "  ")
 	if err != nil {
 		return nil, err
 	}
 
-	// 写入临时文件
+	// 安全落盘 1：先写入 .tmp 临时文件，防止写盘中断破坏原有正式文件
 	tempFile := filePath + ".tmp"
 	if err := os.WriteFile(tempFile, outputData, 0644); err != nil {
 		logger.Log.Error("Failed to write temp file", zap.Error(err))
 		return mergedList, fmt.Errorf("写入临时文件失败: %v", err)
 	}
 
-	// 备份旧文件（如果存在）
+	// 安全落盘 2：将现有正式文件重命名为 .bak 备份，为替换失败提供回滚依据
 	if _, err := os.Stat(filePath); err == nil {
 		backupFile := filePath + ".bak"
 		if err := os.Rename(filePath, backupFile); err != nil {
-			// 备份失败，删除临时文件
 			os.Remove(tempFile)
 			logger.Log.Error("Failed to backup old file", zap.Error(err))
 			return mergedList, fmt.Errorf("备份旧文件失败: %v", err)
 		}
 	}
 
-	// 重命名临时文件为正式文件
+	// 安全落盘 3：将 .tmp 原子重命名为正式文件，失败时尝试从 .bak 恢复
 	if err := os.Rename(tempFile, filePath); err != nil {
-		// 重命名失败，尝试恢复备份
 		backupFile := filePath + ".bak"
 		if _, statErr := os.Stat(backupFile); statErr == nil {
 			os.Rename(backupFile, filePath)
@@ -172,7 +170,7 @@ func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category 
 		logger.Log.Error("Failed to save file", zap.Error(err))
 		return mergedList, fmt.Errorf("保存文件失败: %v", err)
 	}
-	// 保存成功后删除备份文件
+	// 安全落盘 4：正式文件就绪后删除 .bak 备份
 	backupFile := filePath + ".bak"
 	if _, err := os.Stat(backupFile); err == nil {
 		os.Remove(backupFile)
@@ -185,7 +183,9 @@ func MergeAndSaveData[T model.GachaItem](newData []T, uid, serverType, category 
 	return mergedList, nil
 }
 
-// LoadKnownSeqIDs 读取本地已落盘JSON所有记录的 seqId，构建集合供增量早停判定。
+// LoadKnownSeqIDs 读取本地已落盘的历史 JSON 记录并构建 SeqID 集合，供分页抓取执行增量早停判定。
+// 缺少必要字段（IsStale 为 true）的记录会被排除，以便下次同步时重新拉取补全；
+// 本地无记录或读取失败时返回 nil，调用方将自动退化为全量抓取。
 func LoadKnownSeqIDs[T model.GachaItem](uid, serverType, category string) map[string]struct{} {
 	list, err := ReadData[T](uid, serverType, category)
 	if err != nil {
@@ -201,7 +201,7 @@ func LoadKnownSeqIDs[T model.GachaItem](uid, serverType, category string) map[st
 	set := make(map[string]struct{}, len(list))
 	skipped := 0
 	for _, item := range list {
-		// 缺必要字段的记录不纳入已知集合，使其在下次同步时被重新拉取
+		// 排除过期记录，使其在下次同步时被重新拉取以补全缺失字段
 		if item.IsStale() {
 			skipped++
 			continue
@@ -215,7 +215,7 @@ func LoadKnownSeqIDs[T model.GachaItem](uid, serverType, category string) map[st
 	return set
 }
 
-// ReadData 读取指定文件数据
+// ReadData 读取并反序列化指定账号、区服与分类的本地历史记录 JSON 文件。
 func ReadData[T any](uid, serverType, category string) ([]T, error) {
 	filePath, err := getFilePath(uid, serverType, category)
 	if err != nil {

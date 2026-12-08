@@ -18,7 +18,7 @@ const visible = computed(() => efStore.currentTab !== 'stats' && efStore.hasActi
 const isAll = computed(() => efStore.currentTab === 'all');
 const isWeapon = computed(() => efStore.activeDataType === 'weapon');
 
-// Single-pool metrics
+// 单池摘要指标（含保底进度条、软保底概率提升及角色池大保底阶段）
 const singleData = computed(() => {
   const poolKey = efStore.currentPoolKey;
   if (!poolKey) return null;
@@ -72,7 +72,7 @@ const singleData = computed(() => {
   };
 });
 
-// ALL-pools metrics
+// 全池生涯汇总指标
 const allData = computed(() => {
   const items = efStore.allPoolsMergedItems;
   const stats = calculatePoolStats(items);

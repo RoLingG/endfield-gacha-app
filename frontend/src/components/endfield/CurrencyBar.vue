@@ -23,6 +23,7 @@ const stats = computed(() => calculatePoolStats(efStore.activeItems));
 
 const isChar = computed(() => efStore.activeDataType === 'char');
 
+// 角色池按付费抽数折算嵌晶玉/衍质原石，并按各星级产出累计武库配额；武器池按付费十连申领次数折算消耗配额
 const jadeVal = computed(() => stats.value.notFreeTotal * JADE_PER_PULL);
 const stoneVal = computed(() => Math.floor(jadeVal.value / JADE_PER_STONE));
 const weaponQuotaFromChar = computed(

@@ -22,7 +22,7 @@ const metaStore = useMetadataStore();
 const tbodyRef = ref<HTMLTableSectionElement | null>(null);
 const jumpInputRef = ref<HTMLInputElement | null>(null);
 
-// Local search input with 300ms debounce
+// 本地搜索输入（300ms 防抖后写入 Store）
 const localSearch = ref(efStore.filterSearchText);
 let searchTimer: number | null = null;
 
@@ -56,7 +56,7 @@ function getGiftDisplayName(item: GachaRecord): string {
   );
 }
 
-// Precompute original draw numbers so filtering never renumbers pulls
+// 预计算原始真实抽卡序号（跳过非抽卡赠礼记录），保证筛选时不改变原始抽数编号
 const originalNumberMap = computed(() => {
   const map = new WeakMap<GachaRecord, number>();
   let drawCount = 0;
@@ -206,7 +206,7 @@ function changePage(delta: number): void {
   animateToPage(next, delta > 0 ? 'left' : 'right');
 }
 
-// Inline double-click page jump
+// 双击页码内联跳页状态
 const editingPage = ref(false);
 const pageInputVal = ref('');
 
@@ -358,6 +358,7 @@ defineExpose({
                       :name="getGiftDisplayName(item)"
                       :rarity="item.kind === 'gift_weapon' ? (item.rarity || 6) : 0"
                       :size="28"
+                      :variant="item.kind === 'gift_weapon' ? 'default' : 'gift-item'"
                     />
                     <span class="history-name-cell__text">{{ getGiftDisplayName(item) }}</span>
                     <span class="history-gift-badge">{{ t('history.giftBadge') }}</span>

@@ -27,24 +27,25 @@ import { t } from '@/i18n';
 
 const TAB_ORDER: readonly EndFieldTab[] = ['char', 'weapon', 'all', 'stats'];
 
+/** 终末地核心业务 Store：管理抽卡数据、卡池配置、页签切换动画协同与历史筛选状态 */
 export const useEndFieldStore = defineStore('endfield', () => {
-  // ---- Session-only auth state (NEVER persisted to disk or localStorage!) ----
+  // ---- 会话级认证状态（仅驻留内存，严禁写入磁盘或 localStorage）----
   const cachedHgToken = ref('');
   const currentUid = ref('');
   const currentServerType = ref('');
 
-  // ---- Raw gacha data ----
+  // ---- 原始抽卡数据 ----
   const charData = ref<PoolDataMap>({});
   const weaponData = ref<PoolDataMap>({});
   const tempExportData = ref<TempExportData | null>(null);
 
-  // ---- Pool config ----
+  // ---- 卡池 UP 映射与时间顺序配置 ----
   const poolConfigLoaded = ref(false);
   const poolConfig = ref<Record<string, string>>({});
   const charPoolOrder = ref<string[]>([]);
   const weaponPoolOrder = ref<string[]>([]);
 
-  // ---- Navigation & selection ----
+  // ---- 页签导航与卡池选择 ----
   const currentTab = ref<EndFieldTab>('char');
   const pendingTab = ref<EndFieldTab | null>(null);
   const tabDirection = ref<'forward' | 'backward'>('forward');
@@ -56,14 +57,14 @@ export const useEndFieldStore = defineStore('endfield', () => {
     weapon: null,
   });
 
-  // ---- History pagination & filters ----
+  // ---- 历史记录分页与筛选 ----
   const currentHistoryPage = ref(1);
   const historyPageSize = HISTORY_PAGE_SIZE;
   const filterSearchText = ref('');
   const filterRarity = ref(0);
   const filterIsFree = ref(-1);
 
-  // ---- Computed views ----
+  // ---- 派生视图状态 ----
   const visualTab = computed<EndFieldTab>(() => pendingTab.value ?? currentTab.value);
 
   const activeDataType = computed<EndFieldDataType>(() => {
@@ -81,7 +82,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     activeDataType.value === 'weapon' ? weaponPoolOrder.value : charPoolOrder.value,
   );
 
-  // Ordered from newest to oldest for display in PoolSelector
+  // 按最新到最旧倒序排列，供卡池下拉选择器展示
   const orderedPoolKeysDesc = computed<string[]>(() =>
     getOrderedPoolKeys(activeDataMap.value, activePoolOrder.value).reverse(),
   );
@@ -92,7 +93,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     if (keys.length === 0) return null;
     const saved = selectedPoolByType.value[type];
     if (saved && keys.includes(saved)) return saved;
-    return keys[0]; // newest pool
+    return keys[0];
   });
 
   const currentPoolItems = computed<GachaRecord[]>(() => {
@@ -125,7 +126,9 @@ export const useEndFieldStore = defineStore('endfield', () => {
     return Object.keys(activeDataMap.value).length > 0 && currentPoolItems.value.length > 0;
   });
 
-  // ---- Actions ----
+  // ---- 核心 Actions ----
+
+  /** 切换指定维度下当前选中的卡池，并重置历史表格页码 */
   function setCurrentPool(poolKey: string, type: EndFieldDataType = activeDataType.value): void {
     if (selectedPoolByType.value[type] !== poolKey) {
       selectedPoolByType.value[type] = poolKey;
@@ -133,6 +136,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     }
   }
 
+  /** 重置历史表格搜索与筛选条件 */
   function resetFilters(): void {
     filterSearchText.value = '';
     filterRarity.value = 0;
@@ -150,9 +154,14 @@ export const useEndFieldStore = defineStore('endfield', () => {
     } else if (nextTab === 'all') {
       isAllPoolsMode.value = true;
     }
-    // Note: when nextTab === 'stats', preserve previous isAllPoolsMode!
+    // 切入 stats 时保留进入前的 isAllPoolsMode，以区分单池统计与全池统计
   }
 
+  /**
+   * 发起页签切换并计算滑动方向。
+   * 默认写入 `pendingTab` 交由视图层先播离场过渡，再于 `@after-leave` 调用 `commitPendingTab` 提交；
+   * `immediate` 为 true 时跳过过渡直接生效。
+   */
   function switchTab(nextTab: EndFieldTab, immediate = false): void {
     const activeTarget = pendingTab.value ?? currentTab.value;
     if (activeTarget === nextTab) return;
@@ -170,6 +179,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     pendingTab.value = nextTab;
   }
 
+  /** 提交待生效的页签切换（由视图层离场动画结束后触发） */
   function commitPendingTab(): void {
     const nextTab = pendingTab.value;
     pendingTab.value = null;
@@ -177,6 +187,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     applyTabCommit(nextTab);
   }
 
+  /** 加载卡池 UP 映射与排序配置；为空或异常时自动回退至内置兜底配置 */
   async function loadPoolConfig(force = false): Promise<Record<string, string>> {
     if (poolConfigLoaded.value && !force) return poolConfig.value;
     const appStore = useAppStore();
@@ -220,12 +231,12 @@ export const useEndFieldStore = defineStore('endfield', () => {
     return poolConfig.value;
   }
 
+  /** 请求后端刷新卡池配置，并同步重载内存配置与元数据索引（拾取新官方兜底图） */
   async function updatePoolConfig(): Promise<void> {
     const appStore = useAppStore();
     try {
       const msg = await wailsApi.updatePoolConfig();
       await loadPoolConfig(true);
-      // Also refresh metadata index so any new official fallback images are picked up
       await useMetadataStore().loadIndex();
       appStore.showSnackbar({
         message: '[SUCCESS] ' + msg,
@@ -241,6 +252,11 @@ export const useEndFieldStore = defineStore('endfield', () => {
     }
   }
 
+  /**
+   * 从本地存档初始化主视图数据。
+   * 依次读取本地角色/武器记录、尝试静默更新卡池配置、并行加载配置与执行会话首次元数据自动同步，
+   * 完成后重置导航与筛选状态并退场进入主界面。
+   */
   async function initFromLocalArchive(serverName: string, uid: string): Promise<void> {
     const appStore = useAppStore();
     const metaStore = useMetadataStore();
@@ -282,6 +298,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     await appStore.finishLoadingToApp();
   }
 
+  /** 解析外部导入的临时 JSON（兼容纯数组或 `{ list }` 结构）并以单维度预览模式进入主界面 */
   async function loadTempImport(dataType: EndFieldDataType, jsonData: string): Promise<void> {
     const appStore = useAppStore();
     const metaStore = useMetadataStore();
@@ -320,6 +337,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     await appStore.finishLoadingToApp();
   }
 
+  /** 清空所有会话凭据、抽卡记录与界面状态，回到初始认证页 */
   function resetAll(): void {
     const appStore = useAppStore();
     cachedHgToken.value = '';
@@ -341,6 +359,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     appStore.hideLoadingImmediate();
   }
 
+  /** 按卡池分组 key（自动剥离复刻期数后缀）查询当期 6★ UP 名称 */
   function getUpNameForPool(poolKey?: string): string | null {
     if (!poolKey) return null;
     const baseName = parsePoolKey(poolKey).name;

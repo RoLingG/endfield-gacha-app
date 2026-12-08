@@ -21,6 +21,7 @@ const tabTransitionName = computed(() =>
   efStore.tabDirection === 'backward' ? 'tab-slide-backward' : 'tab-slide-forward',
 );
 
+/** 离场过渡结束后提交待切换页签并重新挂载目标面板 */
 function finalizePendingTab(): void {
   efStore.commitPendingTab();
   paneVisible.value = true;
@@ -37,14 +38,14 @@ watch(
     }
 
     if (next === efStore.currentTab) {
-      // User switched back to the currently mounted tab mid-leave
+      // 离场中途切回当前已挂载页签，直接取消待切换并恢复可见
       efStore.commitPendingTab();
       paneVisible.value = true;
       return;
     }
 
     if (!paneVisible.value) {
-      // Leave animation already in progress; @after-leave will commit latest pendingTab
+      // 离场动画进行中，待 @after-leave 统一提交最新的 pendingTab
       return;
     }
 

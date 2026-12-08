@@ -20,16 +20,19 @@ const (
 	releasePageURL = "https://github.com/" + repoSlug + "/releases/latest"
 )
 
-// Result 更新检测结果
+// Result 表示 GitHub Release 版本更新检测的结果。
 type Result struct {
 	LatestVersion string
 	ReleaseURL    string
 	HasUpdate     bool
 }
 
+// checkClient 为版本更新检测专用的 HTTP 客户端，设置较短超时以避免启动检测长时间阻塞。
 var checkClient = &http.Client{Timeout: 8 * time.Second}
 
-// Check 检测是否有新版本，任何失败均返回 HasUpdate=false，不打扰用户
+// Check 检测 GitHub 仓库是否存在高于 current 的新版本。
+// 优先通过 GitHub Releases API 查询，失败时降级为读取 /releases/latest 的 302 重定向；
+// 任意阶段失败均静默返回零值 Result（HasUpdate=false），避免打扰用户。
 func Check(current string) Result {
 	latest, url, err := fetchViaAPI()
 	if err != nil {
@@ -50,13 +53,13 @@ func Check(current string) Result {
 	}
 }
 
-// fetchViaAPI 走 GitHub 官方 API，响应最快且能直接拿到 Release 页地址
+// fetchViaAPI 通过 GitHub Releases API 获取最新版本号与发布页地址，响应最快且可直接返回元信息。
 func fetchViaAPI() (string, string, error) {
 	req, err := http.NewRequest("GET", releaseAPIURL, nil)
 	if err != nil {
 		return "", "", err
 	}
-	// GitHub API 要求携带 User-Agent
+	// GitHub API 要求请求必须携带 User-Agent 头
 	req.Header.Set("User-Agent", "EndfieldGacha-App")
 	req.Header.Set("Accept", "application/vnd.github+json")
 
@@ -73,6 +76,7 @@ func fetchViaAPI() (string, string, error) {
 		TagName string `json:"tag_name"`
 		HTMLURL string `json:"html_url"`
 	}
+	// 限制响应体最大读取 1 MiB，防止异常响应占用过多内存
 	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&payload); err != nil {
 		return "", "", err
 	}
@@ -82,9 +86,10 @@ func fetchViaAPI() (string, string, error) {
 	return payload.TagName, payload.HTMLURL, nil
 }
 
-// fetchViaRedirect 读 /releases/latest 的 302 Location，作为 API 不可用时的兜底，该地址不受 API 速率限制约束
+// fetchViaRedirect 通过读取 /releases/latest 的 302 Location 头提取最新 tag。
+// 作为 API 不可用或触发匿名速率限制时的兜底路径。
 func fetchViaRedirect() (string, string, error) {
-	// 不跟随重定向，才能从 Location 头取到实际 tag
+	// 禁用自动跟随重定向，以便直接从 302 响应的 Location 头解析目标 tag
 	client := &http.Client{
 		Timeout: 8 * time.Second,
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
@@ -107,7 +112,7 @@ func fetchViaRedirect() (string, string, error) {
 	if loc == "" {
 		return "", "", fmt.Errorf("no Location header, status: %d", resp.StatusCode)
 	}
-	// Location 形如 https://github.com/.../releases/tag/v1.8.0
+	// Location 格式形如 https://github.com/.../releases/tag/v1.8.0
 	idx := strings.LastIndex(loc, "/tag/")
 	if idx < 0 {
 		return "", "", fmt.Errorf("unexpected Location: %s", loc)

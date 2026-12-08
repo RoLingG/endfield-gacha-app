@@ -37,23 +37,30 @@ import type {
   MetadataSyncResult,
 } from '@/types/metadata';
 
+/** 登录鉴权返回结果（含会话级 `hgToken` 与绑定角色列表） */
 export interface LoginResult {
   hgToken: string;
   players: PlayerBindingInfo[];
 }
 
+/** 本地存档读取结果（按卡池分组的角色与武器记录） */
 export interface LocalDataResult {
   char: PoolDataMap;
   weapon: PoolDataMap;
 }
 
+/** 临时 JSON 导入返回结果 */
 export interface ImportTempResult {
   type: EndFieldDataType;
   jsonData: string;
 }
 
+/**
+ * Wails 后端 IPC 桥接与运行时事件封装。
+ * 统一将 Go 绑定返回值收窄为前端强类型，并对非 Wails WebView 环境的事件订阅提供安全兜底。
+ */
 export const wailsApi = {
-  // Window controls
+  // 窗口与系统控制
   windowClose: (): Promise<void> => WindowClose(),
   windowMin: (): Promise<void> => WindowMinSize(),
   windowToggleMax: (): Promise<boolean> => WindowToggleMaxSize(),
@@ -61,10 +68,10 @@ export const wailsApi = {
   openDataFolder: (): Promise<void> => OpenDataFolder(),
   openExternalUrl: (url: string): void => BrowserOpenURL(url),
 
-  // App update
+  // 应用更新
   checkUpdate: (): Promise<UpdateInfo> => CheckUpdate() as unknown as Promise<UpdateInfo>,
 
-  // Auth & Sync
+  // 认证与数据同步
   openOfficialLoginWindow: (): Promise<LoginResult> =>
     OpenOfficialLoginWindow() as unknown as Promise<LoginResult>,
   loginAndFetchPlayers: (token: string): Promise<LoginResult> =>
@@ -77,7 +84,7 @@ export const wailsApi = {
   ): Promise<string> => SyncDataByChoice(hgToken, uid, serverType, forceFull),
   cancelCurrentOperation: (): Promise<void> => CancelCurrentOperation(),
 
-  // Local data & import/export
+  // 本地存档与导入导出
   checkLocalFiles: (): Promise<LocalArchive[]> =>
     CheckLocalFiles() as unknown as Promise<LocalArchive[]>,
   loadLocalGachaHistory: (uid: string, serverType: string): Promise<LocalDataResult> =>
@@ -90,12 +97,12 @@ export const wailsApi = {
   exportDataDirect: (jsonData: string, dataType: string): Promise<string> =>
     ExportDataDirect(jsonData, dataType),
 
-  // Pool config
+  // 卡池配置
   getPoolConfig: (): Promise<PoolConfigList> =>
     GetPoolConfig() as unknown as Promise<PoolConfigList>,
   updatePoolConfig: (): Promise<string> => UpdatePoolConfig(),
 
-  // Metadata
+  // 元数据资产
   getMetadataStatus: (): Promise<MetadataStatus> =>
     GetMetadataStatus() as unknown as Promise<MetadataStatus>,
   getEndFieldMetadataIndex: (): Promise<EndFieldMetadataIndex> =>
@@ -105,7 +112,7 @@ export const wailsApi = {
   syncMetadataAuto: (): Promise<MetadataSyncResult> =>
     SyncMetadataAuto() as unknown as Promise<MetadataSyncResult>,
 
-  // Runtime events
+  // Wails 运行时事件（在非 WebView 环境下静默降级）
   onEvent: (eventName: string, cb: (...args: unknown[]) => void): (() => void) => {
     try {
       return EventsOn(eventName, cb);
@@ -117,7 +124,7 @@ export const wailsApi = {
     try {
       EventsOff(eventName);
     } catch {
-      // ignore outside Wails webview
+      // 非 Wails WebView 环境下忽略
     }
   },
 };

@@ -5,12 +5,12 @@ import (
 	"time"
 )
 
-// 全局复用 Client，设置超时防止挂死
+// httpClient 为包内全局复用的 HTTP 客户端，设置超时以防止请求无限期挂起。
 var httpClient = &http.Client{
 	Timeout: 15 * time.Second,
 	Transport: &http.Transport{
-		MaxIdleConns:        10,               // 总空闲连接上限
-		MaxIdleConnsPerHost: 5,                // 单 host 空闲连接数，底层默认为 2
-		IdleConnTimeout:     90 * time.Second, // 空闲连接存活时间
+		MaxIdleConns:        10,
+		MaxIdleConnsPerHost: 5, // 提高单 Host 空闲连接上限（标准库默认为 2），以复用并发抓取时的 TCP 连接
+		IdleConnTimeout:     90 * time.Second,
 	},
 }

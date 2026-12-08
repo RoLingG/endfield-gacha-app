@@ -56,8 +56,8 @@
 
 ### 🖼️ 自动化素材与轻量缓存 (Automated Metadata System)
 
-- **轻量化安装包**: 可执行文件仅内嵌轻量化 JSON 索引（~350 KB），不塞入海量图片，体积常年保持在 ~22 MB。
-- **Loading 自动增量同步**: 首次载入存档时在 Loading 阶段自动并发拉取缺失的高清干员头像、武器图标、卡池 Banner 与赠礼图标至本地 `userdata/metadata/` 持久缓存；后续启动无更新时毫秒级跳过。
+- **轻量化安装包**: 可执行文件仅内嵌轻量化 JSON 索引与 3 张精选赠礼官图（~500 KB），不塞入海量图片，体积常年保持在 ~22 MB，且赠礼图标 100% 离线可用。
+- **Loading 自动增量同步**: 首次载入存档时在 Loading 阶段自动并发拉取缺失的高清干员头像、武器图标与卡池 Banner 至本地 `userdata/metadata/` 持久缓存；后续启动无更新时毫秒级跳过。
 - **多源高可用容灾**: 运行时按 `ArkMetaData (Gitee)` → `ArkMetaData (GitHub)` → `EndField App 自建镜像 (jsDelivr / GitHub Raw)` 顺序自动回退；新池首日（Day-0）自动使用鹰角官方接口 Banner 兜底；离线时不阻塞进入主界面，联网后可随时点击顶栏 **`[ SYNC_META ]`** 手动补全。
 
 ### 💾 本地化与隐私 (Local & Privacy)
@@ -194,9 +194,6 @@ go run ./cmd/sync-metadata
 | --- | --- | --- |
 | [bhaoo/ArkMetaData](https://github.com/bhaoo/ArkMetaData)（[Gitee 镜像](https://gitee.com/Bhao/ArkMetaData)） | 终末地核心元数据主源：干员、武器、卡池 JSON 索引及角色头像、武器图标、卡池 Banner | 仓库未声明开源协议（No License）；游戏原始素材版权归鹰角网络所有 |
 | [DuskXi/ArkRecord-Web](https://github.com/DuskXi/ArkRecord-Web) | 终末地自动化数据渠道与特殊赠礼记录解析方案参考 | [MIT License](https://github.com/DuskXi/ArkRecord-Web/blob/master/LICENSE) |
-| [555me/beyondGameData](https://github.com/555me/beyondGameData) | 终末地卡池赠礼配置表主源（`GachaCharPoolTable` / `GachaWeaponPoolTable` / `ItemTable`） | 仓库未声明开源协议（No License）；游戏数据版权归鹰角网络所有 |
-| [rmxlinux/EndfieldData](https://github.com/rmxlinux/EndfieldData) | 终末地卡池赠礼配置表备用源 | 仓库未声明开源协议（No License）；游戏数据版权归鹰角网络所有 |
-| [endfieldtools.dev](https://endfieldtools.dev) / [dotgg.gg](https://dotgg.gg) | 终末地特殊赠礼道具图标来源（寻访情报书、干员信物、补充武库箱等） | 社区工具站点；游戏原始素材版权归鹰角网络所有 |
 | [鹰角网络 (Hypergryph)](https://www.hypergryph.com) | 官方寻访记录接口、卡池介绍页（Day-0 Banner 兜底）及全部游戏内名称与图像素材 | 原始版权归鹰角网络所有（All Rights Reserved） |
 
 > 若上述任意项目或站点维护者对数据引用方式有任何意见或希望调整/移除，请通过 GitHub Issue 联系，我将第一时间处理。

@@ -14,15 +14,16 @@ import (
 
 const poolTypesFileName = "pool_types.json"
 
-// PoolTypes 已发现的卡池类型列表。
-// 与 pool_config.json 分开存放：两者来源接口不同、更新时机独立，
-// 共用时间戳会导致语义互相覆盖
+// PoolTypes 表示持久化在 pool_types.json 中的已发现卡池类型列表。
+// 与 pool_config.json 独立存放，因为两者数据来源接口不同、更新时机独立，
+// 共用同一时间戳会导致语义互相覆盖。
 type PoolTypes struct {
 	CharPoolTypes []string `json:"charPoolTypes"`
 	DiscoveredAt  string   `json:"discoveredAt"`
 }
 
-// SaveCharPoolTypes 保存角色池类型列表，内容无变化时不写盘
+// SaveCharPoolTypes 持久化角色池类型列表到 pool_types.json。
+// 入参为空或与本地已有列表完全一致（含顺序）时跳过写盘。
 func SaveCharPoolTypes(poolTypes []string) error {
 	if len(poolTypes) == 0 {
 		return nil
@@ -33,7 +34,7 @@ func SaveCharPoolTypes(poolTypes []string) error {
 		return fmt.Errorf("加载现有池类型失败: %v", err)
 	}
 	if isSameStrings(existing.CharPoolTypes, poolTypes) {
-		return nil // 无变化，不写盘
+		return nil
 	}
 
 	data := PoolTypes{
@@ -61,7 +62,7 @@ func SaveCharPoolTypes(poolTypes []string) error {
 	return nil
 }
 
-// LoadPoolTypes 加载卡池类型列表，文件不存在时返回空列表
+// LoadPoolTypes 加载本地持久化的角色池类型列表；文件不存在时返回包含空切片的结构体。
 func LoadPoolTypes() (*PoolTypes, error) {
 	configDir, err := getPoolConfigDir()
 	if err != nil {
@@ -87,7 +88,7 @@ func LoadPoolTypes() (*PoolTypes, error) {
 	return &result, nil
 }
 
-// isSameStrings 判断两个字符串切片内容是否完全一致（顺序敏感）
+// isSameStrings 判断两个字符串切片的元素内容与顺序是否完全一致。
 func isSameStrings(a, b []string) bool {
 	if len(a) != len(b) {
 		return false

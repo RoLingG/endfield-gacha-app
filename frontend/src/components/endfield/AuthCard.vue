@@ -19,12 +19,13 @@ const mounted = ref(false);
 const step = ref<AuthStep>('default');
 const errorText = ref('');
 
-// Token input (memory-only, NEVER persisted to disk or localStorage)
+// Token 输入状态（仅驻留内存，严禁持久化到磁盘或 localStorage）
 const tokenInput = ref('');
 const tokenInputRef = ref<HTMLInputElement | null>(null);
 const officialBusy = ref(false);
 const manualBusy = ref(false);
 const localBusy = ref(false);
+// 异步认证竞态守卫：用户返回或切换操作时递增，丢弃已过期的回调结果
 let authActionSeq = 0;
 
 const players = ref<PlayerBindingInfo[]>([]);
@@ -274,7 +275,7 @@ async function handleImportTemp(): Promise<void> {
 
 <template>
   <div id="analyzeContainer" :class="{ show: mounted }">
-    <!-- Subtle atmospheric tactical blueprint grid & ambient corner marks -->
+    <!-- 背景战术网格与四角氛围标尺 -->
     <div class="auth-bg-grid" aria-hidden="true"></div>
     <div class="auth-bg-glow" aria-hidden="true"></div>
     <div class="auth-ambient-mark auth-ambient-mark--tl" aria-hidden="true">
@@ -294,7 +295,7 @@ async function handleImportTemp(): Promise<void> {
       <div class="corner-top-left"></div>
       <div class="corner-bottom-right"></div>
 
-      <!-- Top Console Telemetry Header -->
+      <!-- 控制台顶栏状态条 -->
       <div class="auth-console-header">
         <div class="auth-console-header__left">
           <span class="auth-status-dot"></span>
@@ -306,9 +307,9 @@ async function handleImportTemp(): Promise<void> {
         </div>
       </div>
 
-      <!-- Main Dual-Column Body -->
+      <!-- 双栏主体 -->
       <div class="auth-console-body">
-        <!-- Left Pane: Brand Identity + Preserved Briefing Description -->
+        <!-- 左侧：品牌标识与说明 -->
         <section class="auth-brand-pane">
           <div class="auth-identity-row">
             <div class="auth-logo-frame">
@@ -347,7 +348,7 @@ async function handleImportTemp(): Promise<void> {
           </div>
         </section>
 
-        <!-- Right Pane: Interactive Access Protocol Deck -->
+        <!-- 右侧：接入方式交互面板 -->
         <section class="auth-action-pane">
           <div class="auth-deck-header">
             <span class="auth-deck-title">{{ deckHeaderText }}</span>
@@ -375,7 +376,7 @@ async function handleImportTemp(): Promise<void> {
           </div>
 
           <Transition name="auth-step" mode="out-in">
-            <!-- Token Input Mode -->
+            <!-- Token 登录与手动接入 -->
             <div v-if="step === 'token'" key="token" class="auth-step-panel">
               <div class="auth-subpanel-block">
                 <div class="analyze-important-desc" v-html="t('login.protocol')"></div>
@@ -418,7 +419,7 @@ async function handleImportTemp(): Promise<void> {
               </div>
             </div>
 
-            <!-- Player Selection Mode -->
+            <!-- 多区服角色选择 -->
             <div v-else-if="step === 'players'" key="players" class="auth-step-panel">
               <div class="analyze-important-desc" v-html="t('login.multiAccount')"></div>
               <div class="auth-scroll-list">
@@ -447,7 +448,7 @@ async function handleImportTemp(): Promise<void> {
               </div>
             </div>
 
-            <!-- Local Archive Selection Mode -->
+            <!-- 本地存档选择 -->
             <div v-else-if="step === 'archives'" key="archives" class="auth-step-panel">
               <div
                 class="analyze-important-desc"
@@ -488,7 +489,7 @@ async function handleImportTemp(): Promise<void> {
               </div>
             </div>
 
-            <!-- Default Action Deck: 3 Tactical Mode Cards -->
+            <!-- 默认入口：三种数据接入卡片 -->
             <div v-else key="default" class="auth-step-panel auth-mode-stack">
               <button
                 type="button"

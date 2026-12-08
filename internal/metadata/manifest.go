@@ -11,22 +11,24 @@ import (
 )
 
 const (
+	// ScopeEndfield 标识终末地元数据作用域。
 	ScopeEndfield = "endfield"
-	// ScopeArknights reserved for Phase 2 Arknights merge.
+	// ScopeArknights 标识明日方舟元数据作用域，预留用于后续双端合并。
 	ScopeArknights = "arknights"
 
+	// ManifestFileName 为元数据根目录下的清单文件名。
 	ManifestFileName = "manifest.json"
 )
 
-// SourceDef describes a remote metadata mirror source.
+// SourceDef 描述一个远程元数据镜像源配置。
 type SourceDef struct {
 	ID      string `json:"id"`
 	Name    string `json:"name"`
 	BaseURL string `json:"baseUrl"`
 }
 
-// UpstreamSources returns primary upstream mirrors (bhaoo/ArkMetaData) used by
-// CI / CLI sync tools (cmd/sync-metadata) so the repository never circularly syncs from itself.
+// UpstreamSources 返回上游主源列表（bhaoo/ArkMetaData），专供 CI/CLI 同步工具（cmd/sync-metadata）使用。
+// 与 DefaultSources 拆分的目的是避免本仓库同步脚本把自建镜像作为上游，产生循环自同步。
 func UpstreamSources() []SourceDef {
 	return []SourceDef{
 		{
@@ -42,9 +44,9 @@ func UpstreamSources() []SourceDef {
 	}
 }
 
-// DefaultSources returns runtime metadata mirrors ordered for reliability:
-//  1. bhaoo/ArkMetaData (Gitee — fast CN access, GitHub Raw fallback)
-//  2. RoLingG/endfield-gacha-app self-hosted mirror (jsDelivr CDN, GitHub Raw fallback)
+// DefaultSources 返回桌面端运行时使用的元数据镜像源列表，按可达性与可靠性排序：
+//  1. bhaoo/ArkMetaData 上游源（优先 Gitee 以优化国内访问，其次 GitHub Raw）；
+//  2. RoLingG/endfield-gacha-app 自建兜底镜像（优先 jsDelivr CDN，其次 GitHub Raw）。
 func DefaultSources() []SourceDef {
 	sources := UpstreamSources()
 	sources = append(sources,
@@ -62,7 +64,7 @@ func DefaultSources() []SourceDef {
 	return sources
 }
 
-// Manifest matches bhaoo/ArkMetaData schemaVersion 2 manifest.json.
+// Manifest 对应 bhaoo/ArkMetaData schemaVersion 2 规范的 manifest.json 清单结构。
 type Manifest struct {
 	SchemaVersion    int                     `json:"schemaVersion"`
 	PackageVersion   string                  `json:"packageVersion"`
@@ -73,14 +75,14 @@ type Manifest struct {
 	Files            []ManifestFile          `json:"files"`
 }
 
-// ScopeSummary holds per-scope file statistics.
+// ScopeSummary 记录单个作用域下的数据与图片文件统计信息。
 type ScopeSummary struct {
 	DataChecksum string `json:"dataChecksum,omitempty"`
 	DataCount    int    `json:"dataCount"`
 	ImageCount   int    `json:"imageCount"`
 }
 
-// ManifestFile describes a single file entry inside manifest.json.
+// ManifestFile 描述 manifest.json 中的单个元数据文件条目及其 SHA-256 校验摘要。
 type ManifestFile struct {
 	Scope       string `json:"scope"`
 	Kind        string `json:"kind"`
@@ -92,7 +94,8 @@ type ManifestFile struct {
 	RecordCount int    `json:"recordCount,omitempty"`
 }
 
-// coreEndfieldDataModules defines the JSON data files required for gacha tracking.
+// coreEndfieldDataModules 定义抽卡统计必需的核心 JSON 模块白名单，
+// 用于过滤掉装备、剧情等与寻访分析无关的数据文件。
 var coreEndfieldDataModules = map[string]bool{
 	"characters":      true,
 	"weapons":         true,
@@ -100,8 +103,8 @@ var coreEndfieldDataModules = map[string]bool{
 	"weapon_pools":    true,
 }
 
-// coreEndfieldImagePrefixes defines the image directories required for gacha UI
-// (character/weapon icons + char/weapon pool banners, ~16.5 MB total).
+// coreEndfieldImagePrefixes 定义抽卡界面必需的图片目录前缀白名单
+// （角色/武器头像及卡池横幅，总计约 16.5 MB），避免同步大体积立绘与封面资源。
 var coreEndfieldImagePrefixes = []string{
 	"endfield/images/character/icon/",
 	"endfield/images/character/pools/",
@@ -109,7 +112,7 @@ var coreEndfieldImagePrefixes = []string{
 	"endfield/images/weapon/pools/",
 }
 
-// IsCoreFile checks whether a manifest entry belongs to the core gacha subset for the given scope.
+// IsCoreFile 判断清单条目是否属于指定作用域的核心抽卡资源子集，并校验其相对路径合法性。
 func IsCoreFile(f ManifestFile, scope string) bool {
 	if scope != "" && f.Scope != scope {
 		return false
@@ -137,7 +140,8 @@ func IsCoreFile(f ManifestFile, scope string) bool {
 	}
 }
 
-// FilterCoreManifest returns a trimmed manifest containing only core files for the specified scope.
+// FilterCoreManifest 从完整上游清单中裁剪出指定作用域的核心文件，
+// 统一归一化相对路径与大写 SHA-256，并重新统计各作用域文件数量。
 func FilterCoreManifest(src *Manifest, scope string, upstream string) *Manifest {
 	out := &Manifest{
 		SchemaVersion:    src.SchemaVersion,
@@ -175,7 +179,7 @@ func FilterCoreManifest(src *Manifest, scope string, upstream string) *Manifest 
 	return out
 }
 
-// BuildFileHashMap creates a relPath -> uppercased SHA256 lookup table.
+// BuildFileHashMap 将清单中的文件列表构建为“相对路径 -> 大写 SHA-256”查找表。
 func (m *Manifest) BuildFileHashMap() map[string]string {
 	if m == nil {
 		return map[string]string{}
@@ -187,7 +191,8 @@ func (m *Manifest) BuildFileHashMap() map[string]string {
 	return res
 }
 
-// SanitizeRelPath normalizes a POSIX relative asset path and blocks path traversal.
+// SanitizeRelPath 将元数据相对路径规范化为 POSIX 风格并阻断路径穿越。
+// 会将 Windows 反斜杠转为 "/"、剥离前导 "/"，并拒绝清洗后仍为空、"."、".." 或以 "../" 开头的非法路径。
 func SanitizeRelPath(rel string) (string, error) {
 	rel = strings.ReplaceAll(strings.TrimSpace(rel), "\\", "/")
 	rel = strings.TrimPrefix(rel, "/")
@@ -201,13 +206,13 @@ func SanitizeRelPath(rel string) (string, error) {
 	return cleaned, nil
 }
 
-// ComputeBytesSHA256 returns the upper-case hex SHA-256 digest of data.
+// ComputeBytesSHA256 计算字节切片的大写十六进制 SHA-256 摘要，与 ArkMetaData 清单格式保持一致。
 func ComputeBytesSHA256(data []byte) string {
 	sum := sha256.Sum256(data)
 	return strings.ToUpper(hex.EncodeToString(sum[:]))
 }
 
-// ComputeFileSHA256 computes the upper-case hex SHA-256 digest of a file on disk.
+// ComputeFileSHA256 流式计算磁盘文件的大写十六进制 SHA-256 摘要，避免大文件整块读入内存。
 func ComputeFileSHA256(filePath string) (string, error) {
 	f, err := os.Open(filePath)
 	if err != nil {
@@ -221,7 +226,7 @@ func ComputeFileSHA256(filePath string) (string, error) {
 	return strings.ToUpper(hex.EncodeToString(h.Sum(nil))), nil
 }
 
-// NormalizeBaseURL trims trailing slashes and optional /manifest.json suffix.
+// NormalizeBaseURL 规范化镜像源基础地址，移除末尾斜杠及用户可能误填的 /manifest.json 后缀。
 func NormalizeBaseURL(raw string) string {
 	s := strings.TrimSpace(raw)
 	s = strings.TrimRight(s, "/")

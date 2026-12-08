@@ -57,6 +57,7 @@ onMounted(() => {
   appStore.initTheme();
   void metaStore.loadIndex();
 
+  // 先注销旧监听再订阅，防止前端热重载后重复绑定 Wails IPC 事件
   wailsApi.offEvent('fetch-progress');
   offFetchProgress = wailsApi.onEvent('fetch-progress', (message: unknown) => {
     if (typeof message === 'string') {
@@ -64,6 +65,7 @@ onMounted(() => {
     }
   });
 
+  // 启动后延迟静默检查应用更新，避免阻塞首屏初始化
   updateTimer = window.setTimeout(() => {
     void appStore.checkAppUpdate(true);
   }, UPDATE_CHECK_DELAY);

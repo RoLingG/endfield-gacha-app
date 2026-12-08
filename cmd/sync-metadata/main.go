@@ -1,3 +1,5 @@
+// Command sync-metadata 用于从上游元数据仓库增量同步 EndField 元数据至本地目录，
+// 主要供 CI 定时任务与本地开发更新内嵌元数据使用。
 package main
 
 import (
@@ -19,7 +21,6 @@ func main() {
 		concurrency = flag.Int("concurrency", 6, "max concurrent file downloads")
 		dryRun      = flag.Bool("dry-run", false, "check changes without downloading or writing files")
 		prune       = flag.Bool("prune", true, "remove stale local files no longer in remote manifest")
-		gifts       = flag.Bool("gifts", true, "also sync supplemental EndField gift metadata and icons")
 		timeoutSec  = flag.Int("timeout", 30, "per-request HTTP timeout in seconds")
 	)
 	flag.Parse()
@@ -27,7 +28,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	// Use upstream sources only so CI / CLI never circularly syncs from our own mirror repo.
+	// 仅使用上游源列表，防止 CI 或 CLI 从自身镜像仓库循环同步。
 	upstreamSources := metadata.UpstreamSources()
 	sources := make([]metadata.SourceDef, 0, len(upstreamSources)+1)
 	if clean := metadata.NormalizeBaseURL(*sourceURL); clean != "" {
@@ -40,7 +41,7 @@ func main() {
 	sources = append(sources, upstreamSources...)
 
 	start := time.Now()
-	fmt.Printf("[sync-metadata] scope=%s out=%s dry-run=%v concurrency=%d gifts=%v\n", *scope, *outDir, *dryRun, *concurrency, *gifts)
+	fmt.Printf("[sync-metadata] scope=%s out=%s dry-run=%v concurrency=%d\n", *scope, *outDir, *dryRun, *concurrency)
 
 	res, err := metadata.SyncToDir(ctx, metadata.SyncOptions{
 		Scope:       *scope,
@@ -71,34 +72,4 @@ func main() {
 		res.Removed,
 		res.Updated,
 	)
-
-	if *gifts && *scope == metadata.ScopeEndfield {
-		giftStart := time.Now()
-		giftRes, giftErr := metadata.SyncEndFieldGifts(ctx, metadata.GiftSyncOptions{
-			TargetDir:   *outDir,
-			IconSources: metadata.UpstreamGiftIconSources(),
-			Concurrency: *concurrency,
-			DryRun:      *dryRun,
-			PruneUnused: *prune,
-			Timeout:     time.Duration(*timeoutSec) * time.Second,
-			OnProgress: func(p metadata.SyncProgress) {
-				if p.Stage == "downloading" && (p.Completed == p.Total || p.Completed%5 == 0 || p.Total <= 15) {
-					fmt.Printf("[sync-gifts] [%d/%d] %s\n", p.Completed, p.Total, p.Current)
-				}
-			},
-		})
-		if giftErr != nil {
-			fmt.Fprintf(os.Stderr, "[sync-gifts] WARNING: %v\n", giftErr)
-		} else {
-			fmt.Printf("[sync-gifts] DONE in %s | source=%s | total=%d | downloaded=%d | skipped=%d | removed=%d | updated=%v\n",
-				time.Since(giftStart).Round(time.Millisecond),
-				giftRes.SourceName,
-				giftRes.TotalIcons,
-				giftRes.Downloaded,
-				giftRes.Skipped,
-				giftRes.Removed,
-				giftRes.Updated,
-			)
-		}
-	}
 }

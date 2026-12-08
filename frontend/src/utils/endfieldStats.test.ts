@@ -55,19 +55,19 @@ describe('endfieldStats pity inheritance & non-draw filtering', () => {
   it('inherits pity across limited char pools, excludes free draws and gift_intel_book, and isolates rerun chain', () => {
     const records: GachaRecord[] = [];
     let ts = 1770000000000;
-    // Pool A: 30 paid 4★ + 1 gift_intel_book + 1 free 4★
+    // 卡池 A：30 付费 4★ + 1 寻访情报书赠礼 + 1 免费 4★
     for (let i = 1; i <= 30; i++) {
       records.push(makeRecord({ poolId: 'special_1_0_1', poolName: '熔火灼痕', seqId: String(i), gachaTs: String(ts++) }));
     }
     records.push(makeRecord({ kind: 'gift_intel_book', nameText: '寻访情报书', poolId: 'special_1_0_1', poolName: '熔火灼痕', rarity: 0, seqId: '31', gachaTs: String(ts++) }));
     records.push(makeRecord({ isFree: true, poolId: 'special_1_0_1', poolName: '熔火灼痕', seqId: '32', gachaTs: String(ts++) }));
 
-    // Rerun pool: 10 paid 4★ (separate rerun_char chain!)
+    // 复刻池：10 付费 4★（独立 rerun_char 保底链）
     for (let i = 1; i <= 10; i++) {
       records.push(makeRecord({ poolId: 'rerun_chr_yvonne', poolName: '绚丽异彩', poolVersion: 1, seqId: String(100 + i), gachaTs: String(ts++) }));
     }
 
-    // Pool B: 9 paid 4★ + 1 paid 6★ (should inherit 30 from Pool A => total 40)
+    // 卡池 B：9 付费 4★ + 1 付费 6★（应继承卡池 A 的 30 水位，合计 40 抽出金）
     for (let i = 1; i <= 9; i++) {
       records.push(makeRecord({ poolId: 'special_1_0_2', poolName: '轻飘飘的信使', seqId: String(200 + i), gachaTs: String(ts++) }));
     }
@@ -101,7 +101,7 @@ describe('endfieldStats pity inheritance & non-draw filtering', () => {
     expect(avg.avgPity).toBe(40);
 
     const statsA = calculatePoolStats(grouped['熔火灼痕']);
-    expect(statsA.total).toBe(31); // 30 paid + 1 free, excludes gift_intel_book
+    expect(statsA.total).toBe(31); // 30 付费 + 1 免费，排除 gift_intel_book
     expect(statsA.notFreeTotal).toBe(30);
   });
 
@@ -154,7 +154,7 @@ describe('endfieldStats curves, off-rate, UP hit records, luck eval', () => {
     const poolConfig = { '熔火灼痕': '莱万汀' };
     const records: GachaRecord[] = [];
     let ts = 1770000000000;
-    // 3 drops at pity 20 (UP), 20 (OFF), 20 (UP) -> avgPity 20 (emp luck!)
+    // 连续 3 次 20 抽出金（UP / 歪 / UP），平均 20 抽属于最高欧气档
     for (let drop = 0; drop < 3; drop++) {
       for (let i = 0; i < 19; i++) {
         records.push(makeRecord({ seqId: String(drop * 20 + i + 1), gachaTs: String(ts++) }));
@@ -186,7 +186,7 @@ describe('endfieldStats curves, off-rate, UP hit records, luck eval', () => {
     expect(hitRows[0].deepest).toBe(20);
 
     const dist = calculatePityDistribution(records, poolConfig);
-    expect(dist.counts[1]).toBe(3); // 11-20 bucket
+    expect(dist.counts[1]).toBe(3); // 11-20 区间档
     expect(dist.upCounts[1]).toBe(2);
     expect(dist.offCounts[1]).toBe(1);
 

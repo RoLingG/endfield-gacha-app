@@ -36,6 +36,7 @@ import type {
   ExpectedCurvePoint,
 } from '@/types/endfield';
 
+/** 空卡池统计默认值 */
 export const DEFAULT_EMPTY_POOL_STATS: PoolStats = {
   total: 0,
   notFreeTotal: 0,
@@ -44,8 +45,14 @@ export const DEFAULT_EMPTY_POOL_STATS: PoolStats = {
   fourStarCount: 0,
   rate: '0.00',
 };
+
+/** 空平均出货抽数默认值 */
 export const DEFAULT_AVG_PITY: AvgPityResult = { avgPity: 0, sixStarCount: 0 };
+
+/** 空最长连续未出统计默认值 */
 export const DEFAULT_MAX_DROUGHT: MaxDroughtResult = { maxDrought: 0, currentDrought: 0 };
+
+/** 空歪率统计默认值 */
 export const DEFAULT_OFF_RATE: OffRateResult = {
   sixStarCount: 0,
   upCount: 0,
@@ -53,6 +60,7 @@ export const DEFAULT_OFF_RATE: OffRateResult = {
   offRate: '0.0',
 };
 
+/** 创建空的 8 档水位区间分布对象（每 10 抽一档，1-10 至 71-80） */
 export function createEmptyPityDistribution(): PityDistribution {
   return {
     labels: ['1-10', '11-20', '21-30', '31-40', '41-50', '51-60', '61-70', '71-80'],
@@ -62,18 +70,18 @@ export function createEmptyPityDistribution(): PityDistribution {
   };
 }
 
-// 复刻池按「池名#期数」作分组 key（如 绚丽异彩#1），普通池保持池名原样。
+/** 生成卡池分组 key：复刻池为 `池名#期数`（如 `绚丽异彩#1`），普通池保持池名原样 */
 export function makePoolKey(poolName: string, poolVersion?: number): string {
   return poolVersion && poolVersion > 0 ? `${poolName}#${poolVersion}` : poolName;
 }
 
-// 把分组 key 转为展示用文案：复刻池转成「池名 #期数」，普通池原样返回
+/** 将卡池分组 key 转为展示文案：复刻池格式化为 `池名 #期数`，普通池原样返回 */
 export function formatPoolLabel(key: string): string {
   const parsed = parsePoolKey(key);
   return parsed.version > 0 ? `${parsed.name} #${parsed.version}` : parsed.name;
 }
 
-// 从分组 key 还原池名与期数。无期数的普通池返回 { name: key, version: 0 }
+/** 从分组 key 还原原始池名与期数；普通池返回 `{ name: key, version: 0 }` */
 export function parsePoolKey(key: string): { name: string; version: number } {
   if (!key) return { name: '', version: 0 };
   const idx = key.lastIndexOf('#');
@@ -83,6 +91,7 @@ export function parsePoolKey(key: string): { name: string; version: number } {
   return { name: key.slice(0, idx), version };
 }
 
+/** 将扁平抽卡流水按卡池分组 key 归类为 `PoolDataMap` */
 export function groupDataByPool(flatList: GachaRecord[]): PoolDataMap {
   const grouped: PoolDataMap = {};
   if (!flatList || flatList.length === 0) return grouped;
@@ -96,25 +105,28 @@ export function groupDataByPool(flatList: GachaRecord[]): PoolDataMap {
   return grouped;
 }
 
-// 获取通用名称 (处理 CharName 和 WeaponName 的差异)
+/** 统一读取记录对应的干员名或武器名 */
 export function getItemName(item: GachaRecord): string {
   return item.charName || item.weaponName || 'UNKNOWN';
 }
 
-// 获取通用 ID (处理 CharId 和 WeaponId 的差异)
+/** 统一读取记录对应的干员 ID 或武器 ID */
 export function getItemId(item: GachaRecord): string {
   return item.charId || item.weaponId || '';
 }
 
-// 判断是否为真实抽卡记录（排除 gift_intel_book 等非抽卡条目）
+/**
+ * 判断流水是否为真实抽卡记录。
+ * 排除 `kind` 非 `'draw'` 的赠礼条目（如 `gift_intel_book`、`gift_operator_token` 等），
+ * 并防御性过滤旧版武器存档中 `kind` 丢失且 `charId`/`weaponId` 均空、`rarity === 0` 的赠礼流水。
+ */
 export function isDraw(item: GachaRecord): boolean {
   if (item.kind && item.kind !== 'draw') return false;
-  // 防御性过滤旧版武器存档中被丢弃 kind 的赠礼流水（weaponId/charId 皆空且 rarity 为 0）
   if (!item.charId && !item.weaponId && item.rarity === 0) return false;
   return true;
 }
 
-// 获取赠礼记录的默认多语言兜底文案 key（当记录缺少 nameText 时使用）
+/** 获取非抽卡赠礼记录的多语言兜底文案 key（当记录缺少 `nameText` 时使用） */
 export function getGiftFallbackKey(item: GachaRecord): string {
   switch (item.kind) {
     case 'gift_intel_book':
@@ -130,9 +142,10 @@ export function getGiftFallbackKey(item: GachaRecord): string {
   }
 }
 
-// 不参与跨池水位继承的特殊卡池
+/** 不参与跨池水位继承及汇总概率统计的特殊卡池（常驻池与新手池） */
 const EXCLUDED_FROM_PITY = ['standard', 'beginner'];
 
+/** 判断是否为武器池（含官方接口拼写 `weponbox_` 及复刻武器池 `rerun_wpn_`） */
 export function isWeaponPool(poolId?: string): boolean {
   if (!poolId) return false;
   return (
@@ -142,10 +155,12 @@ export function isWeaponPool(poolId?: string): boolean {
   );
 }
 
+/** 判断是否为角色重构复刻池（拥有独立保底链） */
 export function isRerunCharPool(poolId?: string): boolean {
   return !!poolId?.startsWith('rerun_chr_');
 }
 
+/** 判断是否为限定武器池（用于武器申领曲线统计） */
 export function isLimitedWeaponPool(poolId?: string): boolean {
   return !!poolId?.startsWith('weponbox_') || !!poolId?.startsWith('rerun_wpn_');
 }
@@ -156,6 +171,7 @@ function isPityExcluded(poolId?: string): boolean {
 
 type PityChain = 'main' | 'rerun_char';
 
+/** 解析卡池所属跨池保底链：常驻/新手/武器池独立计算返回 `null`，复刻角色池归入 `rerun_char`，其余限定角色池归入 `main` */
 function getPityChain(poolId?: string): PityChain | null {
   if (!poolId) return null;
   if (isPityExcluded(poolId)) return null;
@@ -182,7 +198,7 @@ function sortByTimeAsc(items: GachaRecord[]): GachaRecord[] {
   );
 }
 
-// 按配置顺序排列 dataMap 中的池子 key（从旧到新，复刻池按期数升序）
+/** 按卡池配置顺序排列 `dataMap` 的 key（从旧到新，同池复刻按期数升序，未配置池追加在末尾） */
 export function getOrderedPoolKeys(dataMap: PoolDataMap, poolOrder: string[]): string[] {
   const dataKeys = Object.keys(dataMap);
   const ordered: string[] = [];
@@ -201,7 +217,13 @@ export function getOrderedPoolKeys(dataMap: PoolDataMap, poolOrder: string[]): s
   return ordered;
 }
 
-// 计算卡池六星详细信息
+/**
+ * 计算卡池 6★ 出货详情列表。
+ * 业务口径：
+ * - 仅统计真实抽卡（排除 `gift_*` 赠礼记录）；免费抽 6★ 展示为 `'FREE'` 且不重置保底水位。
+ * - 主线限定角色池（`main`）与复刻角色池（`rerun_char`）各自跨池继承保底；常驻、新手及武器池各自独立计数。
+ * - 单池视图可传入全量记录 `allItems`，用于计算该池首个付费 6★ 继承自上池的水位 `inheritedPity`。
+ */
 export function calculateSixStarDetails(
   items: GachaRecord[],
   reverse = false,
@@ -299,7 +321,11 @@ function nextRushTier(count: number): number {
   return RUSH_RECRUIT_TIERS.find((tier) => count < tier) ?? RUSH_RECRUIT_MAX;
 }
 
-// 计算卡池大保底信息
+/**
+ * 计算限定角色池大保底（120 / 240 抽）与附属奖励阶段进度。
+ * 仅计入付费真实抽卡（排除免费抽与赠礼）；特许池展示寻访情报书进度，重构复刻池展示加急招募三档进度。
+ * 参数 `reversed` 需按时间正序排列。
+ */
 export function calculateSparkInfo(
   reversed: GachaRecord[],
   targetUp: string,
@@ -350,7 +376,7 @@ export function calculateSparkInfo(
   return { sparkCount, targetLimit, subKey, subParams };
 }
 
-// 计算每个池子各自的水位
+/** 按时间顺序计算每个卡池的当前剩余水位（同保底链跨池继承，排除免费抽与赠礼记录） */
 export function calculatePerPoolPity(
   dataMap: PoolDataMap,
   poolOrder: string[],
@@ -386,6 +412,7 @@ export function calculatePerPoolPity(
   return perPoolPity;
 }
 
+/** 计算角色池在当前水位 `currentPity` 下的下一抽 6★ 概率（百分比，65 抽起每抽 +5%，第 80 抽 100%） */
 export function calcSingleProb(currentPity: number): number {
   if (currentPity >= CHAR_HARD_PITY - 1) {
     return 100;
@@ -397,6 +424,7 @@ export function calcSingleProb(currentPity: number): number {
   return CHAR_BASE_RATE;
 }
 
+/** 计算角色池从 `basePity` 起连续 `pulls` 抽内至少出一次 6★ 的累计概率（百分比） */
 export function calcCumulatedProb(basePity: number, pulls: number): number {
   let probNoSix = 1;
   for (let k = 1; k <= pulls; k++) {
@@ -406,6 +434,7 @@ export function calcCumulatedProb(basePity: number, pulls: number): number {
   return (1 - probNoSix) * 100;
 }
 
+/** 计算角色限定池软保底概率提升阶段的展示颜色与单抽/十连出率文案 */
 export function calculatePityBoost(
   currentPity: number,
   poolId: string | undefined,
@@ -429,6 +458,7 @@ export function calculatePityBoost(
   };
 }
 
+/** 计算卡池基础汇总统计（排除赠礼记录；`notFreeTotal` 额外排除免费抽） */
 export function calculatePoolStats(items: GachaRecord[]): PoolStats {
   if (!items || !Array.isArray(items) || items.length === 0) {
     return { ...DEFAULT_EMPTY_POOL_STATS };
@@ -443,7 +473,7 @@ export function calculatePoolStats(items: GachaRecord[]): PoolStats {
   return { total, notFreeTotal, sixStarCount, fiveStarCount, fourStarCount, rate };
 }
 
-// 合并所有卡池的数据并按卡池配置顺序排序（新池 → 旧池）
+/** 按卡池配置顺序倒序（新池 → 旧池）合并全部卡池记录，供全池视图使用 */
 export function mergeAllPoolsData(dataMap: PoolDataMap, poolOrder: string[]): GachaRecord[] {
   if (!dataMap || typeof dataMap !== 'object' || Object.keys(dataMap).length === 0) return [];
 
@@ -464,6 +494,7 @@ export function mergeAllPoolsData(dataMap: PoolDataMap, poolOrder: string[]): Ga
   return merged;
 }
 
+/** 计算付费 6★ 平均出货抽数（按保底链跨池累计，排除常驻/新手池、免费抽与赠礼） */
 export function calculateAvgPity(items: GachaRecord[]): AvgPityResult {
   if (!items || !Array.isArray(items) || items.length === 0) return { ...DEFAULT_AVG_PITY };
 
@@ -490,6 +521,10 @@ export function calculateAvgPity(items: GachaRecord[]): AvgPityResult {
   return { avgPity, sixStarCount: sixCount };
 }
 
+/**
+ * 计算历史最长连续未出 6★ 抽数与主线池当前连续未出抽数。
+ * `maxDrought` 仅统计已出 6★ 之间的历史间隔；排除常驻/新手池、免费抽与赠礼。
+ */
 export function calculateMaxDrought(items: GachaRecord[]): MaxDroughtResult {
   if (!items || !Array.isArray(items) || items.length === 0) return { ...DEFAULT_MAX_DROUGHT };
 
@@ -506,10 +541,10 @@ export function calculateMaxDrought(items: GachaRecord[]): MaxDroughtResult {
       chainStreak[key] = (chainStreak[key] || 0) + 1;
     }
   }
-  // 如果当前进行中的连续未出超过历史最大，也体现在 maxDrought 中（保持与原逻辑一致：若历史未出则只看已出/或保留原语义）
   return { maxDrought, currentDrought: chainStreak.main || 0 };
 }
 
+/** 按自然月聚合抽数、6★ 数量及 UP/歪拆解（排除常驻/新手池与赠礼记录） */
 export function calculateMonthlyStats(
   items: GachaRecord[],
   poolConfig: Record<string, string> = {},
@@ -558,6 +593,7 @@ export function calculateMonthlyStats(
   return result;
 }
 
+/** 按每 10 抽一档统计付费 6★ 的水位分布及 UP/歪拆解（排除常驻/新手池、免费抽与赠礼） */
 export function calculatePityDistribution(
   items: GachaRecord[],
   poolConfig: Record<string, string> = {},
@@ -595,6 +631,7 @@ export function calculatePityDistribution(
   };
 }
 
+/** 基于平均出货抽数的正态近似 Z 分数评估出货速度欧非等级；6★ 样本数不足 3 个时返回 `null` */
 export function calculateLuckLevel(
   avgPity: number,
   sixStarCount: number,
@@ -611,6 +648,7 @@ export function calculateLuckLevel(
   return 'stats.luckBad';
 }
 
+/** 基于 UP 命中占比的正态近似 Z 分数评估 UP 命中欧非等级；6★ 样本数不足 3 个时返回 `null` */
 export function calculateUpLevel(
   upCount: number,
   sixStarCount: number,
@@ -626,6 +664,7 @@ export function calculateUpLevel(
   return 'stats.luckBad';
 }
 
+/** 统计已配置 UP 目标卡池的 6★ 歪率（排除常驻/新手池与赠礼，含免费抽 6★） */
 export function calculateOffRate(
   items: GachaRecord[],
   poolConfig: Record<string, string> = {},
@@ -647,6 +686,7 @@ export function calculateOffRate(
   return { sixStarCount, upCount, offCount, offRate };
 }
 
+/** 生成各卡池的付费出货周期剖面（仅计付费真实抽卡，含未出 6★ 的尾部抽数 `tail`） */
 export function calculatePoolProfile(
   dataMap: PoolDataMap,
   poolOrder: string[],
@@ -695,6 +735,7 @@ export function calculatePoolProfile(
   return profiles;
 }
 
+/** 按卡池顺序汇总 6★/5★/4★ 出货数量堆叠数据（排除赠礼记录） */
 export function calculateRarityStack(
   dataMap: PoolDataMap,
   poolOrder: string[],
@@ -718,6 +759,7 @@ export function calculateRarityStack(
   return stacks;
 }
 
+/** 按卡池聚合 UP 命中战绩表（仅计配置了 UP 目标的池子，排除免费抽与赠礼，保底间隔跨池继承） */
 export function calculateUpHitRecords(
   items: GachaRecord[],
   poolConfig: Record<string, string> = {},
@@ -805,6 +847,7 @@ export function calculateUpHitRecords(
   }));
 }
 
+/** 构建角色池累计付费抽数与累计 6★ 曲线（分别追踪主线链 `main` 与复刻链 `rerun`） */
 export function calculateCumulativeCurve(items: GachaRecord[]): CumulativeCurveResult {
   const empty: CumulativeCurveResult = {
     main: [],
@@ -849,6 +892,7 @@ export function calculateCumulativeCurve(items: GachaRecord[]): CumulativeCurveR
   };
 }
 
+/** 按同一 `gachaTs` 聚合武器限定池每次申领（十连）的累计 6★ 曲线（排除免费与赠礼） */
 export function calculateWeaponClaimCurves(items: GachaRecord[]): WeaponClaimCurveResult {
   if (!items || !Array.isArray(items) || items.length === 0) {
     return { points: [], claimCount: 0, sixStarCount: 0 };
@@ -882,6 +926,7 @@ export function calculateWeaponClaimCurves(items: GachaRecord[]): WeaponClaimCur
   return { points, claimCount: claims.length, sixStarCount: cumSix };
 }
 
+/** 计算理论期望累计 6★ 曲线（角色池按更新过程动态规划，武器池按 4 次申领保底周期线性期望） */
 export function calculateExpectedCurve(maxPulls: number, isWeapon = false): ExpectedCurvePoint[] {
   return isWeapon ? buildWeaponExpectedCurve(maxPulls) : buildCharExpectedCurve(maxPulls);
 }
@@ -945,6 +990,7 @@ function buildWeaponExpectedCurve(maxPulls: number): ExpectedCurvePoint[] {
   return curve;
 }
 
+/** 统计已配置 UP 目标卡池的 6★ 总数与 UP 命中数（排除常驻/新手池与赠礼记录） */
 export function calculateUpStats(
   items: GachaRecord[],
   poolConfig: Record<string, string> = {},

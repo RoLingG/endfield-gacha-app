@@ -1,3 +1,8 @@
+// Command login_helper 是独立的官网登录辅助子进程，由主程序内嵌并按需释放运行。
+//
+// 进程在独立 OS 线程中启动内置 WebView 打开鹰角通行证登录页，通过拦截 XMLHttpRequest
+// 登录响应捕获短 Token，并在退出前将其原样写入 stdout 供主进程读取。
+// 基于该 IPC 约定，本程序不得向 stdout 输出任何额外内容。
 package main
 
 import (
@@ -8,6 +13,7 @@ import (
 )
 
 func main() {
+	// WebView 消息循环要求固定绑定到同一个 OS 线程。
 	runtime.LockOSThread()
 
 	w := webview.New(false)
@@ -46,6 +52,7 @@ func main() {
 	})();
 	`
 
+	// 仅接收首个有效 Token，写入缓冲通道后立即终止 WebView 事件循环。
 	w.Bind("sendTokenToApp", func(token string) {
 		select {
 		case tokenChan <- token:
@@ -57,6 +64,7 @@ func main() {
 	w.Navigate("https://user.hypergryph.com/login")
 	w.Run()
 
+	// IPC 约定：仅将捕获到的短 Token 原样输出至 stdout。
 	select {
 	case token := <-tokenChan:
 		fmt.Print(token)

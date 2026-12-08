@@ -20,6 +20,7 @@ const popRef = ref<HTMLElement | null>(null);
 const visible = ref(false);
 const popStyle = ref<Record<string, string>>({});
 
+/** 基于触发元素视口坐标计算浮层位置，并做左右边界防溢出与底部空间不足时的向上翻转 */
 function updatePosition(): void {
   const trigger = triggerRef.value;
   const pop = popRef.value;

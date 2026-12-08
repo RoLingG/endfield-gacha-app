@@ -27,7 +27,8 @@ import (
 	"go.uber.org/zap"
 )
 
-// App struct
+// App 封装 Wails 后端暴露给前端的所有绑定方法与运行期状态。
+// 其中 cancelFunc 受 mu 保护，用于支持前端主动取消正在进行的异步抓取或同步操作。
 type App struct {
 	ctx        context.Context
 	cancelFunc context.CancelFunc
@@ -35,18 +36,20 @@ type App struct {
 	metaMgr    *metadata.Manager
 }
 
-// NewApp creates a new App application struct
+// NewApp 创建应用实例并绑定元数据管理器。
 func NewApp(metaMgr *metadata.Manager) *App {
 	return &App{
 		metaMgr: metaMgr,
 	}
 }
 
+// startup 是 Wails 的 OnStartup 生命周期回调，保存运行时上下文并启动系统托盘。
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
 	a.appSystray()
 }
 
+// startCancellableOperation 创建新的可取消上下文，并先取消尚未结束的上一轮操作。
 func (a *App) startCancellableOperation() context.Context {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -59,6 +62,7 @@ func (a *App) startCancellableOperation() context.Context {
 	return ctx
 }
 
+// CancelCurrentOperation 取消当前正在进行的异步操作（如抽卡记录抓取或元数据同步）。
 func (a *App) CancelCurrentOperation() {
 	a.mu.Lock()
 	defer a.mu.Unlock()
@@ -76,16 +80,19 @@ func (a *App) clearCancelFunc() {
 	a.cancelFunc = nil
 }
 
-// ================= Window Controls =================
+// ================= 窗口控制 =================
 
+// ReloadFrontend 重新加载前端 WebView 页面。
 func (a *App) ReloadFrontend() {
 	wailsRuntime.WindowReload(a.ctx)
 }
 
+// WindowMinSize 将应用窗口最小化。
 func (a *App) WindowMinSize() {
 	wailsRuntime.WindowMinimise(a.ctx)
 }
 
+// WindowToggleMaxSize 切换窗口最大化状态，并返回切换前的最大化状态。
 func (a *App) WindowToggleMaxSize() bool {
 	isMax := wailsRuntime.WindowIsMaximised(a.ctx)
 	if isMax {
@@ -96,13 +103,14 @@ func (a *App) WindowToggleMaxSize() bool {
 	return isMax
 }
 
+// WindowClose 隐藏主窗口至系统托盘，不退出应用进程。
 func (a *App) WindowClose() {
 	wailsRuntime.Hide(a.ctx)
 }
 
-// ================= File System Operations =================
+// ================= 文件系统与导出 =================
 
-// OpenDataFolder 打开存放 JSON 数据的文件夹
+// OpenDataFolder 使用系统默认文件管理器打开本地数据目录。
 func (a *App) OpenDataFolder() {
 	dir, err := storage.GetStorageDir()
 	if err != nil {
@@ -126,7 +134,8 @@ func (a *App) OpenDataFolder() {
 	}
 }
 
-// ExportData 导出数据为 Excel
+// ExportData 将指定账号的本地抽卡记录导出为 Excel（.xlsx）或 CSV（.csv）文件。
+// 用户取消保存对话框时返回 "cancelled"，导出成功返回 "success"。
 func (a *App) ExportData(uid string, serverType string) (string, error) {
 	logger.Log.Info("Frontend requested: ExportData", zap.String("uid", uid), zap.String("server", serverType))
 	if uid == "" {
@@ -174,6 +183,8 @@ func (a *App) ExportData(uid string, serverType string) (string, error) {
 	return "success", nil
 }
 
+// ExportDataDirect 将前端传入的临时 JSON 字符串（dataType 为 "char" 或武器类型）导出为 Excel 或 CSV 文件。
+// 用户取消保存对话框时返回 "cancelled"，导出成功返回 "success"。
 func (a *App) ExportDataDirect(jsonData string, dataType string) (string, error) {
 	logger.Log.Info("Frontend requested: ExportDataDirect", zap.String("dataType", dataType))
 	if jsonData == "" {
@@ -226,14 +237,15 @@ func (a *App) ExportDataDirect(jsonData string, dataType string) (string, error)
 	return "success", nil
 }
 
-// ================= Auth & Login =================
+// ================= 鉴权与数据同步 =================
 
+// LoginResponse 封装官网登录成功后的授权凭据与绑定的终末地角色列表。
 type LoginResponse struct {
 	HgToken string                    `json:"hgToken"`
 	Players []model.PlayerBindingInfo `json:"players"`
 }
 
-// LoginAndFetchPlayers 登录并获取绑定角色
+// LoginAndFetchPlayers 使用短 Token 换取 hgToken，并拉取账号下绑定的终末地角色列表。
 func (a *App) LoginAndFetchPlayers(shortToken string) (LoginResponse, error) {
 	logger.Log.Info("Frontend requested: LoginAndFetchPlayers")
 	hgToken, err := api.GetGrantToken(shortToken)
@@ -250,8 +262,8 @@ func (a *App) LoginAndFetchPlayers(shortToken string) (LoginResponse, error) {
 	}, nil
 }
 
-// SyncDataByChoice 前端选好角色后，手动同步数据。
-// fullSync 为 true 时跳过增量早停，强制全量抓取（官方分页行为变化导致增量漏抓时的手动兜底）。
+// SyncDataByChoice 为前端选定的角色换取 u8Token 并同步角色池与武器池抽卡记录。
+// fullSync 为 true 时跳过增量早停，强制执行全量抓取（用于官方分页变化导致增量漏抓时的手动兜底）。
 func (a *App) SyncDataByChoice(hgToken string, uid string, serverType string, fullSync bool) (string, error) {
 	logger.Log.Info("Frontend requested: SyncDataByChoice",
 		zap.String("uid", uid), zap.String("server", serverType), zap.Bool("full_sync", fullSync))
@@ -262,8 +274,8 @@ func (a *App) SyncDataByChoice(hgToken string, uid string, serverType string, fu
 	return a.internalFetchAndSave(u8Token, "1", "zh-cn", uid, serverType, fullSync)
 }
 
-// internalFetchAndSave 内部同步逻辑。
-// fullSync 为 true 时 knownSeqIDs 传 nil（即冷启动全量抓取路径），用于手动兜底。
+// internalFetchAndSave 执行角色与武器抽卡记录的抓取、合并落盘，并通过 Wails 事件向前端推送进度。
+// fullSync 为 true 时 knownSeqIDs 传 nil，走全量抓取路径。
 func (a *App) internalFetchAndSave(token, serverID, lang string, uid string, serverType string, fullSync bool) (string, error) {
 	ctx := a.startCancellableOperation()
 	defer a.clearCancelFunc()
@@ -300,14 +312,15 @@ func (a *App) internalFetchAndSave(token, serverID, lang string, uid string, ser
 	return "success", nil
 }
 
-// ================= Offline / Local Data =================
+// ================= 本地存档与临时导入 =================
 
+// LocalDataResponse 封装按卡池名称（复刻池带 #期数 后缀）分组的本地抽卡记录。
 type LocalDataResponse struct {
 	Char   map[string][]model.EndFieldCharInfo   `json:"char"`
 	Weapon map[string][]model.EndFieldWeaponInfo `json:"weapon"`
 }
 
-// CheckLocalFiles 检查本地文件是否存在
+// CheckLocalFiles 扫描本地数据目录并返回所有已保存的账号存档信息。
 func (a *App) CheckLocalFiles() ([]model.LocalArchive, error) {
 	logger.Log.Info("Frontend requested: CheckLocalFiles")
 	archives, err := api.ScanLocalArchives()
@@ -318,7 +331,7 @@ func (a *App) CheckLocalFiles() ([]model.LocalArchive, error) {
 	return archives, nil
 }
 
-// LoadLocalGachaHistory 读取本地历史数据
+// LoadLocalGachaHistory 读取指定账号的本地角色与武器抽卡记录，并按卡池分组返回。
 func (a *App) LoadLocalGachaHistory(uid string, serverType string) (LocalDataResponse, error) {
 	logger.Log.Info("Frontend requested: LoadLocalGachaHistory",
 		zap.String("uid", uid),
@@ -362,6 +375,8 @@ func (a *App) LoadLocalGachaHistory(uid string, serverType string) (LocalDataRes
 	}, nil
 }
 
+// DeleteLocalGachaHistory 删除本地数据目录下指定的账号存档文件夹。
+// 通过路径基名校验防止路径穿越导致的越权删除。
 func (a *App) DeleteLocalGachaHistory(folderName string) error {
 	baseDir, err := storage.GetStorageDir()
 	if err != nil {
@@ -373,11 +388,10 @@ func (a *App) DeleteLocalGachaHistory(folderName string) error {
 	if filepath.Base(targetDir) != folderName {
 		return fmt.Errorf("非法目录路径: %v", folderName)
 	}
-	// 删除目标文件夹及其内部所有文件
 	return os.RemoveAll(targetDir)
 }
 
-// OpenOfficialLoginWindow 用户输入自主登录官网获取 Token
+// OpenOfficialLoginWindow 启动内置官网登录窗口获取短 Token，并换取 hgToken 与绑定角色列表。
 func (a *App) OpenOfficialLoginWindow() (LoginResponse, error) {
 	logger.Log.Info("Frontend requested: OpenOfficialLoginWindow")
 	token, err := auth.OpenLoginWindow()
@@ -403,12 +417,14 @@ func (a *App) OpenOfficialLoginWindow() (LoginResponse, error) {
 	}, nil
 }
 
+// ImportResponse 封装临时导入的本地 JSON 文件类型与原始内容。
 type ImportResponse struct {
 	Type     string `json:"type"`     // "char" 或 "weapon"
-	JsonData string `json:"jsonData"` // JSON 内容字符串
+	JsonData string `json:"jsonData"` // 原始 JSON 文本
 }
 
-// ImportTemporaryJson 读取本地文件但不保存
+// ImportTemporaryJson 打开文件选择框读取本地抽卡记录 JSON 文件用于临时预览，不写入本地存档。
+// 根据内容关键字或文件名自动识别 "char" / "weapon" 类型。
 func (a *App) ImportTemporaryJson() (ImportResponse, error) {
 	selection, err := wailsRuntime.OpenFileDialog(a.ctx, wailsRuntime.OpenDialogOptions{
 		Title: "临时导入数据",
@@ -448,9 +464,10 @@ func (a *App) ImportTemporaryJson() (ImportResponse, error) {
 	return ImportResponse{}, fmt.Errorf("无法识别文件类型 (必须包含 char 或 weapon 数据)")
 }
 
-// ================= Pool Config Management =================
+// ================= 卡池配置管理 =================
 
-// deriveWeaponPool 从角色池反推同期的武器池，命中时一并返回已拉取的介绍页
+// deriveWeaponPool 根据限定角色池 ID（special_*）反推同期武器池并校验关联关系，
+// 命中时返回武器池 ID 及已拉取的介绍页响应。
 func deriveWeaponPool(charPoolID, charPoolName, serverID, lang string) (string, *model.PoolContentResponse, bool) {
 	const specialPrefix = "special_"
 	if !strings.HasPrefix(charPoolID, specialPrefix) {
@@ -462,7 +479,7 @@ func deriveWeaponPool(charPoolID, charPoolName, serverID, lang string) (string, 
 		return "", nil, false
 	}
 
-	// 先试正确拼写，无响应再回退到官方历史上的错误拼写
+	// 先试正确拼写，无响应再回退到官方历史上的错误拼写。
 	for _, prefix := range []string{"weaponbox_", "weponbox_"} {
 		weaponPoolID := prefix + version
 		resp, err := api.FetchPoolContent(weaponPoolID, serverID, lang)
@@ -487,7 +504,7 @@ func deriveWeaponPool(charPoolID, charPoolName, serverID, lang string) (string, 
 	return "", nil, false
 }
 
-// buildWeaponConfig 把武器池介绍页响应转成 PoolConfig。
+// buildWeaponConfig 将武器池介绍页响应转换为 PoolConfig。
 func buildWeaponConfig(poolID string, resp *model.PoolContentResponse, currentTime string) model.PoolConfig {
 	config := model.PoolConfig{
 		PoolID:     poolID,
@@ -508,11 +525,11 @@ func buildWeaponConfig(poolID string, resp *model.PoolContentResponse, currentTi
 	return config
 }
 
-// UpdatePoolConfig 更新卡池配置（分别处理角色池和武器池）
+// UpdatePoolConfig 根据已发现的卡池 ID 增量拉取尚未缓存的角色池与武器池介绍页，
+// 补全限定角色池关联的同期武器池，并清理接口返回不存在的失效池 ID。
 func (a *App) UpdatePoolConfig() (string, error) {
 	logger.Log.Info("Frontend requested: UpdatePoolConfig")
 
-	// 从文件读取已发现的卡池ID列表
 	discovered, err := storage.LoadDiscoveredPoolIDs()
 	if err != nil {
 		return "", fmt.Errorf("加载卡池ID列表失败: %v", err)
@@ -522,10 +539,10 @@ func (a *App) UpdatePoolConfig() (string, error) {
 	serverID := "1"
 	lang := "zh-cn"
 
-	// 已有介绍页的池不再重拉，只拉新池。
+	// 已有介绍页的池不再重复拉取，仅请求新增卡池。
 	var deadCharPoolIDs []string
 	var deadWeaponPoolIDs []string
-	knownPools := map[string]bool{} // 已落盘介绍页的池ID集合
+	knownPools := map[string]bool{} // 已落盘介绍页的池 ID 集合
 	if existing, err := storage.LoadPoolConfig(); err == nil {
 		for _, p := range existing.CharPools {
 			if p.PoolID != "" {
@@ -618,7 +635,7 @@ func (a *App) UpdatePoolConfig() (string, error) {
 		time.Sleep(200 * time.Millisecond)
 	}
 
-	// 武器池配置兜底，更新角色的同时更新其武器池配置
+	// 从新拉取的限定角色池反推同期武器池，避免玩家未抽过武器池时缺失对应配置。
 	derivedWeaponCount := 0
 	var derivedWeaponPoolIDs []string
 	for _, charPool := range charConfigs {
@@ -626,7 +643,7 @@ func (a *App) UpdatePoolConfig() (string, error) {
 		if !ok {
 			continue
 		}
-		// 推导成功即视为已发现，补进发现列表，使后续增量同步能找到它
+		// 推导成功即视为已发现，补进发现列表，使后续增量同步能找到它。
 		derivedWeaponPoolIDs = append(derivedWeaponPoolIDs, weaponPoolID)
 		if knownPools[weaponPoolID] {
 			continue
@@ -639,7 +656,7 @@ func (a *App) UpdatePoolConfig() (string, error) {
 		time.Sleep(200 * time.Millisecond)
 	}
 
-	// 放在循环后而非循环内，避免边遍历边修改文件带来的不一致
+	// 放在循环后统一写盘而非循环内，避免边遍历边修改文件导致不一致。
 	if len(deadCharPoolIDs) > 0 {
 		if err := storage.RemoveDiscoveredPoolIDs(deadCharPoolIDs, false); err != nil {
 			logger.Log.Error("Failed to remove dead char pool IDs", zap.Error(err))
@@ -650,7 +667,7 @@ func (a *App) UpdatePoolConfig() (string, error) {
 			logger.Log.Error("Failed to remove dead weapon pool IDs", zap.Error(err))
 		}
 	}
-	// RemoveDiscoveredPoolIDs 已剔除死池，这里再把推导出的活池并进发现列表
+	// RemoveDiscoveredPoolIDs 已剔除失效池，再将推导出的有效武器池合并回发现列表。
 	if len(derivedWeaponPoolIDs) > 0 {
 		if err := storage.SaveDiscoveredPoolIDs(derivedWeaponPoolIDs, true); err != nil {
 			logger.Log.Error("Failed to save derived weapon pool IDs", zap.Error(err))
@@ -665,14 +682,12 @@ func (a *App) UpdatePoolConfig() (string, error) {
 		return "卡池配置无变动 / Pool config unchanged", nil
 	}
 
-	// 构建配置列表
 	configList := model.PoolConfigList{
 		CharPools:   charConfigs,
 		WeaponPools: weaponConfigs,
 		LastUpdate:  currentTime,
 	}
 
-	// 分别保存角色池和武器池配置
 	msg, err := storage.SavePoolConfig(configList, false)
 	if err != nil {
 		logger.Log.Error("Failed to save char pool config", zap.Error(err))
@@ -685,7 +700,6 @@ func (a *App) UpdatePoolConfig() (string, error) {
 		return "", err
 	}
 
-	// 合并消息
 	finalMsg := msg
 	if msg2 != "卡池配置无变动 / Pool config unchanged" {
 		if finalMsg == "卡池配置无变动 / Pool config unchanged" {
@@ -705,7 +719,7 @@ func (a *App) UpdatePoolConfig() (string, error) {
 	return finalMsg, nil
 }
 
-// GetPoolConfig 获取卡池配置
+// GetPoolConfig 读取本地已保存的角色池与武器池配置列表。
 func (a *App) GetPoolConfig() (*model.PoolConfigList, error) {
 	logger.Log.Info("Frontend requested: GetPoolConfig")
 	config, err := storage.LoadPoolConfig()
@@ -716,9 +730,9 @@ func (a *App) GetPoolConfig() (*model.PoolConfigList, error) {
 	return config, nil
 }
 
-// ================= Metadata Management =================
+// ================= 元数据与更新检测 =================
 
-// GetMetadataStatus 返回当前 Metadata 版本、来源（local/bundled）及可用镜像列表
+// GetMetadataStatus 返回当前 Metadata 版本、来源（local/bundled）及可用镜像源列表。
 func (a *App) GetMetadataStatus() metadata.MetadataStatus {
 	if a.metaMgr == nil {
 		return metadata.MetadataStatus{Source: "none", Sources: metadata.DefaultSources()}
@@ -726,7 +740,7 @@ func (a *App) GetMetadataStatus() metadata.MetadataStatus {
 	return a.metaMgr.GetStatus()
 }
 
-// GetEndFieldMetadataIndex 返回融合了 ArkMetaData 与本地官方 pool_config 的轻量化资源索引
+// GetEndFieldMetadataIndex 返回融合 ArkMetaData 与本地官方 pool_config 的轻量化资源索引。
 func (a *App) GetEndFieldMetadataIndex() (*metadata.EndFieldMetadataIndex, error) {
 	if a.metaMgr == nil {
 		return nil, fmt.Errorf("metadata manager not initialized")
@@ -738,7 +752,8 @@ func (a *App) GetEndFieldMetadataIndex() (*metadata.EndFieldMetadataIndex, error
 	return a.metaMgr.BuildEndFieldIndex(poolCfg), nil
 }
 
-// SyncMetadata 从远程镜像增量更新 EndField Metadata 到 userdata/metadata/
+// SyncMetadata 从远程镜像增量更新 EndField Metadata 至 userdata/metadata/，
+// 支持通过 customBaseURL 指定优先镜像源，并通过 Wails 事件实时推送同步进度。
 func (a *App) SyncMetadata(customBaseURL string) (*metadata.SyncResult, error) {
 	logger.Log.Info("Frontend requested: SyncMetadata", zap.String("custom_base_url", customBaseURL))
 	if a.metaMgr == nil {
@@ -765,7 +780,8 @@ func (a *App) SyncMetadata(customBaseURL string) (*metadata.SyncResult, error) {
 	return res, nil
 }
 
-// SyncMetadataAuto 在 Loading 阶段自动增量同步缺失或更新的素材图片（带超时保护，不影响主流程）
+// SyncMetadataAuto 在 Loading 阶段后台自动增量同步缺失或更新的元数据与素材图片。
+// 内部使用独立上下文并带超时保护，同步失败不阻断主流程。
 func (a *App) SyncMetadataAuto() (*metadata.SyncResult, error) {
 	logger.Log.Info("Frontend requested: SyncMetadataAuto")
 	if a.metaMgr == nil {
@@ -790,7 +806,7 @@ func (a *App) SyncMetadataAuto() (*metadata.SyncResult, error) {
 	return res, nil
 }
 
-// CheckUpdate 检测是否有新版本，检测失败时 HasUpdate 为 false
+// CheckUpdate 检查远端是否有新版本发布；版本号缺失或检测失败时 HasUpdate 为 false。
 func (a *App) CheckUpdate() model.UpdateInfo {
 	info := model.UpdateInfo{CurrentVersion: appVersion}
 	if appVersion == "" {
@@ -803,11 +819,11 @@ func (a *App) CheckUpdate() model.UpdateInfo {
 	return info
 }
 
-// ================= Data Grouping Helpers =================
+// ================= 数据分组辅助 =================
 
-// groupByPoolName 将抽卡记录列表按卡池分组
-// 复刻池同名但分多期（poolVersion），各期机制独立，故 key 追加 #期数以示区分，
-// 普通池无 poolVersion 则保持原名
+// groupByPoolName 将抽卡记录列表按卡池分组。
+// 复刻池同名但分多期（poolVersion），各期保底机制独立，故在 key 后追加 "#期数" 以示区分；
+// 普通池无 poolVersion 时保持原卡池名。
 func groupByPoolName[T model.GachaItem](data []T) map[string][]T {
 	grouped := make(map[string][]T)
 	for _, item := range data {
@@ -820,7 +836,7 @@ func groupByPoolName[T model.GachaItem](data []T) map[string][]T {
 	return grouped
 }
 
-// ================= System Tray =================
+// ================= 系统托盘 =================
 
 //go:embed frontend/src/assets/icons/home.ico
 var homeIcon []byte
@@ -837,6 +853,7 @@ var reloadIcon []byte
 //go:embed frontend/src/assets/icons/quit.ico
 var quitIcon []byte
 
+// appSystray 在独立协程中启动系统托盘事件循环，并锁定 OS 线程以满足底层 GUI 消息循环要求。
 func (a *App) appSystray() {
 	go func() {
 		runtimeOs.LockOSThread()

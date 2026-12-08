@@ -1,5 +1,6 @@
 import { onMounted, onBeforeUnmount } from 'vue';
 
+/** 全局键盘快捷键回调集合 */
 export interface KeyboardHandlers {
   onReload: () => void;
   onCycleTab: () => void;
@@ -9,6 +10,10 @@ export interface KeyboardHandlers {
   isAppLoaded: () => boolean;
 }
 
+/**
+ * 注册应用级键盘快捷键监听（自动忽略表单输入控件内的按键）。
+ * 支持：`Ctrl+R` 重载、`Escape` 关闭弹窗/菜单，以及主界面加载后的 `Tab` 切页与方向键翻页。
+ */
 export function useKeyboard(handlers: KeyboardHandlers): void {
   function onKeydown(e: KeyboardEvent): void {
     const target = e.target as HTMLElement | null;
