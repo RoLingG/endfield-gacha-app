@@ -7,12 +7,14 @@ const props = withDefaults(
     name?: string;
     rarity?: number;
     size?: number;
+    variant?: 'default' | 'gift-item';
   }>(),
   {
     src: '',
     name: '',
     rarity: 0,
     size: 28,
+    variant: 'default',
   },
 );
 
@@ -25,11 +27,15 @@ watch(
   },
 );
 
-const rarityClass = computed(() => {
-  if (props.rarity === 6) return 'asset-icon--r6';
-  if (props.rarity === 5) return 'asset-icon--r5';
-  if (props.rarity === 4) return 'asset-icon--r4';
-  return '';
+const variantClasses = computed(() => {
+  const classes: string[] = [];
+  if (props.variant === 'gift-item') {
+    classes.push('asset-icon--gift-item');
+  }
+  if (props.rarity === 6) classes.push('asset-icon--r6');
+  else if (props.rarity === 5) classes.push('asset-icon--r5');
+  else if (props.rarity === 4) classes.push('asset-icon--r4');
+  return classes;
 });
 
 const initial = computed(() => {
@@ -49,7 +55,7 @@ const fallbackFontStyle = computed(() => ({
 </script>
 
 <template>
-  <span class="asset-icon" :class="rarityClass" :style="boxStyle">
+  <span class="asset-icon" :class="variantClasses" :style="boxStyle">
     <img
       v-if="src && !loadFailed"
       class="asset-icon__img"
