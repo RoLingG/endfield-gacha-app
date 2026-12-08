@@ -19,6 +19,7 @@ const primaryFailed = ref(false);
 const fallbackFailed = ref(false);
 const swapDirection = ref<'forward' | 'backward'>('forward');
 
+// 展开/折叠高度过渡竞态守卫：避免快速切页或反向触发时旧回调误改样式
 let animSeq = 0;
 let activeRaf: number | null = null;
 let activeEnd: ((e: TransitionEvent) => void) | null = null;
@@ -33,6 +34,12 @@ const dataType = computed(() => efStore.activeDataType);
 
 const bannerInfo = computed(() =>
   metaStore.getPoolBannerUrls(dataType.value, poolId.value, poolKey.value),
+);
+
+const resolvedPoolId = computed(() => poolId.value || bannerInfo.value.meta?.poolId || '');
+
+const isSharedStandardPool = computed(
+  () => resolvedPoolId.value === 'standard' || resolvedPoolId.value === 'beginner',
 );
 
 watch([poolKey, poolId, () => bannerInfo.value.primary, () => bannerInfo.value.fallback], () => {
@@ -74,7 +81,7 @@ const upIconUrl = computed(() =>
 );
 
 const poolTagText = computed(() => {
-  const id = poolId.value;
+  const id = resolvedPoolId.value;
   if (id === 'standard') return t('banner.poolTagStandard');
   if (id === 'beginner') return t('banner.poolTagBeginner');
   if (isRerunCharPool(id)) return t('banner.poolTagRerun');
@@ -89,7 +96,8 @@ const bannerTransitionName = computed(() =>
 const activeSlide = computed(() => ({
   key: `${dataType.value}_${poolKey.value}`,
   poolKey: poolKey.value,
-  poolId: poolId.value,
+  poolId: resolvedPoolId.value,
+  isSharedStandard: isSharedStandardPool.value,
   label: formatPoolLabel(poolKey.value),
   bannerSrc: activeBannerSrc.value,
   upName: upName.value,
@@ -99,10 +107,10 @@ const activeSlide = computed(() => ({
 
 const shouldShow = computed(() => {
   if (!isSingleView.value || !efStore.hasActiveData || !poolKey.value) return false;
-  if (poolId.value === 'standard' || poolId.value === 'beginner') return false;
   return Boolean(activeBannerSrc.value || upIconUrl.value);
 });
 
+/** 仅针对当前生效横幅地址执行两级降级（本地主图 → 远程兜底图 → 隐藏背景） */
 function onBannerError(failedSrc: string): void {
   if (failedSrc !== activeBannerSrc.value) return;
   if (bannerInfo.value.primary && !primaryFailed.value) {
@@ -124,6 +132,7 @@ function cleanupAnim(): void {
   }
 }
 
+/** 通过显式起始帧与 rAF 目标帧驱动横幅容器的平滑展开/折叠 */
 function animateVisibility(visible: boolean): void {
   const el = wrapperRef.value;
   if (!el) return;
@@ -226,6 +235,7 @@ onBeforeUnmount(() => {
           <img
             v-if="activeSlide.bannerSrc"
             class="pool-banner-bg"
+            :class="{ 'pool-banner-bg--standard': activeSlide.isSharedStandard }"
             :src="activeSlide.bannerSrc"
             :alt="activeSlide.label"
             decoding="async"

@@ -16,7 +16,7 @@ const menuRef = ref<HTMLElement | null>(null);
 const menuOpen = ref(false);
 const wrapperElevated = ref(false);
 
-// Race-free animation guards matching docs/pool-selector-animation-fix.md
+// 无竞态展开/折叠动画守卫（设计约束参见 docs/pool-selector-animation-fix.md）
 let animSeq = 0;
 let activeRaf: number | null = null;
 let activeWrapperEnd: ((e: TransitionEvent) => void) | null = null;
@@ -38,11 +38,22 @@ function getUpName(poolKey: string): string {
   return efStore.poolConfig[baseName] || '';
 }
 
-function getPoolIcon(poolKey: string): string {
+function getPoolIcon(poolKey: string): { url: string; isItemIcon: boolean } {
   const poolId = getPoolIdForKey(poolKey);
   const upName = getUpName(poolKey);
-  return metaStore.getPoolUpIconUrl(dataType.value, poolId, poolKey, upName);
+  return metaStore.getPoolListIcon(dataType.value, poolId, poolKey, upName);
 }
+
+const currentPoolIcon = computed(() => getPoolIcon(currentPoolKey.value));
+
+const poolMenuItems = computed(() =>
+  poolKeys.value.map((poolKey) => ({
+    poolKey,
+    label: formatPoolLabel(poolKey),
+    upName: getUpName(poolKey),
+    icon: getPoolIcon(poolKey),
+  })),
+);
 
 function cleanupWrapperAnim(): void {
   if (activeRaf !== null) {
@@ -135,11 +146,12 @@ function selectPool(poolKey: string): void {
   closeMenu(false);
 }
 
+/** 驱动卡池选择器容器的展开/折叠动画，避免快速切页时的高度跳变与层级穿帮 */
 function setWrapperVisibility(visible: boolean): void {
   const el = wrapperRef.value;
   if (!el) return;
 
-  // Detach stale listeners & pending rAF before changing direction
+  // 切换动画方向前先清理旧监听器与未执行的 rAF
   cleanupWrapperAnim();
   const seq = ++animSeq;
 
@@ -147,8 +159,7 @@ function setWrapperVisibility(visible: boolean): void {
     const menu = menuRef.value;
     if (menu) menu.style.transition = '';
 
-    // Content stays in DOM when collapsed (height: 0px; overflow: hidden),
-    // so scrollHeight already yields the exact target height with zero layout flash.
+    // 折叠态内容始终保留在 DOM 中（height: 0; overflow: hidden），scrollHeight 即为精确目标高度
     const startH = el.offsetHeight;
     const targetH = el.scrollHeight;
 
@@ -160,7 +171,7 @@ function setWrapperVisibility(visible: boolean): void {
       el.style.marginBottom = '0px';
       el.style.opacity = '0';
     }
-    // Commit start frame BEFORE enabling transition (prevents frame-0 jump!)
+    // 开启 transition 前强制回流提交起始帧，防止首帧瞬跳
     void el.offsetHeight;
 
     el.style.transition =
@@ -168,7 +179,7 @@ function setWrapperVisibility(visible: boolean): void {
 
     const onEnd = (e: TransitionEvent) => {
       if (e.propertyName !== 'height') return;
-      // Guard against stale transitionend after rapid direction reversal
+      // 防止快速反向切换后过期 transitionend 误清内联样式
       if (seq !== animSeq || el.dataset.poolSelState !== 'shown') return;
       el.removeEventListener('transitionend', onEnd);
       activeWrapperEnd = null;
@@ -190,10 +201,10 @@ function setWrapperVisibility(visible: boolean): void {
   } else {
     el.dataset.poolSelState = 'hidden';
 
-    // Disable pool-menu's max-height transition so it never fights wrapper collapse
+    // 禁用下拉菜单自身 max-height 过渡，避免与外层容器折叠互相干扰
     closeMenu(true);
 
-    // Use offsetHeight (actual rendered height) as collapse start value — NOT scrollHeight
+    // 必须使用实际渲染高度 offsetHeight（而非 scrollHeight）作为折叠起点
     const startH = el.offsetHeight;
     el.style.transition = 'none';
     el.style.overflow = 'hidden';
@@ -214,7 +225,7 @@ function setWrapperVisibility(visible: boolean): void {
         window.clearTimeout(activeCollapseFallback);
         activeCollapseFallback = null;
       }
-      // Drop z-index only after collapse finishes so lower popovers never bleed through
+      // 待折叠完成后再降回 z-index，避免下方浮层在折叠途中穿透
       wrapperElevated.value = false;
     };
 
@@ -236,7 +247,7 @@ function setWrapperVisibility(visible: boolean): void {
   }
 }
 
-// flush: 'post' guarantees pool content is updated in DOM before measuring scrollHeight
+// flush: 'post' 确保测量 scrollHeight 前卡池 DOM 已完成更新
 watch(
   () => efStore.shouldShowPoolSelector,
   (visible) => {
@@ -245,7 +256,7 @@ watch(
   { flush: 'post' },
 );
 
-// Close dropdown cleanly when switching between char/weapon
+// 切换角色/武器维度时立即收起下拉菜单并复位层级
 watch(
   () => efStore.activeDataType,
   () => {
@@ -303,10 +314,11 @@ defineExpose({
           <Transition name="pool-label-swap" mode="out-in" :duration="{ enter: 180, leave: 100 }">
             <span :key="`${dataType}_${currentPoolKey}`" class="pool-display__left">
               <AssetIcon
-                v-if="getPoolIcon(currentPoolKey)"
-                :src="getPoolIcon(currentPoolKey)"
+                v-if="currentPoolIcon.url"
+                :src="currentPoolIcon.url"
                 :name="getUpName(currentPoolKey) || currentPoolKey"
-                :rarity="6"
+                :rarity="currentPoolIcon.isItemIcon ? 0 : 6"
+                :variant="currentPoolIcon.isItemIcon ? 'gift-item' : 'default'"
                 :size="24"
               />
               <span class="pool-display__text">{{ formatPoolLabel(currentPoolKey) }}</span>
@@ -316,24 +328,25 @@ defineExpose({
 
         <div ref="menuRef" class="pool-menu" :class="{ show: menuOpen }">
           <div
-            v-for="poolKey in poolKeys"
-            :key="poolKey"
+            v-for="item in poolMenuItems"
+            :key="item.poolKey"
             class="pool-menu-item"
-            :class="{ active: poolKey === currentPoolKey }"
-            @click="selectPool(poolKey)"
+            :class="{ active: item.poolKey === currentPoolKey }"
+            @click="selectPool(item.poolKey)"
           >
             <span class="pool-menu-item__left">
               <AssetIcon
-                v-if="getPoolIcon(poolKey)"
-                :src="getPoolIcon(poolKey)"
-                :name="getUpName(poolKey) || poolKey"
-                :rarity="6"
+                v-if="item.icon.url"
+                :src="item.icon.url"
+                :name="item.upName || item.poolKey"
+                :rarity="item.icon.isItemIcon ? 0 : 6"
+                :variant="item.icon.isItemIcon ? 'gift-item' : 'default'"
                 :size="24"
               />
-              <span class="pool-menu-item__name">{{ formatPoolLabel(poolKey) }}</span>
+              <span class="pool-menu-item__name">{{ item.label }}</span>
             </span>
-            <span v-if="getUpName(poolKey)" class="pool-menu-item__up">
-              {{ getUpName(poolKey) }}
+            <span v-if="item.upName" class="pool-menu-item__up">
+              {{ item.upName }}
             </span>
           </div>
         </div>

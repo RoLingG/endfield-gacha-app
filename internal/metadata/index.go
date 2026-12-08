@@ -6,18 +6,27 @@ import (
 	"strings"
 )
 
-// AssetMeta represents lightweight character/weapon asset lookup info for the frontend.
+const (
+	// StandardCharPoolBannerRelPath 为基础寻访（standard）与启程寻访（beginner）共用的内嵌横幅图相对路径。
+	StandardCharPoolBannerRelPath = "endfield/images/character/pools/standard.png"
+	// BeginnerCharPoolIconRelPath 为启程寻访（beginner）的列表小图标相对路径。
+	BeginnerCharPoolIconRelPath = "endfield/images/character/icon/ticketgacha_special_ten.png"
+	// StandardCharPoolIconRelPath 为基础寻访（standard）的列表小图标相对路径。
+	StandardCharPoolIconRelPath = "endfield/images/character/icon/ticketgacha_standard_single.png"
+)
+
+// AssetMeta 表示提供给前端的角色或武器轻量级检索元数据。
 type AssetMeta struct {
 	ID         string `json:"id"`
 	Name       string `json:"name"`
 	Rarity     int    `json:"rarity"`
-	IconPath   string `json:"iconPath,omitempty"` // Relative path under /metadata/, e.g. endfield/images/character/icon/chr_xxx.png
-	IconHash   string `json:"iconHash,omitempty"` // Short SHA-256 for cache-busting (?v=...)
+	IconPath   string `json:"iconPath,omitempty"` // /metadata/ 下的相对路径，例如 endfield/images/character/icon/chr_xxx.png
+	IconHash   string `json:"iconHash,omitempty"` // 8 位短 SHA-256，供前端拼接 ?v=<hash> 实现缓存破坏
 	Profession string `json:"profession,omitempty"`
 	Property   string `json:"property,omitempty"`
 }
 
-// PoolAssetMeta merges ArkMetaData pool info with official probed PoolConfig.
+// PoolAssetMeta 聚合 ArkMetaData 卡池元数据与官方探测得到的 PoolConfig。
 type PoolAssetMeta struct {
 	PoolID           string `json:"poolId"`
 	PoolName         string `json:"poolName"`
@@ -25,12 +34,14 @@ type PoolAssetMeta struct {
 	GachaType        string `json:"gachaType"` // "char" | "weapon"
 	Up6ID            string `json:"up6Id,omitempty"`
 	Up6Name          string `json:"up6Name,omitempty"`
-	BannerPath       string `json:"bannerPath,omitempty"`       // Local /metadata/ path
-	BannerHash       string `json:"bannerHash,omitempty"`       // Short SHA-256
-	FallbackImageURL string `json:"fallbackImageUrl,omitempty"` // Official CDN Day-0 fallback URL (up6_banner / up6_image)
+	IconPath         string `json:"iconPath,omitempty"`         // 卡池列表小图标相对路径（用于无单 UP 池，如 standard / beginner）
+	IconHash         string `json:"iconHash,omitempty"`         // 8 位短 SHA-256
+	BannerPath       string `json:"bannerPath,omitempty"`       // 本地 /metadata/ 相对路径
+	BannerHash       string `json:"bannerHash,omitempty"`       // 8 位短 SHA-256
+	FallbackImageURL string `json:"fallbackImageUrl,omitempty"` // 官方 CDN 兜底图地址（优先 up6_banner，回退 up6_image），用于 Day-0 新池展示
 }
 
-// EndFieldMetadataIndex is the compact index passed to the Vue frontend via Wails IPC.
+// EndFieldMetadataIndex 是经由 Wails IPC 下发给 Vue 前端的精简终末地元数据索引。
 type EndFieldMetadataIndex struct {
 	PackageVersion string                   `json:"packageVersion"`
 	Source         string                   `json:"source"`
@@ -44,7 +55,8 @@ type EndFieldMetadataIndex struct {
 	Gifts          *GiftIndex               `json:"gifts,omitempty"`
 }
 
-// Upstream JSON schemas from bhaoo/ArkMetaData.
+// 以下结构体对应上游 bhaoo/ArkMetaData 仓库的原始 JSON 数据模式。
+
 type rawCharacterEntry struct {
 	ID         string            `json:"id"`
 	Name       map[string]string `json:"name"`
@@ -76,8 +88,9 @@ type rawPoolEntry struct {
 	} `json:"assets"`
 }
 
-// BuildEndFieldIndex reads EndField metadata JSONs from the layered store and merges
-// optional official PoolConfigList for Day-0 pool & official banner fallback.
+// BuildEndFieldIndex 从分层存储读取终末地元数据 JSON 并构建前端索引，
+// 同时合并可选的官方卡池探测配置 officialPools，以补齐 ArkMetaData 尚未收录的 Day-0 新池与官方 CDN 横幅兜底图。
+// 任意单个 JSON 缺失或解析失败均静默降级，确保前端仍可使用其余可用字段与静态嵌入的赠礼官图。
 func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFieldMetadataIndex {
 	idx := &EndFieldMetadataIndex{
 		Source:         "none",
@@ -98,6 +111,7 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		fileHashes = mf.BuildFileHashMap()
 	}
 
+	// 取 SHA-256 前 8 位作为轻量级版本戳，控制 IPC 载荷体积并满足前端资源缓存破坏需求。
 	shortHash := func(relPath string) string {
 		if h := fileHashes[relPath]; len(h) >= 8 {
 			return h[:8]
@@ -105,7 +119,7 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		return ""
 	}
 
-	// 1. Characters
+	// 1. 加载角色元数据并建立名称反查表。
 	if raw, _, err := m.ReadFile("endfield/data/characters.json"); err == nil {
 		var list []rawCharacterEntry
 		if json.Unmarshal(raw, &list) == nil {
@@ -131,7 +145,7 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		}
 	}
 
-	// 2. Weapons
+	// 2. 加载武器元数据并建立名称反查表。
 	if raw, _, err := m.ReadFile("endfield/data/weapons.json"); err == nil {
 		var list []rawWeaponEntry
 		if json.Unmarshal(raw, &list) == nil {
@@ -155,7 +169,7 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		}
 	}
 
-	// 3. Character Pools from ArkMetaData
+	// 3. 加载 ArkMetaData 角色卡池，并关联已加载的角色表补全当期 6 星名称。
 	if raw, _, err := m.ReadFile("endfield/data/character_pools.json"); err == nil {
 		var list []rawPoolEntry
 		if json.Unmarshal(raw, &list) == nil {
@@ -186,7 +200,7 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		}
 	}
 
-	// 4. Weapon Pools from ArkMetaData
+	// 4. 加载 ArkMetaData 武器卡池，并关联已加载的武器表补全当期 6 星名称。
 	if raw, _, err := m.ReadFile("endfield/data/weapon_pools.json"); err == nil {
 		var list []rawPoolEntry
 		if json.Unmarshal(raw, &list) == nil {
@@ -217,7 +231,8 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		}
 	}
 
-	// 5. Merge official PoolConfigList (Day-0 live pools + official CDN banner fallback)
+	// 5. 合并官方探测卡池配置：不覆盖 ArkMetaData 已有的规范字段，仅补全缺失信息与 Day-0 新池，
+	//    同时写入官方 CDN 图片地址作为本地横幅未同步时的兜底展示。
 	if officialPools != nil {
 		for _, p := range officialPools.CharPools {
 			if p.PoolID == "" {
@@ -289,17 +304,65 @@ func (m *Manager) BuildEndFieldIndex(officialPools *model.PoolConfigList) *EndFi
 		}
 	}
 
-	// 6. Supplemental EndField gift asset index (intel book / operator tokens / weapon boxes / gift weapons)
-	if raw, _, err := m.ReadFile(GiftMetadataRelPath); err == nil {
-		var g GiftIndex
-		if json.Unmarshal(raw, &g) == nil {
-			idx.Gifts = &g
+	// 6. 为基础寻访（standard）与启程寻访（beginner）补齐内嵌共用横幅图与列表小图标
+	//    （不覆盖上游后续提供的专属横幅）。
+	resolveAsset := func(relPath string) (string, string) {
+		data, etag, err := m.ReadFile(relPath)
+		if err != nil || len(data) == 0 {
+			return "", ""
+		}
+		hash := strings.TrimSpace(etag)
+		if len(hash) > 8 {
+			hash = hash[:8]
+		}
+		return relPath, hash
+	}
+	stdBannerPath, stdBannerHash := resolveAsset(StandardCharPoolBannerRelPath)
+	for _, builtin := range []struct {
+		id       string
+		name     string
+		poolType string
+		iconRel  string
+	}{
+		{id: "standard", name: "基础寻访", poolType: "normal", iconRel: StandardCharPoolIconRelPath},
+		{id: "beginner", name: "启程寻访", poolType: "newbie", iconRel: BeginnerCharPoolIconRelPath},
+	} {
+		iconPath, iconHash := resolveAsset(builtin.iconRel)
+		if stdBannerPath == "" && iconPath == "" {
+			continue
+		}
+		entry, ok := idx.CharPools[builtin.id]
+		if !ok {
+			entry = PoolAssetMeta{
+				PoolID:    builtin.id,
+				PoolName:  builtin.name,
+				PoolType:  builtin.poolType,
+				GachaType: model.PoolTypeChar,
+			}
+		}
+		if entry.BannerPath == "" && stdBannerPath != "" {
+			entry.BannerPath = stdBannerPath
+			entry.BannerHash = stdBannerHash
+		}
+		if entry.IconPath == "" && iconPath != "" {
+			entry.IconPath = iconPath
+			entry.IconHash = iconHash
+		}
+		idx.CharPools[builtin.id] = entry
+		if entry.PoolName != "" {
+			if _, exists := idx.PoolNameToID[entry.PoolName]; !exists {
+				idx.PoolNameToID[entry.PoolName] = builtin.id
+			}
 		}
 	}
+
+	// 7. 构建静态嵌入的 3 张赠礼官图索引（情报书 / 信物 / 武器箱）。
+	idx.Gifts = m.BuildStaticGiftIndex()
 
 	return idx
 }
 
+// pickLocalizedName 按 zh-cn -> zh-tw -> en-us 优先级挑选本地化名称，均缺失时回退首个非空值。
 func pickLocalizedName(names map[string]string) string {
 	for _, lang := range []string{"zh-cn", "zh-tw", "en-us"} {
 		if v := strings.TrimSpace(names[lang]); v != "" {

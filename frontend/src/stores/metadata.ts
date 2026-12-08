@@ -14,6 +14,7 @@ import { useAppStore } from './app';
 import { t } from '@/i18n';
 import { SNACKBAR_AUTO_CLOSE } from '@/utils/constants';
 
+/** 拼接本地 `/metadata/` 资源 URL；优先附带内容哈希前 10 位作为稳定缓存版本参数 */
 function buildAssetUrl(relPath?: string, hash?: string, cacheBust?: number): string {
   if (!relPath) return '';
   const cleanPath = relPath.replace(/^\/+/, '');
@@ -21,6 +22,7 @@ function buildAssetUrl(relPath?: string, hash?: string, cacheBust?: number): str
   return version ? `/metadata/${cleanPath}?v=${version}` : `/metadata/${cleanPath}`;
 }
 
+/** 元数据与美术资产 Store：管理索引加载、自动/手动增量同步及角色/武器/卡池/赠礼图标 URL 解析 */
 export const useMetadataStore = defineStore('metadata', () => {
   const index = ref<EndFieldMetadataIndex | null>(null);
   const status = ref<MetadataStatus | null>(null);
@@ -29,6 +31,7 @@ export const useMetadataStore = defineStore('metadata', () => {
   const syncProgress = ref<MetadataSyncProgress>({ done: 0, total: 0 });
   const cacheBust = ref<number>(Date.now());
 
+  /** 并行拉取当前元数据总索引与本地缓存状态 */
   async function loadIndex(): Promise<void> {
     try {
       const [idx, st] = await Promise.all([
@@ -42,6 +45,10 @@ export const useMetadataStore = defineStore('metadata', () => {
     }
   }
 
+  /**
+   * 在全屏加载遮罩期间执行会话级首次自动同步（幂等且并发互斥）。
+   * 同步异常为非致命错误：自动回退至本地缓存或内置兜底索引，仅在无本地缓存时弹出离线提示。
+   */
   async function autoSyncDuringLoading(
     onStatus?: (main?: string, sub?: string) => void,
   ): Promise<void> {
@@ -104,6 +111,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     }
   }
 
+  /** 手动触发元数据全量校验与增量同步，完成后刷新缓存戳并弹出结果提示 */
   async function syncEndFieldMetadata(customBaseURL = ''): Promise<void> {
     if (isSyncing.value) return;
     const appStore = useAppStore();
@@ -156,6 +164,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     }
   }
 
+  /** 按 ID 优先、名称映射回退查找干员元数据 */
   function resolveCharacterMeta(id?: string, name?: string): AssetMeta | null {
     const idx = index.value;
     if (!idx) return null;
@@ -167,6 +176,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     return null;
   }
 
+  /** 按 ID 优先、名称映射回退查找武器元数据 */
   function resolveWeaponMeta(id?: string, name?: string): AssetMeta | null {
     const idx = index.value;
     if (!idx) return null;
@@ -178,6 +188,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     return null;
   }
 
+  /** 获取干员或武器的本地图标 URL */
   function getItemIconUrl(
     kind: 'char' | 'weapon',
     id?: string,
@@ -197,6 +208,11 @@ export const useMetadataStore = defineStore('metadata', () => {
     return buildAssetUrl(relPath, hash, cacheBust.value);
   }
 
+  /**
+   * 解析非抽卡赠礼条目的图标 URL。
+   * 依次按 4 类标准赠礼（寻访情报书 / 干员信物 / 补充武库箱 / 赠送武器）解析，
+   * 对缺少 `kind` 的旧版历史赠礼按维度回退至武库箱或情报书图标。
+   */
   function getGiftIconUrl(
     dataType: 'char' | 'weapon',
     record: GachaRecord,
@@ -208,62 +224,49 @@ export const useMetadataStore = defineStore('metadata', () => {
     const poolMeta = resolvePoolMeta(dataType, record.poolId, record.poolName);
     const poolId = record.poolId || poolMeta?.poolId || '';
 
-    // 1. gift_intel_book: 寻访情报书
+    // 1. gift_intel_book：寻访情报书（内嵌官方 PNG）
     if (kind === 'gift_intel_book') {
-      const rel = (poolId && gifts?.charPoolIntelBookIcons?.[poolId]) || gifts?.intelBookIcon;
-      return buildGiftAssetUrl(rel);
+      return buildGiftAssetUrl(gifts?.intelBookIcon);
     }
 
-    // 2. gift_operator_token: 概率提升干员信物（含联合池自选信物箱）
+    // 2. gift_operator_token：概率提升干员信物（优先官方信物 PNG，缺省复用干员头像）
     if (kind === 'gift_operator_token') {
-      if (poolId && gifts?.charPoolTokenIcons?.[poolId]) {
-        return buildGiftAssetUrl(gifts.charPoolTokenIcons[poolId]);
+      if (gifts?.operatorTokenIcon) {
+        return buildGiftAssetUrl(gifts.operatorTokenIcon);
       }
       const charId =
         record.charId ||
         resolvePoolMeta('char', poolId, record.poolName)?.up6Id ||
         '';
-      if (charId && gifts?.charTokenIcons?.[charId]) {
-        return buildGiftAssetUrl(gifts.charTokenIcons[charId]);
-      }
-      if (poolId.startsWith('joint_') && gifts?.jointTokenBoxIcon) {
-        return buildGiftAssetUrl(gifts.jointTokenBoxIcon);
-      }
-      // Day-0 fallback: operator avatar from ArkMetaData
       if (charId || record.charName) {
         return getItemIconUrl('char', charId, record.charName);
       }
       return '';
     }
 
-    // 3. gift_weapon_box: 补充武库箱
+    // 3. gift_weapon_box：补充武库箱（内嵌官方 PNG）
     if (kind === 'gift_weapon_box') {
-      const rel =
-        (poolId && gifts?.weaponPoolBoxIcons?.[poolId]) ||
-        gifts?.defaultWeaponBoxIcon;
-      return buildGiftAssetUrl(rel);
+      return buildGiftAssetUrl(gifts?.weaponBoxIcon);
     }
 
-    // 4. gift_weapon: 赠送武器（直接复用 ArkMetaData 武器图标）
+    // 4. gift_weapon：赠送武器（复用 ArkMetaData 武器图标）
     if (kind === 'gift_weapon') {
       const wpnId =
         record.weaponId ||
-        (poolId && gifts?.weaponPoolGiftWeapons?.[poolId]) ||
         resolvePoolMeta('weapon', poolId, record.poolName)?.up6Id ||
         '';
       const wpnName = record.weaponName || record.nameText || '';
       return getItemIconUrl('weapon', wpnId, wpnName);
     }
 
-    // 5. Legacy/unknown gift row fallback
+    // 5. 旧版/未知赠礼记录兜底
     if (dataType === 'weapon') {
-      return buildGiftAssetUrl(
-        (poolId && gifts?.weaponPoolBoxIcons?.[poolId]) || gifts?.defaultWeaponBoxIcon,
-      );
+      return buildGiftAssetUrl(gifts?.weaponBoxIcon);
     }
     return buildGiftAssetUrl(gifts?.intelBookIcon);
   }
 
+  /** 按 `poolId` 优先、基础池名映射及线性扫描回退查找卡池元数据 */
   function resolvePoolMeta(
     kind: 'char' | 'weapon',
     poolId?: string,
@@ -281,7 +284,6 @@ export const useMetadataStore = defineStore('metadata', () => {
       if (mappedId && pools?.[mappedId]) {
         return pools[mappedId];
       }
-      // Also try scanning pools directly by poolName
       if (pools) {
         for (const p of Object.values(pools)) {
           if (p.poolName === baseName) return p;
@@ -291,6 +293,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     return null;
   }
 
+  /** 解析卡池横幅图主地址（本地缓存）与远程兜底地址 */
   function getPoolBannerUrls(
     kind: 'char' | 'weapon',
     poolId?: string,
@@ -305,6 +308,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     return { primary, fallback, meta };
   }
 
+  /** 解析卡池当期 6★ UP 干员/武器头像 URL */
   function getPoolUpIconUrl(
     kind: 'char' | 'weapon',
     poolId?: string,
@@ -315,6 +319,25 @@ export const useMetadataStore = defineStore('metadata', () => {
     const id = meta?.up6Id;
     const name = upNameOverride || meta?.up6Name;
     return getItemIconUrl(kind, id, name);
+  }
+
+  /** 解析卡池选择器列表的小图标：优先 6★ UP 头像，无单 UP 时回退卡池专属凭证图标 */
+  function getPoolListIcon(
+    kind: 'char' | 'weapon',
+    poolId?: string,
+    poolKey?: string,
+    upNameOverride?: string,
+  ): { url: string; isItemIcon: boolean } {
+    const upUrl = getPoolUpIconUrl(kind, poolId, poolKey, upNameOverride);
+    if (upUrl) return { url: upUrl, isItemIcon: false };
+    const meta = resolvePoolMeta(kind, poolId, poolKey);
+    if (meta?.iconPath) {
+      return {
+        url: buildAssetUrl(meta.iconPath, meta.iconHash, cacheBust.value),
+        isItemIcon: true,
+      };
+    }
+    return { url: '', isItemIcon: false };
   }
 
   return {
@@ -334,5 +357,6 @@ export const useMetadataStore = defineStore('metadata', () => {
     resolvePoolMeta,
     getPoolBannerUrls,
     getPoolUpIconUrl,
+    getPoolListIcon,
   };
 });

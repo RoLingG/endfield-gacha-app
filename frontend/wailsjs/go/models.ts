@@ -109,16 +109,9 @@ export namespace metadata {
 	}
 	export class GiftIndex {
 	    schemaVersion: number;
-	    generatedAt?: string;
-	    source?: string;
 	    intelBookIcon?: string;
-	    jointTokenBoxIcon?: string;
-	    defaultWeaponBoxIcon?: string;
-	    charPoolIntelBookIcons?: Record<string, string>;
-	    charPoolTokenIcons?: Record<string, string>;
-	    charTokenIcons?: Record<string, string>;
-	    weaponPoolBoxIcons?: Record<string, string>;
-	    weaponPoolGiftWeapons?: Record<string, string>;
+	    operatorTokenIcon?: string;
+	    weaponBoxIcon?: string;
 	    iconHashes?: Record<string, string>;
 	
 	    static createFrom(source: any = {}) {
@@ -128,16 +121,9 @@ export namespace metadata {
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.schemaVersion = source["schemaVersion"];
-	        this.generatedAt = source["generatedAt"];
-	        this.source = source["source"];
 	        this.intelBookIcon = source["intelBookIcon"];
-	        this.jointTokenBoxIcon = source["jointTokenBoxIcon"];
-	        this.defaultWeaponBoxIcon = source["defaultWeaponBoxIcon"];
-	        this.charPoolIntelBookIcons = source["charPoolIntelBookIcons"];
-	        this.charPoolTokenIcons = source["charPoolTokenIcons"];
-	        this.charTokenIcons = source["charTokenIcons"];
-	        this.weaponPoolBoxIcons = source["weaponPoolBoxIcons"];
-	        this.weaponPoolGiftWeapons = source["weaponPoolGiftWeapons"];
+	        this.operatorTokenIcon = source["operatorTokenIcon"];
+	        this.weaponBoxIcon = source["weaponBoxIcon"];
 	        this.iconHashes = source["iconHashes"];
 	    }
 	}
@@ -148,6 +134,8 @@ export namespace metadata {
 	    gachaType: string;
 	    up6Id?: string;
 	    up6Name?: string;
+	    iconPath?: string;
+	    iconHash?: string;
 	    bannerPath?: string;
 	    bannerHash?: string;
 	    fallbackImageUrl?: string;
@@ -164,6 +152,8 @@ export namespace metadata {
 	        this.gachaType = source["gachaType"];
 	        this.up6Id = source["up6Id"];
 	        this.up6Name = source["up6Name"];
+	        this.iconPath = source["iconPath"];
+	        this.iconHash = source["iconHash"];
 	        this.bannerPath = source["bannerPath"];
 	        this.bannerHash = source["bannerHash"];
 	        this.fallbackImageUrl = source["fallbackImageUrl"];

@@ -16,18 +16,18 @@ import (
 //go:embed all:frontend/dist
 var assets embed.FS
 
-// Embed only lightweight JSON metadata indexes (~350 KB) so the binary stays lean;
-// image assets are automatically incrementally synced to userdata/metadata/ during Loading.
-//go:embed metadata/manifest.json metadata/endfield/data
+// 仅内嵌轻量化 JSON 元数据索引（约 350 KB）、3 张赠礼道具图标（约 150 KB）、常驻/新手池共用横幅图（standard.png）
+// 与 2 张常驻/新手池列表小图标（寻访凭证），在控制二进制体积的同时保证这些自定义资源完全离线可用；
+// 其余干员、武器与卡池图片将在 Loading 阶段增量同步至 userdata/metadata/。
+//
+//go:embed metadata/manifest.json metadata/endfield/data metadata/endfield/images/gift metadata/endfield/images/character/pools/standard.png metadata/endfield/images/character/icon/ticketgacha_special_ten.png metadata/endfield/images/character/icon/ticketgacha_standard_single.png
 var bundledMetadata embed.FS
 
 func main() {
-	// Init logger
-	logger.InitLogger()
-	// When program exit, log will save on the disk
+	logger.InitLogger(appVersion)
 	defer logger.Sync()
 
-	// Init layered metadata manager (userdata/metadata overrides bundled metadata/)
+	// 初始化分层元数据管理器：userdata/metadata 优先于内嵌的 bundledMetadata。
 	userMetaDir := ""
 	if dataDir, err := storage.GetStorageDir(); err == nil {
 		userMetaDir = filepath.Join(dataDir, metadata.UserMetadataDirName)
@@ -36,10 +36,8 @@ func main() {
 	}
 	metaMgr := metadata.NewManager(userMetaDir, bundledMetadata, "metadata")
 
-	// Create an instance of the app structure
 	app := NewApp(metaMgr)
 
-	// Create application with options
 	err := wails.Run(&options.App{
 		Title:     "明日方舟终末地抽卡记录",
 		Width:     1440,
