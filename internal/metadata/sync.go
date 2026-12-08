@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-// SyncProgress reports incremental download progress to CLI or Wails frontend.
+// SyncProgress 向 CLI 工具或 Wails 前端汇报元数据增量同步的阶段性进度。
 type SyncProgress struct {
 	Stage      string `json:"stage"` // "manifest" | "downloading" | "verifying" | "done"
 	SourceName string `json:"sourceName"`
@@ -25,7 +25,7 @@ type SyncProgress struct {
 	Message    string `json:"message"`
 }
 
-// SyncResult summarizes an incremental metadata sync run.
+// SyncResult 汇总单次元数据增量同步的命中源、版本及文件变更统计。
 type SyncResult struct {
 	SourceName     string `json:"sourceName"`
 	SourceBaseURL  string `json:"sourceBaseUrl"`
@@ -38,18 +38,17 @@ type SyncResult struct {
 	DryRun         bool   `json:"dryRun"`
 }
 
-// SyncOptions configures SyncToDir behavior.
+// SyncOptions 配置 SyncToDir 的同步范围、镜像列表、去重策略与并发参数。
 type SyncOptions struct {
-	Scope             string
-	TargetDir         string
-	Sources           []SourceDef
-	BundledHashes     map[string]string // Optional: files already satisfied by embed.FS with matching SHA256
-	Concurrency       int
-	DryRun            bool
-	PruneUnused       bool // Remove stale files in TargetDir that are no longer in filtered manifest
-	Timeout           time.Duration
-	OnProgress        func(SyncProgress)
-	SkipDiskHashCheck bool // Only compare manifest hashes (false = verify actual disk SHA256)
+	Scope         string
+	TargetDir     string
+	Sources       []SourceDef
+	BundledHashes map[string]string // 可选：embed.FS 中实际存在的文件 SHA-256 映射，用于二级去重跳过未变更内嵌文件
+	Concurrency   int
+	DryRun        bool
+	PruneUnused   bool // 同步完成后清理 TargetDir 中已从新过滤清单移除的过期文件
+	Timeout       time.Duration
+	OnProgress    func(SyncProgress)
 }
 
 func newSyncHTTPClient(timeout time.Duration) *http.Client {
@@ -67,7 +66,8 @@ func newSyncHTTPClient(timeout time.Duration) *http.Client {
 	}
 }
 
-// FetchRemoteManifest fetches manifest.json by trying sources in order until one succeeds.
+// FetchRemoteManifest 按 sources 顺序依次请求远程 manifest.json，直到拿到非空有效清单或全部镜像失败。
+// 若 sources 为空，自动回退至 DefaultSources()。
 func FetchRemoteManifest(ctx context.Context, client *http.Client, sources []SourceDef) (*Manifest, SourceDef, error) {
 	if len(sources) == 0 {
 		sources = DefaultSources()
@@ -102,7 +102,14 @@ func FetchRemoteManifest(ctx context.Context, client *http.Client, sources []Sou
 	return nil, SourceDef{}, fmt.Errorf("all metadata sources failed, last error: %w", lastErr)
 }
 
-// SyncToDir incrementally downloads changed core metadata files into TargetDir.
+// SyncToDir 增量下载变更的核心元数据文件到目标目录。
+//
+// 核心设计约束：
+//   - 两级 SHA-256 去重：依次比对 TargetDir 磁盘实际文件与 opts.BundledHashes（embed.FS 内嵌文件），
+//     避免重复下载已有资源或将未变更的内嵌 JSON 冗余落盘到用户目录；
+//   - Fail-Fast 熔断：并发下载中任一文件重试失败、SHA-256 校验不匹配或写盘失败，立即取消其余任务并返回错误，
+//     且不更新本地 manifest.json，防止清单超前于磁盘实际内容；
+//   - 原子落盘：所有资源文件与 manifest.json 均通过临时文件 + os.Rename 原子替换，防止中途异常留下半截损坏文件。
 func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 	if opts.Scope == "" {
 		opts.Scope = ScopeEndfield
@@ -144,7 +151,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 		DryRun:         opts.DryRun,
 	}
 
-	// Read previous local manifest if available to detect stale files and version delta.
+	// 读取旧本地清单用于计算过期文件差集及判断 PackageVersion 是否变化。
 	var prevLocalManifest *Manifest
 	prevManifestPath := filepath.Join(opts.TargetDir, ManifestFileName)
 	if rawPrev, err := os.ReadFile(prevManifestPath); err == nil {
@@ -154,13 +161,13 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 		}
 	}
 
-	// Determine which files need downloading.
+	// 两级 SHA-256 去重：筛选出真正缺失或哈希变化的文件进入下载队列。
 	var toDownload []ManifestFile
 	for _, f := range filtered.Files {
 		expected := strings.ToUpper(strings.TrimSpace(f.SHA256))
 		diskPath := filepath.Join(opts.TargetDir, filepath.FromSlash(f.Path))
 
-		// 1) Already on disk in TargetDir with matching SHA-256?
+		// 一级去重：校验 TargetDir 本地磁盘实际文件 SHA-256，防止仅凭旧清单误判已损坏的磁盘文件。
 		if _, err := os.Stat(diskPath); err == nil {
 			if actual, hashErr := ComputeFileSHA256(diskPath); hashErr == nil && actual == expected {
 				result.Skipped++
@@ -168,8 +175,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 			}
 		}
 
-		// 2) For runtime client sync: already present in bundled embed.FS with identical SHA-256?
-		//    Skip downloading redundant unchanged assets to userdata/metadata/.
+		// 二级去重：命中 embed.FS 中已静态嵌入且哈希一致的文件时直接跳过，避免在用户目录重复写盘。
 		if opts.BundledHashes != nil {
 			if bundledSHA, ok := opts.BundledHashes[f.Path]; ok && strings.EqualFold(bundledSHA, expected) {
 				result.Skipped++
@@ -180,7 +186,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 		toDownload = append(toDownload, f)
 	}
 
-	// Compute stale files (present in previous local manifest but absent from new filtered manifest).
+	// 计算同 Scope 下需清理的过期文件（存在于旧本地清单、但已不在新过滤清单中）。
 	var toRemove []string
 	if opts.PruneUnused && prevLocalManifest != nil {
 		newSet := filtered.BuildFileHashMap()
@@ -206,7 +212,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 		return nil, fmt.Errorf("create target dir: %w", err)
 	}
 
-	// Concurrent download with semaphore.
+	// 信号量限流并发下载 + Fail-Fast 熔断：任一任务出错即通过 cancel() 中止其余并发请求。
 	if len(toDownload) > 0 {
 		sem := make(chan struct{}, opts.Concurrency)
 		var wg sync.WaitGroup
@@ -279,7 +285,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 
 	result.Downloaded = len(toDownload)
 
-	// Remove stale files if requested.
+	// 仅在全部下载校验通过后执行过期文件清理，并再次经 SanitizeRelPath 防护防止旧清单被篡改导致越界删除。
 	for _, rel := range toRemove {
 		clean, err := SanitizeRelPath(rel)
 		if err != nil {
@@ -291,7 +297,7 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 		}
 	}
 
-	// Write filtered manifest atomically if anything changed or manifest doesn't exist yet.
+	// 仅在文件发生变更、首次落盘或版本号变化时原子更新本地 manifest.json，避免无变更同步触发多余写盘。
 	manifestChanged := result.Downloaded > 0 || result.Removed > 0 ||
 		prevLocalManifest == nil || prevLocalManifest.PackageVersion != filtered.PackageVersion
 	if manifestChanged {
@@ -317,9 +323,10 @@ func SyncToDir(ctx context.Context, opts SyncOptions) (*SyncResult, error) {
 	return result, nil
 }
 
+// downloadWithRetry 对单文件下载执行线性退避重试（间隔 (i+1)*400ms），并在退避期间响应 ctx 取消以配合 Fail-Fast 熔断。
 func downloadWithRetry(ctx context.Context, client *http.Client, targetURL string, attempts int) ([]byte, error) {
 	var lastErr error
-	for i := 0; i < attempts; i++ {
+	for i := range attempts {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
@@ -356,6 +363,8 @@ func httpGetBytes(ctx context.Context, client *http.Client, targetURL string) ([
 	return io.ReadAll(resp.Body)
 }
 
+// atomicWriteFile 先写入同目录 .tmp 临时文件再通过 os.Rename 原子覆盖目标路径，
+// 避免并发读取或中途异常退出时留下半截损坏文件；重命名失败时主动清理临时文件。
 func atomicWriteFile(destPath string, data []byte) error {
 	if err := os.MkdirAll(filepath.Dir(destPath), 0755); err != nil {
 		return err
