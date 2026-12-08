@@ -22,6 +22,6 @@
       "@wails/*": ["wailsjs/*"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.vue", "vite.config.ts", "vitest.config.ts"],
   "exclude": ["node_modules", "dist"]
 }
