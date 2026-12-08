@@ -1,3 +1,5 @@
+// Command migrate 是一次性数据迁移工具，用于扫描 userdata 目录下所有旧版角色抽卡记录
+// （*_char_history.json），补齐缺失的 kind 与 nameText 字段并原地写回。
 package main
 
 import (
@@ -13,7 +15,7 @@ func main() {
 	fmt.Println("修复角色池 JSON 缺失的 kind / nameText 字段")
 	fmt.Println()
 
-	// 获取 userdata 目录（相对于可执行文件所在目录）
+	// 优先查找可执行文件同级的 userdata 目录。
 	exePath, err := os.Executable()
 	if err != nil {
 		fmt.Println("[ERROR] 无法获取可执行文件路径:", err)
@@ -22,7 +24,7 @@ func main() {
 	exeDir := filepath.Dir(exePath)
 	baseDir := filepath.Join(exeDir, "userdata")
 
-	// 如果当前目录没有 userdata，尝试上一级（开发时 go run 的情况）
+	// 同级目录不存在时回退至上一级（兼容开发期 go run 的临时可执行文件路径）。
 	if _, err := os.Stat(baseDir); os.IsNotExist(err) {
 		baseDir = filepath.Join(filepath.Dir(exeDir), "userdata")
 		if _, err := os.Stat(baseDir); os.IsNotExist(err) {
@@ -97,12 +99,12 @@ func main() {
 	}
 }
 
-// migrateCharData 修复旧数据：补齐缺失的 kind 和 nameText 字段
-// 判断逻辑：
-//   - kind 缺失 + charId 为空 + rarity == 0 → gift_intel_book（寻访情报书）
-//   - kind 缺失 + 其他 → draw（正常抽卡）
-//   - nameText 缺失 + gift_intel_book → "寻访情报书"
-//   - nameText 缺失 + draw → charName
+// migrateCharData 补齐旧版角色抽卡记录中缺失的 kind 和 nameText 字段。
+// 推断规则：
+//   - kind 缺失且 charId 为空、rarity == 0 -> gift_intel_book（寻访情报书）
+//   - kind 缺失且为其他情况 -> draw（正常抽卡）
+//   - nameText 缺失且 kind 为 gift_intel_book -> "寻访情报书"
+//   - nameText 缺失且 kind 为 draw -> 回填 charName
 func migrateCharData(raw []byte) ([]byte, bool) {
 	var list []map[string]interface{}
 	if err := json.Unmarshal(raw, &list); err != nil {
@@ -113,9 +115,8 @@ func migrateCharData(raw []byte) ([]byte, bool) {
 	for _, item := range list {
 		kind, hasKind := item["kind"]
 		if !hasKind || kind == "" || kind == nil {
-			// 缺失 kind，推断类型
 			charId, _ := item["charId"].(string)
-			rarity, _ := item["rarity"].(float64) // JSON number → float64
+			rarity, _ := item["rarity"].(float64) // encoding/json 解码至 interface{} 时数字统一为 float64
 			if charId == "" && rarity == 0 {
 				item["kind"] = "gift_intel_book"
 			} else {
@@ -126,16 +127,14 @@ func migrateCharData(raw []byte) ([]byte, bool) {
 
 		nameText, hasNameText := item["nameText"]
 		if !hasNameText || nameText == "" || nameText == nil {
-			// 缺失 nameText，根据 kind 填充
 			currentKind, _ := item["kind"].(string)
 			if currentKind == "gift_intel_book" {
 				item["nameText"] = "寻访情报书"
-			} else {
-				if charName, ok := item["charName"].(string); ok && charName != "" {
-					item["nameText"] = charName
-				}
+				changed = true
+			} else if charName, ok := item["charName"].(string); ok && charName != "" {
+				item["nameText"] = charName
+				changed = true
 			}
-			changed = true
 		}
 	}
 

@@ -1,16 +1,16 @@
-// 探针工具：请求官方接口并原样打印响应，用于排查接口行为
+// Command probe 是官方接口探针工具，用于直接请求终末地官方接口并打印响应，辅助排查接口行为。
 //
 // 两种用法：
 //
-//  1. 按已接入的接口名调用（推荐，参数自动补齐）：
-//     go run ./cmd/probe -endpoint char-meta -short-token <短token>
-//     go run ./cmd/probe -endpoint char-record -short-token <短token> -pool-type Special
+//  1. 按已接入的接口名调用（推荐，自动补齐请求路径、Referer 与必填参数）：
+//     go run ./cmd/probe -endpoint char-meta -short-token <短Token>
+//     go run ./cmd/probe -endpoint char-record -short-token <短Token> -pool-type Special
 //     go run ./cmd/probe -endpoint content -pool-id special_1_5_1
 //
-//  2. 直接传 URL（用于尚未接入的接口）：
-//     go run ./cmd/probe -url "https://ef-webview.hypergryph.com/api/xxx" -short-token <短token>
+//  2. 直接传入完整 URL（用于尚未接入的接口）：
+//     go run ./cmd/probe -url "https://ef-webview.hypergryph.com/api/xxx" -short-token <短Token>
 //
-// token 可给短 token 由工具自动交换，也可用 -token 直接传 u8_token
+// 鉴权支持传入短 Token 由工具自动换取 u8_token，或通过 -token 直接提供 u8_token。
 package main
 
 import (
@@ -40,15 +40,15 @@ const (
 
 var client = &http.Client{Timeout: 15 * time.Second}
 
-// endpoint 描述一个可请求的接口
+// endpoint 描述一个已内置的可探测官方接口。
 type endpoint struct {
-	name     string   // 子命令名
+	name     string   // 接口简称
 	path     string   // 接口路径
 	referer  string   // Referer 页面名
-	needsTok bool     // 是否需要 token
-	params   []string // 额外必填参数名（如 pool_id / pool_type）
+	needsTok bool     // 是否需要 Token
+	params   []string // 额外必填参数名（如 pool_id、pool_type）
 	desc     string
-	example  string   // 可直接复制的示例命令
+	example  string // 可直接复制的示例命令
 }
 
 var endpoints = []endpoint{
@@ -84,7 +84,7 @@ var endpoints = []endpoint{
 	},
 }
 
-// poolIDExamples 常用 pool_id 示例，供帮助信息展示
+// poolIDExamples 列举常用 pool_id 示例，供命令行帮助展示。
 var poolIDExamples = []struct{ id, desc string }{
 	{"special_1_5_1", "角色限定池（冬猎）"},
 	{"rerun_chr_yvonne", "角色复刻池（绚丽异彩）"},
@@ -117,7 +117,6 @@ func main() {
 	flag.Usage = printEndpointList
 	flag.Parse()
 
-	// -h / --help：打印完整帮助后退出
 	if *showHelp {
 		printEndpointList()
 		return
@@ -135,17 +134,16 @@ func main() {
 			return
 		}
 	}
-	// -url 模式不预设接口，token 视为可选（部分接口如 /api/content 不需要）
+	// -url 模式不预设接口定义，Token 视为可选（部分接口如 /api/content 无需鉴权）。
 	needsToken := ep != nil && ep.needsTok
 	if needsToken && *token == "" && *shortToken == "" {
 		fmt.Fprintln(os.Stderr, "错误：该接口需要 token，请提供 -short-token 或 -token")
 		os.Exit(1)
 	}
 
-	// 组装查询参数
 	values := map[string]string{"lang": *lang}
 	if *shortToken != "" && *token == "" {
-		// 给了短 token 就换取，无论接口是否要求
+		// 只要传入短 Token 即执行换取，无论目标接口是否强校验鉴权。
 		got, err := exchangeU8Token(*shortToken, *uid, *index)
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "换取 u8_token 失败:", err)
@@ -157,12 +155,16 @@ func main() {
 	}
 	values["server_id"] = *serverID
 
-	// 目标地址：-url 优先，否则按接口定义拼接
+	// 目标地址以 -url 优先，否则按内置接口定义拼接。
 	targetURL := *rawURL
-	referer := *refererPage
+	referer := strings.TrimSpace(*refererPage)
+	disableReferer := strings.EqualFold(referer, "empty")
+	if disableReferer {
+		referer = ""
+	}
 	if ep != nil {
 		targetURL = webviewHost + ep.path
-		if referer == "" {
+		if referer == "" && !disableReferer {
 			referer = ep.referer
 		}
 		if err := fillExtraParams(ep, values, *poolID, *poolType, *seqID); err != nil {
@@ -173,7 +175,7 @@ func main() {
 			os.Exit(1)
 		}
 	} else {
-		// -url 模式：不预设必填项，但显式传入的参数照常附加
+		// -url 模式不预设必填项，但显式传入的可选参数仍照常附加。
 		if *poolID != "" {
 			values["pool_id"] = *poolID
 		}
@@ -185,7 +187,6 @@ func main() {
 		}
 	}
 
-	// 构造并发送请求
 	reqURL := targetURL + "?" + encodeValues(values)
 	req, err := http.NewRequest("GET", reqURL, nil)
 	if err != nil {
@@ -233,7 +234,7 @@ func main() {
 	outputBody(body, *raw)
 }
 
-// fillExtraParams 按接口要求补齐必填参数
+// fillExtraParams 按接口定义校验并补齐必填查询参数及可选分页游标。
 func fillExtraParams(ep *endpoint, values map[string]string, poolID, poolType, seqID string) error {
 	for _, p := range ep.params {
 		switch p {
@@ -255,7 +256,7 @@ func fillExtraParams(ep *endpoint, values map[string]string, poolID, poolType, s
 	return nil
 }
 
-// normalizePoolType 允许传简称（Special）或完整枚举名（E_CharacterGachaPoolType_Special）
+// normalizePoolType 将池类型简称（如 Special）规范化为完整枚举名（E_CharacterGachaPoolType_Special）。
 func normalizePoolType(v string) string {
 	if strings.HasPrefix(v, poolTypePrefix) {
 		return v
@@ -275,7 +276,7 @@ func findEndpoint(name string) *endpoint {
 	return nil
 }
 
-// printEndpointList 打印完整帮助：接口清单 + 参数 + 示例 + 常用 pool_id
+// printEndpointList 打印完整的命令行帮助，包括已接入接口、参数说明、示例及常用 pool_id。
 func printEndpointList() {
 	fmt.Println("接口探针工具 —— 直接请求官方接口并打印响应")
 	fmt.Println()
@@ -353,7 +354,7 @@ func paramHint(params []string) string {
 	return "必填：" + strings.Join(params, ", ")
 }
 
-// outputBody 打印响应体，默认尝试格式化 JSON
+// outputBody 输出响应体；raw 为 false 时默认尝试以缩进 JSON 格式化打印。
 func outputBody(body []byte, raw bool) {
 	if raw {
 		fmt.Println(string(body))
@@ -369,7 +370,7 @@ func outputBody(body []byte, raw bool) {
 	fmt.Println(string(formatted))
 }
 
-// encodeValues 按 key 字母序拼接查询串，与 Go 的 url.Values.Encode 行为一致
+// encodeValues 过滤空值后按 key 字母序编码查询参数。
 func encodeValues(values map[string]string) string {
 	v := url.Values{}
 	for k, val := range values {
@@ -382,6 +383,7 @@ func encodeValues(values map[string]string) string {
 
 // ================= Token 交换（与应用内逻辑一致） =================
 
+// exchangeU8Token 执行 短 Token -> hgToken -> 绑定角色列表 -> u8_token 的完整换取流程。
 func exchangeU8Token(shortToken, wantUID string, index int) (string, error) {
 	hgToken, err := getGrantToken(shortToken)
 	if err != nil {
@@ -559,7 +561,7 @@ func postJSON(targetURL string, body []byte) (*http.Response, error) {
 
 // ================= 脱敏 =================
 
-// maskSecrets 把 URL 查询串里的 token 值替换为 ***
+// maskSecrets 将 URL 查询串中的 token 与 u8_token 参数值替换为 ***，防止终端输出泄露凭据。
 func maskSecrets(s string) string {
 	out := s
 	for _, key := range []string{"token=", "u8_token="} {
@@ -578,7 +580,7 @@ func maskSecrets(s string) string {
 	return out
 }
 
-// maskValue 保留首尾各 4 字符，其余打码
+// maskValue 仅保留字符串首尾各 4 个字符，其余部分打码。
 func maskValue(v string) string {
 	if len(v) <= 12 {
 		return "***"
