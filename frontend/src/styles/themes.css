@@ -1,4 +1,4 @@
-/* --- Day Theme --- */
+/* === 日间主题基础令牌 === */
 body.theme-day,
 .theme-day {
   --ef-yellow: #d9b500;
@@ -13,6 +13,7 @@ body.theme-day,
   color: var(--ef-white);
 }
 
+/* === Snackbar 与确认弹窗 === */
 .theme-day .app-snackbar {
   border: 1px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
@@ -76,6 +77,7 @@ body.theme-day,
   color: #fff;
 }
 
+/* === 顶部自定义标题栏 === */
 .theme-day .fake-menu {
   background: #f2f2ee;
   border-bottom: 1px solid #cfcfc7;
@@ -104,6 +106,7 @@ body.theme-day,
   color: #fff;
 }
 
+/* === 认证控制台 === */
 .theme-day #analyzeContainer {
   background: #f2f2ec;
 }
@@ -330,6 +333,7 @@ body.theme-day,
   border-color: #bdbdb0;
 }
 
+/* === 全屏加载遮罩 === */
 .theme-day .loading-overlay {
   background: #f6f6f2;
 }
@@ -395,6 +399,7 @@ body.theme-day,
   color: #777;
 }
 
+/* === 主标题、货币栏与页签切换 === */
 .theme-day .main-title {
   color: #1f1f1f;
 }
@@ -432,6 +437,7 @@ body.theme-day,
   box-shadow: none;
 }
 
+/* === 卡池横幅与通用图标 === */
 .theme-day .pool-banner-card {
   background: #f9f9f5;
   border-color: #cfcfc7;
@@ -464,10 +470,16 @@ body.theme-day,
   border-color: #cfcfc7;
 }
 
+.theme-day .asset-icon--gift-item {
+  background: linear-gradient(145deg, #ffffff, #f2f1ea);
+  border-color: #c8b654;
+}
+
 .theme-day .asset-icon__fallback {
   color: #555;
 }
 
+/* === 汇总指标条、仪表盘与统计面板 === */
 .theme-day .info-card {
   background: #f9f9f5;
   border-color: #cfcfc7;
@@ -498,6 +510,35 @@ body.theme-day,
   border-right-color: #cfcfc7;
 }
 
+.theme-day .rarity-hud-head__tag {
+  color: #9e8200;
+  border-color: rgba(217, 181, 0, 0.5);
+  background: rgba(217, 181, 0, 0.12);
+}
+
+.theme-day .rarity-ring-center__value {
+  color: var(--hud-focus, #1f1f1f);
+}
+
+.theme-day .rarity-legend-card {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: #dadad2;
+}
+
+.theme-day .rarity-legend-card:hover,
+.theme-day .rarity-legend-card--active {
+  background: #ffffff;
+  border-color: var(--r-color);
+}
+
+.theme-day .rarity-legend-card__count {
+  color: #1f1f1f;
+}
+
+.theme-day .rarity-legend-card__bar {
+  background: rgba(0, 0, 0, 0.08);
+}
+
 .theme-day .stats-card {
   background: #f9f9f5;
   border-color: #cfcfc7;
@@ -524,6 +565,7 @@ body.theme-day,
   border-bottom-color: #cfcfc7;
 }
 
+/* === 历史记录表格、筛选与分页 === */
 .theme-day .history-table-container {
   border-color: #cfcfc7;
   background: #f9f9f5;
@@ -609,6 +651,7 @@ body.theme-day,
   color: #1f1f1f;
 }
 
+/* === 底部状态栏与滚动条 === */
 .theme-day .system-footer {
   background: #f0efe8;
   border-top-color: #cfcfc7;
@@ -627,6 +670,7 @@ body.theme-day,
   background: #d9b500;
 }
 
+/* === 卡池下拉选择器 === */
 .theme-day .pool-display {
   background: #f9f9f5;
   border-color: #cfcfc7;
@@ -669,6 +713,7 @@ body.theme-day,
   border-left-color: #d9b500;
 }
 
+/* === 悬浮详情与规则说明浮层 === */
 .theme-day .rare-chip-pop-teleported {
   background: #fdfdfa;
   border-color: var(--ef-yellow);
@@ -714,6 +759,7 @@ body.theme-day,
   background: #e2e2da;
 }
 
+/* === UP 命中战绩表、单池剖面与星级堆叠 === */
 .theme-day .up-hit-record-table th {
   border-bottom-color: #cfcfc7;
 }
