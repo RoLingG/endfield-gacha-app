@@ -9,7 +9,7 @@ import (
 	"go.uber.org/zap"
 )
 
-// sheetConfig 定义单个 Sheet 的配置，使用泛型 T 避免类型断言
+// sheetConfig 定义单个 Excel 工作表的写入配置，通过泛型 T 避免行映射时的类型断言。
 type sheetConfig[T any] struct {
 	SheetName string
 	Headers   []string
@@ -17,7 +17,8 @@ type sheetConfig[T any] struct {
 	Mapper    func(item T) []interface{}
 }
 
-// SaveToExcel 导出数据到 Excel
+// SaveToExcel 将角色与武器寻访记录导出为 Excel 文件（分「角色寻访」和「武器寻访」两个工作表）。
+// 工作表自动应用表头样式、自动筛选、首行冻结与统一列宽。
 func SaveToExcel(filePath string, chars []model.EndFieldCharInfo, weapons []model.EndFieldWeaponInfo) error {
 	f := excelize.NewFile()
 	defer func() {
@@ -35,7 +36,6 @@ func SaveToExcel(filePath string, chars []model.EndFieldCharInfo, weapons []mode
 		writeSheet(f, charCfg)
 	}
 	if len(weapons) > 0 {
-		f.NewSheet("武器寻访")
 		wpCfg := sheetConfig[model.EndFieldWeaponInfo]{
 			SheetName: "武器寻访",
 			Headers:   []string{"时间戳", "武器ID", "武器名", "类型", "稀有度", "卡池", "SeqID"},
@@ -52,10 +52,16 @@ func SaveToExcel(filePath string, chars []model.EndFieldCharInfo, weapons []mode
 	return nil
 }
 
-// writeSheet 通用 EXCEL 写入函数
+// writeSheet 按配置向指定 Excel 工作表写入表头、数据行及样式、自动筛选与首行冻结。
 func writeSheet[T any](f *excelize.File, cfg sheetConfig[T]) {
-	if cfg.SheetName != "Sheet1" && f.GetSheetName(0) == "Sheet1" {
-		_ = f.SetSheetName("Sheet1", cfg.SheetName)
+	// 统一由 writeSheet 管理工作表，首个写入的表直接复用默认 Sheet1，后续表再新建，
+	// 避免仅导出武器记录时因提前 NewSheet 导致重命名失败并残留空白 Sheet1。
+	if idx, err := f.GetSheetIndex(cfg.SheetName); err != nil || idx == -1 {
+		if f.GetSheetName(0) == "Sheet1" && cfg.SheetName != "Sheet1" {
+			_ = f.SetSheetName("Sheet1", cfg.SheetName)
+		} else {
+			_, _ = f.NewSheet(cfg.SheetName)
+		}
 	}
 
 	headerStyle, _ := f.NewStyle(&excelize.Style{
@@ -104,10 +110,10 @@ func writeSheet[T any](f *excelize.File, cfg sheetConfig[T]) {
 	_ = f.SetColWidth(cfg.SheetName, "A", lastColName, 20)
 }
 
-// mapCharToRow 将角色结构体转换为切片
+// mapCharToRow 将角色寻访记录映射为 Excel 行数据切片。
 func mapCharToRow(c model.EndFieldCharInfo) []interface{} {
 	return []interface{}{
-		c.GachaTs,
+		formatTimestamp(c.GachaTs),
 		c.CharID,
 		charDisplayName(c),
 		c.Rarity,
@@ -116,10 +122,10 @@ func mapCharToRow(c model.EndFieldCharInfo) []interface{} {
 	}
 }
 
-// mapWeaponToRow 将武器结构体转换为切片
+// mapWeaponToRow 将武器寻访记录映射为 Excel 行数据切片。
 func mapWeaponToRow(w model.EndFieldWeaponInfo) []interface{} {
 	return []interface{}{
-		w.GachaTs,
+		formatTimestamp(w.GachaTs),
 		w.WeaponID,
 		weaponDisplayName(w),
 		w.WeaponType,
