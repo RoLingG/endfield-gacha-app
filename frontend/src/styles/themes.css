@@ -516,29 +516,6 @@ body.theme-day,
   background: rgba(217, 181, 0, 0.12);
 }
 
-.theme-day .rarity-ring-center__value {
-  color: var(--hud-focus, #1f1f1f);
-}
-
-.theme-day .rarity-legend-card {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: #dadad2;
-}
-
-.theme-day .rarity-legend-card:hover,
-.theme-day .rarity-legend-card--active {
-  background: #ffffff;
-  border-color: var(--r-color);
-}
-
-.theme-day .rarity-legend-card__count {
-  color: #1f1f1f;
-}
-
-.theme-day .rarity-legend-card__bar {
-  background: rgba(0, 0, 0, 0.08);
-}
-
 .theme-day .stats-card {
   background: #f9f9f5;
   border-color: #cfcfc7;

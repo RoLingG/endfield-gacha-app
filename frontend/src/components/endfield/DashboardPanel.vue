@@ -25,51 +25,36 @@ const { chart, render, destroy } = useChart<'doughnut'>(canvasRef);
 interface RarityThemePalette {
   colors: [string, string, string];
   hoverColors: [string, string, string];
-  trackColor: string;
-  tickMinor: string;
-  tickMajor: string;
-  tickCardinal: string;
   innerRing: string;
+  textMain: string;
+  textMuted: string;
   tooltipBg: string;
   tooltipBorder: string;
-  tooltipText: string;
 }
 
+const RARITY_LABELS = ['6★', '5★', '4★'] as const;
+
+// 昼夜主题下的星级环形图配色，数组顺序与 RARITY_LABELS 一致
 const RARITY_PALETTES: Record<'night' | 'day', RarityThemePalette> = {
   night: {
     colors: ['#ff7a1a', '#f5c828', '#9d6cff'],
     hoverColors: ['#ff9442', '#ffdb58', '#b38aff'],
-    trackColor: 'rgba(255, 255, 255, 0.035)',
-    tickMinor: 'rgba(255, 255, 255, 0.13)',
-    tickMajor: 'rgba(255, 255, 255, 0.28)',
-    tickCardinal: 'rgba(255, 250, 0, 0.62)',
-    innerRing: 'rgba(255, 255, 255, 0.14)',
+    innerRing: 'rgba(255, 255, 255, 0.16)',
+    textMain: '#f4f4f0',
+    textMuted: '#888888',
     tooltipBg: 'rgba(18, 18, 18, 0.95)',
     tooltipBorder: '#444444',
-    tooltipText: '#f4f4f0',
   },
   day: {
     colors: ['#e85d17', '#d9a404', '#7c4dff'],
     hoverColors: ['#ff732c', '#ebb614', '#956eff'],
-    trackColor: 'rgba(31, 31, 31, 0.045)',
-    tickMinor: 'rgba(31, 31, 31, 0.13)',
-    tickMajor: 'rgba(31, 31, 31, 0.28)',
-    tickCardinal: 'rgba(184, 149, 0, 0.72)',
-    innerRing: 'rgba(31, 31, 31, 0.15)',
+    innerRing: 'rgba(31, 31, 31, 0.16)',
+    textMain: '#1f1f1f',
+    textMuted: '#777777',
     tooltipBg: 'rgba(252, 252, 248, 0.96)',
     tooltipBorder: '#cfcfc7',
-    tooltipText: '#1f1f1f',
   },
 };
-
-const RARITY_SPECS = [
-  { rarity: 6 as const, label: '6★' },
-  { rarity: 5 as const, label: '5★' },
-  { rarity: 4 as const, label: '4★' },
-];
-
-const hoveredIndex = ref<number | null>(null);
-const hiddenRarities = ref<[boolean, boolean, boolean]>([false, false, false]);
 
 // 传送至 body 的 6★ 标签悬浮详情卡状态，避免受面板 overflow 裁剪或层叠上下文遮挡
 const hoveredItem = ref<SixStarDetail | null>(null);
@@ -81,73 +66,6 @@ const isAll = computed(() => efStore.currentTab === 'all');
 const dataType = computed(() => efStore.activeDataType);
 const hasData = computed(() => efStore.hasActiveData);
 const items = computed(() => efStore.activeItems);
-
-const activePalette = computed<RarityThemePalette>(() =>
-  appStore.theme === 'day' ? RARITY_PALETTES.day : RARITY_PALETTES.night,
-);
-
-// 按 6★ → 5★ → 4★ 顺序统计有效抽取，与战术环 12 点钟起手顺序一致
-const rarityCounts = computed<[number, number, number]>(() => {
-  const counts = { 6: 0, 5: 0, 4: 0 };
-  for (const item of items.value) {
-    if (!isDraw(item)) continue;
-    if (item.rarity === 6 || item.rarity === 5 || item.rarity === 4) {
-      counts[item.rarity]++;
-    }
-  }
-  return [counts[6], counts[5], counts[4]];
-});
-
-const totalDraws = computed(
-  () => rarityCounts.value[0] + rarityCounts.value[1] + rarityCounts.value[2],
-);
-
-const rarityEntries = computed(() => {
-  const total = totalDraws.value;
-  const colors = activePalette.value.colors;
-  return RARITY_SPECS.map((spec, idx) => {
-    const count = rarityCounts.value[idx];
-    const percent = total > 0 ? (count / total) * 100 : 0;
-    return {
-      rarity: spec.rarity,
-      label: spec.label,
-      count,
-      percent,
-      percentText: `${percent.toFixed(2)}%`,
-      color: colors[idx],
-    };
-  });
-});
-
-const centerReadout = computed(() => {
-  const idx = hoveredIndex.value;
-  if (idx !== null && rarityEntries.value[idx]) {
-    const entry = rarityEntries.value[idx];
-    return {
-      eyebrow: entry.label,
-      value: entry.percentText,
-      sub: `${entry.count} / ${totalDraws.value}`,
-      accent: entry.color,
-      isFocused: true,
-    };
-  }
-  const sixEntry = rarityEntries.value[0];
-  return {
-    eyebrow: t('chart.centerTotal'),
-    value: String(totalDraws.value),
-    sub: `6★ ${sixEntry.percentText}`,
-    accent: '',
-    isFocused: false,
-  };
-});
-
-const centerAccentStyle = computed<Record<string, string>>(() => {
-  const result: Record<string, string> = {};
-  if (centerReadout.value.accent) {
-    result['--hud-focus'] = centerReadout.value.accent;
-  }
-  return result;
-});
 
 const sixStarDetails = computed<SixStarDetail[]>(() => {
   if (!hasData.value) return [];
@@ -256,144 +174,114 @@ function onChipLeave(): void {
   hoveredAnchor.value = null;
 }
 
-/** 绘制终末地风格外圈精密刻度、基底槽轨与内圈校准虚线环 */
-function createEndfieldHudPlugin(palette: RarityThemePalette): Plugin<'doughnut'> {
+/** 按 6★ → 5★ → 4★ 顺序统计有效抽取次数 */
+function countRarities(): [number, number, number] {
+  const counts = { 6: 0, 5: 0, 4: 0 };
+  for (const item of items.value) {
+    if (!isDraw(item)) continue;
+    if (item.rarity === 6 || item.rarity === 5 || item.rarity === 4) {
+      counts[item.rarity]++;
+    }
+  }
+  return [counts[6], counts[5], counts[4]];
+}
+
+function getActivePalette(): RarityThemePalette {
+  return appStore.theme === 'day' ? RARITY_PALETTES.day : RARITY_PALETTES.night;
+}
+
+/** 创建环心内圈虚线与动态读数绘制插件，常态展示总抽数，悬停扇区时切换为对应星级与占比 */
+function createInnerHudPlugin(): Plugin<'doughnut'> {
   return {
-    id: 'endfieldHudRings',
-    beforeDatasetsDraw(chartInstance) {
+    id: 'endfieldInnerHud',
+    afterDatasetsDraw(chartInstance) {
       const meta = chartInstance.getDatasetMeta(0);
       const firstArc = meta?.data?.find(
         (el) => (el as ArcElement).outerRadius > 0,
       ) as ArcElement | undefined;
-      if (!firstArc) return;
+      if (!firstArc || firstArc.innerRadius < 20) return;
 
-      const { x, y, outerRadius, innerRadius } = firstArc;
+      const palette = getActivePalette();
+      const rawData = chartInstance.data.datasets[0].data as number[];
+      const total = rawData.reduce((sum, v) => sum + (Number(v) || 0), 0);
+      const active = chartInstance.getActiveElements();
+      const activeIdx = active.length > 0 ? active[0].index : -1;
+
+      const { x, y, innerRadius } = firstArc;
       const ctx = chartInstance.ctx;
+      const s = Math.min(1, innerRadius / 62);
+      const focusColor = activeIdx >= 0 ? palette.colors[activeIdx] : '';
+
       ctx.save();
 
-      // 1. 基底槽轨：让扇区之间的透明间隙呈现出精密机械卡槽质感
-      const midRadius = (innerRadius + outerRadius) / 2;
+      // 绘制内圈虚线环，悬停扇区时以对应星级色提亮
       ctx.beginPath();
-      ctx.arc(x, y, midRadius, 0, Math.PI * 2);
-      ctx.lineWidth = Math.max(1, outerRadius - innerRadius);
-      ctx.strokeStyle = palette.trackColor;
+      ctx.setLineDash([2, 4]);
+      ctx.arc(x, y, innerRadius - 8, 0, Math.PI * 2);
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = focusColor || palette.innerRing;
+      ctx.globalAlpha = focusColor ? 0.55 : 1;
       ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
 
-      // 2. 外圈 36 分度精密刻度（12/3/6/9 点主轴使用主题强调色）
-      const totalTicks = 36;
-      for (let i = 0; i < totalTicks; i++) {
-        const angle = (i / totalTicks) * Math.PI * 2 - Math.PI / 2;
-        const isCardinal = i % 9 === 0;
-        const isMajor = i % 3 === 0;
-        const r1 = outerRadius + (isCardinal ? 5 : isMajor ? 6 : 6.5);
-        const r2 = outerRadius + (isCardinal ? 11.5 : isMajor ? 9.5 : 8.5);
+      // 绘制环心读数文本
+      const eyebrow = activeIdx >= 0 ? RARITY_LABELS[activeIdx] : t('chart.centerTotal');
+      const val = activeIdx >= 0 ? Number(rawData[activeIdx]) || 0 : total;
+      const pct = total > 0 ? ((val / total) * 100).toFixed(2) : '0.00';
+      const sixPct = total > 0 ? (((Number(rawData[0]) || 0) / total) * 100).toFixed(2) : '0.00';
+      const mainText = activeIdx >= 0 ? `${pct}%` : String(total);
+      const subText = activeIdx >= 0 ? `${val} / ${total}` : `6★ ${sixPct}%`;
 
-        ctx.beginPath();
-        ctx.moveTo(x + Math.cos(angle) * r1, y + Math.sin(angle) * r1);
-        ctx.lineTo(x + Math.cos(angle) * r2, y + Math.sin(angle) * r2);
-        ctx.lineWidth = isCardinal ? 1.5 : isMajor ? 1 : 0.8;
-        ctx.strokeStyle = isCardinal
-          ? palette.tickCardinal
-          : isMajor
-            ? palette.tickMajor
-            : palette.tickMinor;
-        ctx.stroke();
-      }
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
 
-      // 3. 内圈虚线校准环，界定环心遥测读数区域
-      if (innerRadius > 14) {
-        ctx.beginPath();
-        ctx.setLineDash([2, 4]);
-        ctx.arc(x, y, innerRadius - 6.5, 0, Math.PI * 2);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = palette.innerRing;
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
+      ctx.font = `bold ${Math.round(11 * s)}px Consolas, Monaco, monospace`;
+      ctx.fillStyle = focusColor || palette.textMuted;
+      ctx.fillText(eyebrow, x, y - 19 * s);
+
+      ctx.font = `bold ${Math.round(22 * s)}px Consolas, Monaco, monospace`;
+      ctx.fillStyle = focusColor || palette.textMain;
+      ctx.fillText(mainText, x, y + 2 * s);
+
+      ctx.font = `${Math.round(11 * s)}px Consolas, Monaco, monospace`;
+      ctx.fillStyle = palette.textMuted;
+      ctx.fillText(subText, x, y + 21 * s);
 
       ctx.restore();
     },
   };
 }
 
-function computeArcGeometry(
-  counts: [number, number, number],
-  hidden: [boolean, boolean, boolean],
-): { spacing: number; borderRadius: number } {
-  const visibleNonZero = counts.filter((v, idx) => v > 0 && !hidden[idx]).length;
-  return visibleNonZero > 1
-    ? { spacing: 3, borderRadius: 4 }
-    : { spacing: 0, borderRadius: 0 };
-}
-
-function onCanvasLeave(): void {
-  hoveredIndex.value = null;
-}
-
-function onLegendEnter(idx: number): void {
-  const instance = chart.value;
-  if (!instance || hiddenRarities.value[idx] || rarityCounts.value[idx] <= 0) return;
-  hoveredIndex.value = idx;
-  instance.setActiveElements([{ datasetIndex: 0, index: idx }]);
-  instance.update();
-}
-
-function onLegendLeave(): void {
-  hoveredIndex.value = null;
-  const instance = chart.value;
-  if (!instance) return;
-  instance.setActiveElements([]);
-  instance.update();
-}
-
-function toggleRarityVisibility(idx: number): void {
-  const instance = chart.value;
-  if (!instance) return;
-  instance.toggleDataVisibility(idx);
-  const nextHidden: [boolean, boolean, boolean] = [...hiddenRarities.value];
-  nextHidden[idx] = !instance.getDataVisibility(idx);
-  hiddenRarities.value = nextHidden;
-
-  if (nextHidden[idx] && hoveredIndex.value === idx) {
-    hoveredIndex.value = null;
-    instance.setActiveElements([]);
-  }
-
-  const geom = computeArcGeometry(rarityCounts.value, nextHidden);
-  const ds = instance.data.datasets[0];
-  ds.spacing = geom.spacing;
-  ds.borderRadius = geom.borderRadius;
-  instance.update();
-}
-
+/** 同步星级环形图数据，已有实例时原地更新以保留过渡动效 */
 function syncDoughnut(forceRebuild = false): void {
   if (!hasData.value) {
     destroy();
     return;
   }
-  const data: [number, number, number] = [...rarityCounts.value];
-  const geom = computeArcGeometry(data, hiddenRarities.value);
+  const data = countRarities();
+  const multiSlice = data.filter((v) => v > 0).length > 1;
   if (chart.value && !forceRebuild) {
     const ds = chart.value.data.datasets[0];
     ds.data = data;
-    ds.spacing = geom.spacing;
-    ds.borderRadius = geom.borderRadius;
+    ds.spacing = multiSlice ? 3 : 0;
+    ds.borderRadius = multiSlice ? 4 : 0;
     chart.value.update();
     return;
   }
-  const palette = activePalette.value;
-  const instance = render({
+  const palette = getActivePalette();
+  render({
     type: 'doughnut',
     data: {
-      labels: RARITY_SPECS.map((s) => s.label),
+      labels: [...RARITY_LABELS],
       datasets: [
         {
           data,
           backgroundColor: [...palette.colors],
           hoverBackgroundColor: [...palette.hoverColors],
           borderWidth: 0,
-          borderRadius: geom.borderRadius,
-          spacing: geom.spacing,
+          borderRadius: multiSlice ? 4 : 0,
+          spacing: multiSlice ? 3 : 0,
           hoverOffset: 7,
         },
       ],
@@ -401,18 +289,25 @@ function syncDoughnut(forceRebuild = false): void {
     options: {
       responsive: true,
       maintainAspectRatio: false,
-      cutout: '66%',
-      layout: { padding: 14 },
+      cutout: '68%',
       animation: { duration: 750, easing: 'easeOutQuart' },
       onHover: (event, elements) => {
-        hoveredIndex.value = elements.length > 0 ? elements[0].index : null;
         const target = event.native?.target as HTMLElement | null | undefined;
         if (target) {
           target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
         }
       },
       plugins: {
-        legend: { display: false },
+        legend: {
+          position: 'bottom',
+          labels: {
+            color: palette.textMuted,
+            font: { family: "'Consolas', 'Monaco', monospace", size: 11 },
+            boxWidth: 8,
+            boxHeight: 8,
+            padding: 14,
+          },
+        },
         title: { display: false },
         tooltip: {
           enabled: true,
@@ -426,7 +321,7 @@ function syncDoughnut(forceRebuild = false): void {
           boxWidth: 8,
           boxHeight: 8,
           boxPadding: 5,
-          bodyColor: palette.tooltipText,
+          bodyColor: palette.textMain,
           bodyFont: {
             family: "'Consolas', 'Monaco', monospace",
             size: 12,
@@ -436,7 +331,8 @@ function syncDoughnut(forceRebuild = false): void {
             title: () => '',
             label: (ctx) => {
               const val = Number(ctx.raw) || 0;
-              const total = totalDraws.value;
+              const ds = ctx.dataset.data as number[];
+              const total = ds.reduce((sum, v) => sum + (Number(v) || 0), 0);
               const pct = total > 0 ? ((val / total) * 100).toFixed(2) : '0.00';
               const unit =
                 dataType.value === 'weapon' ? t('chart.itemsUnit') : t('chart.pullsUnit');
@@ -446,16 +342,35 @@ function syncDoughnut(forceRebuild = false): void {
         },
       },
     },
-    plugins: [createEndfieldHudPlugin(palette)],
+    plugins: [createInnerHudPlugin()],
   });
+}
 
-  // 主题切换重建时保留用户的星级隐藏状态
-  if (instance && hiddenRarities.value.some(Boolean)) {
-    hiddenRarities.value.forEach((isHidden, idx) => {
-      if (isHidden) instance.toggleDataVisibility(idx);
-    });
-    instance.update('none');
+/** 原地刷新图表主题配色并跳过本次重绘动画，确保与全站 View Transition 同步且保留交互缓动 */
+function applyChartTheme(): void {
+  const instance = chart.value;
+  if (!instance) {
+    if (hasData.value) syncDoughnut(true);
+    return;
   }
+  const palette = getActivePalette();
+  const ds = instance.data.datasets[0];
+  ds.backgroundColor = [...palette.colors];
+  ds.hoverBackgroundColor = [...palette.hoverColors];
+
+  const legendLabels = instance.options.plugins?.legend?.labels;
+  if (legendLabels) {
+    legendLabels.color = palette.textMuted;
+  }
+
+  const tooltip = instance.options.plugins?.tooltip;
+  if (tooltip) {
+    tooltip.backgroundColor = palette.tooltipBg;
+    tooltip.borderColor = palette.tooltipBorder;
+    tooltip.bodyColor = palette.textMain;
+  }
+
+  instance.update('none');
 }
 
 onMounted(() => {
@@ -470,21 +385,17 @@ watch(
   [items, hasData],
   () => {
     onChipLeave();
-    hoveredIndex.value = null;
-    if (hiddenRarities.value.some(Boolean)) {
-      hiddenRarities.value = [false, false, false];
-      nextTick(() => syncDoughnut(true));
-      return;
-    }
     nextTick(() => syncDoughnut(false));
   },
 );
 
+// 同步响应主题切换，确保在 View Transition 采集新帧快照前完成画布重绘
 watch(
   () => appStore.themeVersion,
   () => {
-    nextTick(() => syncDoughnut(true));
+    applyChartTheme();
   },
+  { flush: 'sync' },
 );
 </script>
 
@@ -498,51 +409,8 @@ watch(
           <span class="rarity-hud-head__title">{{ t('chart.rarityHeader') }}</span>
           <span class="rarity-hud-head__tag">{{ isAll ? 'ALL' : 'POOL' }}</span>
         </div>
-
-        <div class="rarity-ring-stage" @mouseleave="onCanvasLeave">
+        <div class="panel-left__chart">
           <canvas ref="canvasRef"></canvas>
-          <div
-            class="rarity-ring-center"
-            :class="{ 'rarity-ring-center--focused': centerReadout.isFocused }"
-            :style="centerAccentStyle"
-          >
-            <span class="rarity-ring-center__eyebrow">{{ centerReadout.eyebrow }}</span>
-            <span class="rarity-ring-center__value">{{ centerReadout.value }}</span>
-            <span class="rarity-ring-center__sub">{{ centerReadout.sub }}</span>
-          </div>
-        </div>
-
-        <div class="rarity-legend-grid">
-          <button
-            v-for="(entry, idx) in rarityEntries"
-            :key="entry.rarity"
-            type="button"
-            class="rarity-legend-card"
-            :class="{
-              'rarity-legend-card--active': hoveredIndex === idx,
-              'rarity-legend-card--hidden': hiddenRarities[idx],
-              'rarity-legend-card--zero': entry.count === 0,
-            }"
-            :style="{ '--r-color': entry.color }"
-            @mouseenter="onLegendEnter(idx)"
-            @mouseleave="onLegendLeave"
-            @click="toggleRarityVisibility(idx)"
-          >
-            <div class="rarity-legend-card__top">
-              <span class="rarity-legend-card__star">
-                <span class="rarity-legend-card__dot"></span>
-                {{ entry.label }}
-              </span>
-              <span class="rarity-legend-card__count">{{ entry.count }}</span>
-            </div>
-            <div class="rarity-legend-card__bar">
-              <span
-                class="rarity-legend-card__fill"
-                :style="{ width: `${Math.min(100, entry.percent)}%` }"
-              ></span>
-            </div>
-            <div class="rarity-legend-card__pct">{{ entry.percentText }}</div>
-          </button>
         </div>
       </template>
       <div v-else class="chart-no-data">
