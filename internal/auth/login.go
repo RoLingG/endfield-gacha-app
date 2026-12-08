@@ -3,7 +3,6 @@ package auth
 import (
 	"Go_Arknights_Gacha_App/internal/logger"
 	"bytes"
-	_ "embed"
 	"fmt"
 	"os"
 	"os/exec"
@@ -13,7 +12,9 @@ import (
 	"go.uber.org/zap"
 )
 
-// OpenLoginWindow 释放并启动子进程进行登录，并获取 Token
+// OpenLoginWindow 将内嵌的登录辅助程序释放到可执行文件同级目录并作为子进程启动，
+// 阻塞等待用户完成登录，最后从子进程标准输出读取并返回临时登录 Token。
+// 若目标文件因被占用无法覆写但磁盘上已存在，则直接复用现有可执行文件继续启动。
 func OpenLoginWindow() (string, error) {
 	logger.Log.Info("Prepare to launch embedded login helper process...")
 
@@ -26,14 +27,13 @@ func OpenLoginWindow() (string, error) {
 
 	logger.Log.Info(fmt.Sprintf("Target helper path: %s", helperPath))
 
-	// 尝试写入文件，如果是因为权限不够导致写入失败且文件不存在，才报错 (这样就不用外置可执行程序了)
+	// 将内嵌辅助程序释放到本地以避免依赖外置可执行文件；
+	// 若因文件被占用（如 Windows 上残留进程锁定）导致覆写失败，但磁盘上已存在旧文件，则允许直接复用。
 	err = os.WriteFile(helperPath, loginHelperBinary, 0755)
 	if err != nil {
-		// 检查文件是否已经存在
 		if _, statErr := os.Stat(helperPath); statErr == nil {
 			logger.Log.Warn("Login helper file is locked (busy), skipping extraction and using existing file.", zap.Error(err))
 		} else {
-			// 文件不存在，且写入失败（可能是目录权限问题）
 			logger.Log.Error("Failed to extract helper and file does not exist", zap.Error(err))
 			return "", fmt.Errorf("无法释放登录组件: %v", err)
 		}
