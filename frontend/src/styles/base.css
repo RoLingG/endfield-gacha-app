@@ -397,7 +397,7 @@ body {
   gap: 12px;
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 11px;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
 }
 
 .auth-console-header__left,
@@ -545,7 +545,7 @@ body {
 .auth-eyebrow {
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 11px;
-  letter-spacing: 2.5px;
+  letter-spacing: 2px;
   color: #777;
   margin-bottom: 6px;
 }
@@ -585,7 +585,7 @@ body {
   gap: 10px;
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 10px;
-  letter-spacing: 1.8px;
+  letter-spacing: 2px;
   color: #888;
   margin-bottom: 12px;
 }
@@ -598,7 +598,7 @@ body {
 
 .analyze-desc {
   color: #a4a4a4;
-  font-size: 12.5px;
+  font-size: 13px;
   padding-left: 12px;
   border-left: 2px solid var(--ef-grey);
   line-height: 1.9;
@@ -664,7 +664,7 @@ body {
   font-family: 'Consolas', 'Monaco', monospace;
   font-size: 11px;
   font-weight: bold;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
   line-height: 1;
   color: #bbb;
 }
@@ -771,13 +771,12 @@ body {
 .auth-mode-card__title {
   font-size: 15px;
   font-weight: bold;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
 }
 
 .auth-mode-card__hint {
-  font-size: 11.5px;
+  font-size: 12px;
   opacity: 0.78;
-  letter-spacing: 0.3px;
 }
 
 .auth-mode-card__arrow {
@@ -915,7 +914,7 @@ body {
   height: 32px;
   line-height: 32px;
   color: #ff3333;
-  font-size: 11.5px;
+  font-size: 12px;
   text-align: left;
   font-weight: bold;
   letter-spacing: 1px;
@@ -1033,7 +1032,7 @@ body {
 .p-uid {
   color: #666;
   font-size: 10px;
-  font-family: 'Consolas';
+  font-family: 'Consolas', 'Monaco', monospace;
 }
 
 .p-tag {
@@ -1146,7 +1145,7 @@ body {
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: url('/src/assets/images/logo.jpg') center/cover;
+  background: url('../assets/images/logo.jpg') center/cover;
   opacity: 0.8;
 }
 
@@ -1665,7 +1664,7 @@ body {
   line-height: 1.2;
   font-weight: bold;
   color: #fff;
-  letter-spacing: 1.5px;
+  letter-spacing: 2px;
 }
 
 .pool-banner-up {
@@ -1855,12 +1854,14 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 18px;
   font-family: 'Consolas', 'Monaco', monospace;
 }
 
 .rarity-hud-head__title {
-  font-size: 10px;
-  color: var(--ef-text-muted);
+  font-size: 11px;
+  line-height: 1.2;
+  color: #888;
   letter-spacing: 1px;
   text-transform: uppercase;
   white-space: nowrap;
@@ -1871,7 +1872,7 @@ body {
 .rarity-hud-head__tag {
   font-size: 9px;
   font-weight: bold;
-  letter-spacing: 1.2px;
+  letter-spacing: 1px;
   color: var(--ef-accent);
   border: 1px solid rgba(255, 250, 0, 0.35);
   background: rgba(255, 250, 0, 0.06);
@@ -1897,11 +1898,19 @@ body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  padding: 24px;
+  padding: 16px 24px 20px;
   box-sizing: border-box;
   position: relative;
   overflow-y: auto;
   border-left: 4px solid var(--ef-accent);
+}
+
+.panel-right-head {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  margin-bottom: 6px;
+  font-family: 'Consolas', 'Monaco', monospace;
 }
 
 .chart-no-data {
@@ -1922,7 +1931,7 @@ body {
   margin: 0;
   border: 1px solid var(--chip-border);
   border-radius: 3px;
-  font-family: 'Consolas';
+  font-family: 'Consolas', 'Monaco', monospace;
   overflow: hidden;
 }
 
@@ -2622,7 +2631,7 @@ body {
   font-family: 'Consolas', monospace;
   font-size: 9px;
   font-weight: bold;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
   line-height: 1.4;
   color: var(--ef-yellow);
   background: rgba(255, 250, 0, 0.1);
@@ -2631,7 +2640,7 @@ body {
 
 .history-gift-stars {
   color: #888;
-  letter-spacing: 0.5px;
+  letter-spacing: 1px;
 }
 
 .ef-table tr.history-gift-row {

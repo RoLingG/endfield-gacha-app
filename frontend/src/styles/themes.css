@@ -510,6 +510,10 @@ body.theme-day,
   border-right-color: #cfcfc7;
 }
 
+.theme-day .rarity-hud-head__title {
+  color: #666;
+}
+
 .theme-day .rarity-hud-head__tag {
   color: #9e8200;
   border-color: rgba(217, 181, 0, 0.5);

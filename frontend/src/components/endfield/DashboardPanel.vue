@@ -41,7 +41,7 @@ const RARITY_PALETTES: Record<'night' | 'day', RarityThemePalette> = {
     hoverColors: ['#ff9442', '#ffdb58', '#b38aff'],
     innerRing: 'rgba(255, 255, 255, 0.16)',
     textMain: '#f4f4f0',
-    textMuted: '#888888',
+    textMuted: '#ffffff',
     tooltipBg: 'rgba(18, 18, 18, 0.95)',
     tooltipBorder: '#444444',
   },
@@ -50,7 +50,7 @@ const RARITY_PALETTES: Record<'night' | 'day', RarityThemePalette> = {
     hoverColors: ['#ff732c', '#ebb614', '#956eff'],
     innerRing: 'rgba(31, 31, 31, 0.16)',
     textMain: '#1f1f1f',
-    textMuted: '#777777',
+    textMuted: '#1f1f1f',
     tooltipBg: 'rgba(252, 252, 248, 0.96)',
     tooltipBorder: '#cfcfc7',
   },
@@ -195,6 +195,7 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
   return {
     id: 'endfieldInnerHud',
     afterDatasetsDraw(chartInstance) {
+      // 单层环形图仅有 datasets[0] 即各稀有度的数量，从中取首个有效扇区复用 Chart.js 算好的圆心与内径，画布过小时跳过绘制
       const meta = chartInstance.getDatasetMeta(0);
       const firstArc = meta?.data?.find(
         (el) => (el as ArcElement).outerRadius > 0,
@@ -204,11 +205,13 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
       const palette = getActivePalette();
       const rawData = chartInstance.data.datasets[0].data as number[];
       const total = rawData.reduce((sum, v) => sum + (Number(v) || 0), 0);
+      // 悬停命中扇区时取其数据下标，未命中或悬停环心空洞时回退为 -1
       const active = chartInstance.getActiveElements();
       const activeIdx = active.length > 0 ? active[0].index : -1;
 
       const { x, y, innerRadius } = firstArc;
       const ctx = chartInstance.ctx;
+      // 以 62px 内径为基准，画布缩小时按比例缩小环心字号以防溢出内环
       const s = Math.min(1, innerRadius / 62);
       const focusColor = activeIdx >= 0 ? palette.colors[activeIdx] : '';
 
@@ -217,10 +220,10 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
       // 绘制内圈虚线环，悬停扇区时以对应星级色提亮
       ctx.beginPath();
       ctx.setLineDash([2, 4]);
-      ctx.arc(x, y, innerRadius - 8, 0, Math.PI * 2);
+      ctx.arc(x, y, innerRadius - 10, 0, Math.PI * 2);
       ctx.lineWidth = 1;
       ctx.strokeStyle = focusColor || palette.innerRing;
-      ctx.globalAlpha = focusColor ? 0.55 : 1;
+      ctx.globalAlpha = focusColor ? 0.75 : 1;
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.globalAlpha = 1;
@@ -236,15 +239,15 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      ctx.font = `bold ${Math.round(11 * s)}px Consolas, Monaco, monospace`;
+      ctx.font = `bold ${Math.round(14 * s)}px Consolas, Monaco, monospace`;
       ctx.fillStyle = focusColor || palette.textMuted;
-      ctx.fillText(eyebrow, x, y - 19 * s);
+      ctx.fillText(eyebrow, x, y - 20 * s);
 
       ctx.font = `bold ${Math.round(22 * s)}px Consolas, Monaco, monospace`;
       ctx.fillStyle = focusColor || palette.textMain;
-      ctx.fillText(mainText, x, y + 2 * s);
+      ctx.fillText(mainText, x, y * s);
 
-      ctx.font = `${Math.round(11 * s)}px Consolas, Monaco, monospace`;
+      ctx.font = `${Math.round(12 * s)}px Consolas, Monaco, monospace`;
       ctx.fillStyle = palette.textMuted;
       ctx.fillText(subText, x, y + 21 * s);
 
@@ -260,6 +263,7 @@ function syncDoughnut(forceRebuild = false): void {
     return;
   }
   const data = countRarities();
+  // 仅单个星级有数据时关闭扇区间距与圆角，避免整圆出现缺口
   const multiSlice = data.filter((v) => v > 0).length > 1;
   if (chart.value && !forceRebuild) {
     const ds = chart.value.data.datasets[0];
@@ -290,13 +294,6 @@ function syncDoughnut(forceRebuild = false): void {
       responsive: true,
       maintainAspectRatio: false,
       cutout: '68%',
-      animation: { duration: 750, easing: 'easeOutQuart' },
-      onHover: (event, elements) => {
-        const target = event.native?.target as HTMLElement | null | undefined;
-        if (target) {
-          target.style.cursor = elements.length > 0 ? 'pointer' : 'default';
-        }
-      },
       plugins: {
         legend: {
           position: 'bottom',
@@ -422,16 +419,8 @@ watch(
     <div class="panel-right">
       <template v-if="hasData">
         <div style="margin-left: 8px">
-          <div
-            style="
-              font-size: 10px;
-              color: var(--ef-text-muted);
-              font-family: 'Consolas';
-              letter-spacing: 1px;
-              margin-bottom: 4px;
-            "
-          >
-            {{ headerText }}
+          <div class="panel-right-head">
+            <span class="rarity-hud-head__title">{{ headerText }}</span>
           </div>
           <div
             style="
@@ -439,7 +428,7 @@ watch(
               font-weight: bold;
               color: var(--ef-accent);
               margin-bottom: 12px;
-              font-family: 'Consolas';
+              font-family: 'Consolas', 'Monaco', monospace;
               text-transform: uppercase;
             "
           >
@@ -469,7 +458,7 @@ watch(
                 font-size: 10px;
                 color: var(--ef-text-muted);
                 margin-bottom: 8px;
-                font-family: 'Consolas';
+                font-family: 'Consolas', 'Monaco', monospace;
               "
             >
               // {{ labelText }}
