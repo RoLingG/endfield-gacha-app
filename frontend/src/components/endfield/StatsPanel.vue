@@ -1,9 +1,20 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, nextTick } from 'vue';
+import type { Chart, ChartType } from 'chart.js';
 import { useAppStore } from '@/stores/app';
 import { useEndFieldStore } from '@/stores/endfield';
 import { useMetadataStore } from '@/stores/metadata';
 import { useChart } from '@/composables/useChart';
+import {
+  CHART_FONT_FAMILY,
+  applyIndustrialTooltipTheme,
+  createChartLegend,
+  createCrosshairPlugin,
+  createIndustrialTooltip,
+  createSoftPityZonePlugin,
+  getChartThemePalette,
+  type ChartThemePalette,
+} from '@/utils/chartTheme';
 import {
   calculateAvgPity,
   calculateMaxDrought,
@@ -52,8 +63,8 @@ const dataType = computed(() => efStore.activeDataType);
 const items = computed(() => efStore.activeItems);
 const hasItems = computed(() => items.value.length > 0);
 
-function getGridColor(): string {
-  return appStore.theme === 'day' ? '#cfcfc7' : '#444';
+function getActivePalette(): ChartThemePalette {
+  return getChartThemePalette(appStore.theme);
 }
 
 // ---- 顶部汇总指标卡片 ----
@@ -230,17 +241,10 @@ function renderPityChart(): void {
     return;
   }
   const dist = pityDist.value;
-  const grid = getGridColor();
-  const colors = [
-    '#ffd54f',
-    '#ffca28',
-    '#ffc107',
-    '#ffb300',
-    '#ff9800',
-    '#f57c00',
-    '#ef6c00',
-    '#e65100',
-  ];
+  const palette = getActivePalette();
+  const totalSix = dist.counts.reduce((sum, v) => sum + v, 0);
+  const axisFont = { family: CHART_FONT_FAMILY, size: 11 };
+
   pityChart.render({
     type: 'bar',
     data: {
@@ -249,26 +253,26 @@ function renderPityChart(): void {
         {
           label: t('chart.labelTotal'),
           data: dist.counts,
-          backgroundColor: colors,
-          borderColor: colors,
+          backgroundColor: [...palette.pityBars],
+          borderColor: [...palette.pityBars],
           borderWidth: 1,
-          borderRadius: 4,
+          borderRadius: 3,
         },
         {
           label: t('chart.labelUp'),
           data: dist.upCounts,
-          backgroundColor: 'rgba(244, 67, 54, 0.7)',
-          borderColor: '#f44336',
+          backgroundColor: palette.upFill,
+          borderColor: palette.upStroke,
           borderWidth: 1,
-          borderRadius: 4,
+          borderRadius: 3,
         },
         {
           label: t('chart.labelOff'),
           data: dist.offCounts,
-          backgroundColor: 'rgba(76, 175, 80, 0.7)',
-          borderColor: '#4caf50',
+          backgroundColor: palette.offFill,
+          borderColor: palette.offStroke,
           borderWidth: 1,
-          borderRadius: 4,
+          borderRadius: 3,
         },
       ],
     },
@@ -276,32 +280,51 @@ function renderPityChart(): void {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 600, easing: 'easeOutQuart' },
+      interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { font: { family: 'Consolas', size: 11 }, boxWidth: 10, padding: 10 },
-        },
+        legend: createChartLegend(palette),
         title: { display: false },
+        tooltip: createIndustrialTooltip<'bar'>(palette, {
+          callbacks: {
+            title: (tipItems) => {
+              const unit = isWeapon.value ? t('chart.itemsUnit') : t('chart.pullsUnit');
+              return `${tipItems[0]?.label ?? ''} ${unit}`;
+            },
+            label: (ctx) => {
+              const val = Number(ctx.parsed.y) || 0;
+              const pct = totalSix > 0 ? ((val / totalSix) * 100).toFixed(1) : '0.0';
+              return ` ${ctx.dataset.label}: ${val} (${pct}%)`;
+            },
+          },
+        }),
       },
       scales: {
         x: {
-          border: { color: grid, display: true },
+          border: { color: palette.axisBorder, display: true },
           grid: { display: false },
-          ticks: { font: { family: 'Consolas', size: 11 } },
+          ticks: { color: palette.axisText, font: axisFont },
         },
         y: {
           title: {
             display: true,
             text: t('chart.yAxisTimes'),
-            font: { family: 'Consolas', size: 11 },
+            color: palette.axisText,
+            font: axisFont,
           },
-          border: { color: grid, display: true },
-          grid: { color: grid },
+          border: { color: palette.axisBorder, display: true },
+          grid: { color: palette.grid },
           beginAtZero: true,
-          ticks: { font: { family: 'Consolas', size: 11 }, stepSize: 1 },
+          ticks: { color: palette.axisText, font: axisFont, stepSize: 1 },
         },
       },
     },
+    plugins: [
+      createSoftPityZonePlugin(
+        () => appStore.theme,
+        () => !isWeapon.value,
+        t('chart.softPityZone'),
+      ),
+    ],
   });
 }
 
@@ -311,7 +334,10 @@ function renderMonthlyChart(): void {
     return;
   }
   const md = monthlyData.value;
-  const grid = getGridColor();
+  const palette = getActivePalette();
+  const axisFont = { family: CHART_FONT_FAMILY, size: 11 };
+  const unit = t('chart.pullsUnit');
+
   monthlyChart.render({
     type: 'bar',
     data: {
@@ -320,19 +346,22 @@ function renderMonthlyChart(): void {
         {
           label: t('chart.labelMonthlyPulls'),
           data: md.map((d) => d.totalPulls),
-          backgroundColor: 'rgba(255, 202, 40, 0.5)',
-          borderColor: '#ffca28',
+          backgroundColor: palette.monthlyBarFill,
+          hoverBackgroundColor: palette.monthlyBarHover,
+          borderColor: palette.monthlyBarBorder,
           borderWidth: 1,
+          borderRadius: 3,
           yAxisID: 'y',
         },
         {
           label: t('chart.label6StarCount'),
           data: md.map((d) => d.sixStarCount),
           type: 'line',
-          borderColor: '#ffd54f',
-          backgroundColor: '#ffca28',
-          pointRadius: 4,
-          pointHoverRadius: 6,
+          borderColor: palette.sixLine,
+          backgroundColor: palette.sixLine,
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
           tension: 0.3,
           yAxisID: 'y1',
         } as never,
@@ -340,10 +369,11 @@ function renderMonthlyChart(): void {
           label: t('chart.labelUp'),
           data: md.map((d) => d.upCount),
           type: 'line',
-          borderColor: '#f44336',
-          backgroundColor: '#f44336',
-          pointRadius: 4,
-          pointHoverRadius: 6,
+          borderColor: palette.upStroke,
+          backgroundColor: palette.upStroke,
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
           tension: 0.3,
           yAxisID: 'y1',
         } as never,
@@ -351,10 +381,11 @@ function renderMonthlyChart(): void {
           label: t('chart.labelOff'),
           data: md.map((d) => d.offCount),
           type: 'line',
-          borderColor: '#4caf50',
-          backgroundColor: '#4caf50',
-          pointRadius: 4,
-          pointHoverRadius: 6,
+          borderColor: palette.offStroke,
+          backgroundColor: palette.offStroke,
+          borderWidth: 2,
+          pointRadius: 3.5,
+          pointHoverRadius: 5.5,
           tension: 0.3,
           yAxisID: 'y1',
         } as never,
@@ -364,18 +395,25 @@ function renderMonthlyChart(): void {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 600, easing: 'easeOutQuart' },
+      interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { font: { family: 'Consolas', size: 11 }, boxWidth: 10, padding: 10 },
-        },
+        legend: createChartLegend(palette),
         title: { display: false },
+        tooltip: createIndustrialTooltip<'bar'>(palette, {
+          callbacks: {
+            label: (ctx) => {
+              const val = Number(ctx.parsed.y) || 0;
+              const suffix = ctx.datasetIndex === 0 ? unit : '';
+              return ` ${ctx.dataset.label}: ${val}${suffix}`;
+            },
+          },
+        }),
       },
       scales: {
         x: {
-          border: { color: grid, display: true },
+          border: { color: palette.axisBorder, display: true },
           grid: { display: false },
-          ticks: { font: { family: 'Consolas', size: 11 } },
+          ticks: { color: palette.axisText, font: axisFont },
         },
         y: {
           type: 'linear',
@@ -384,23 +422,26 @@ function renderMonthlyChart(): void {
           title: {
             display: true,
             text: t('chart.yAxisPulls'),
-            font: { family: 'Consolas', size: 11 },
+            color: palette.axisText,
+            font: axisFont,
           },
-          border: { color: grid, display: true },
-          grid: { color: grid },
-          ticks: { font: { family: 'Consolas', size: 11 } },
+          border: { color: palette.axisBorder, display: true },
+          grid: { color: palette.grid },
+          ticks: { color: palette.axisText, font: axisFont },
         },
         y1: {
           type: 'linear',
           position: 'right',
           beginAtZero: true,
-          title: { display: true, text: '6★', font: { family: 'Consolas', size: 11 } },
-          border: { color: grid, display: true },
+          title: { display: true, text: '6★', color: palette.axisText, font: axisFont },
+          border: { color: palette.axisBorder, display: true },
           grid: { drawOnChartArea: false },
-          ticks: { font: { family: 'Consolas', size: 11 }, stepSize: 1 },
+          ticks: { color: palette.axisText, font: axisFont, stepSize: 1 },
         },
       },
     },
+    // 纵向准线以数据集 0（月度抽数矩形柱）顶部为上限，避免穿透至空白区顶部
+    plugins: [createCrosshairPlugin<'bar'>(() => appStore.theme, 0)],
   });
 }
 
@@ -409,7 +450,8 @@ function renderCumulativeOrWeaponChart(): void {
     cumChart.destroy();
     return;
   }
-  const grid = getGridColor();
+  const palette = getActivePalette();
+  const axisFont = { family: CHART_FONT_FAMILY, size: 11 };
 
   if (isWeapon.value && weaponCumulative.value) {
     const pts = weaponCumulative.value.points;
@@ -426,12 +468,12 @@ function renderCumulativeOrWeaponChart(): void {
           {
             label: t('chart.labelCumulativeActual'),
             data: actual,
-            borderColor: '#ffca28',
-            backgroundColor: 'rgba(255, 202, 40, 0.12)',
+            borderColor: palette.cumMainStroke,
+            backgroundColor: palette.cumMainFill,
             borderWidth: 2,
             pointRadius: 3,
             pointHoverRadius: 6,
-            pointBackgroundColor: '#ffca28',
+            pointBackgroundColor: palette.cumMainStroke,
             tension: 0,
             fill: true,
           },
@@ -443,12 +485,9 @@ function renderCumulativeOrWeaponChart(): void {
         animation: { duration: 600, easing: 'easeOutQuart' },
         interaction: { mode: 'index', intersect: false },
         plugins: {
-          legend: {
-            position: 'bottom',
-            labels: { font: { family: 'Consolas', size: 11 }, boxWidth: 10, padding: 10 },
-          },
+          legend: createChartLegend(palette),
           title: { display: false },
-          tooltip: {
+          tooltip: createIndustrialTooltip<'line'>(palette, {
             callbacks: {
               title: (tipItems) => {
                 const i = tipItems[0].dataIndex;
@@ -459,12 +498,12 @@ function renderCumulativeOrWeaponChart(): void {
               label: (ctx) => {
                 const i = ctx.dataIndex;
                 const thisSix = sixThisClaim[i] ?? 0;
-                const lines = [`${t('chart.labelCumulativeActual')}: ${ctx.parsed.y}`];
-                if (i > 0) lines.push(`${t('chart.claimThisSix')}: ${thisSix}`);
+                const lines = [` ${t('chart.labelCumulativeActual')}: ${ctx.parsed.y}`];
+                if (i > 0) lines.push(` ${t('chart.claimThisSix')}: ${thisSix}`);
                 return lines;
               },
             },
-          },
+          }),
         },
         scales: {
           x: {
@@ -472,25 +511,28 @@ function renderCumulativeOrWeaponChart(): void {
             title: {
               display: true,
               text: t('chart.xAxisClaims'),
-              font: { family: 'Consolas', size: 11 },
+              color: palette.axisText,
+              font: axisFont,
             },
-            border: { color: grid, display: true },
+            border: { color: palette.axisBorder, display: true },
             grid: { display: false },
-            ticks: { font: { family: 'Consolas', size: 11 }, stepSize: 1, maxTicksLimit: 20 },
+            ticks: { color: palette.axisText, font: axisFont, stepSize: 1, maxTicksLimit: 20 },
           },
           y: {
             title: {
               display: true,
               text: t('chart.yAxis6Count'),
-              font: { family: 'Consolas', size: 11 },
+              color: palette.axisText,
+              font: axisFont,
             },
-            border: { color: grid, display: true },
-            grid: { color: grid },
+            border: { color: palette.axisBorder, display: true },
+            grid: { color: palette.grid },
             beginAtZero: true,
-            ticks: { font: { family: 'Consolas', size: 11 }, stepSize: 1 },
+            ticks: { color: palette.axisText, font: axisFont, stepSize: 1 },
           },
         },
       },
+      plugins: [createCrosshairPlugin<'line'>(() => appStore.theme, 'activeTop')],
     });
     return;
   }
@@ -529,12 +571,12 @@ function renderCumulativeOrWeaponChart(): void {
         {
           label: t('chart.labelCumulativeMain'),
           data: toSeries(mainPoints, data.mainTail),
-          borderColor: '#ffca28',
-          backgroundColor: 'rgba(255, 202, 40, 0.12)',
+          borderColor: palette.cumMainStroke,
+          backgroundColor: palette.cumMainFill,
           borderWidth: 2,
           pointRadius: 2.5,
           pointHoverRadius: 5,
-          pointBackgroundColor: '#ffca28',
+          pointBackgroundColor: palette.cumMainStroke,
           tension: 0,
           fill: true,
           spanGaps: true,
@@ -542,22 +584,24 @@ function renderCumulativeOrWeaponChart(): void {
         {
           label: t('chart.labelCumulativeExpect'),
           data: expected,
-          borderColor: grid,
+          borderColor: palette.cumExpectStroke,
           borderWidth: 1.5,
           borderDash: [5, 4],
           pointRadius: 0,
+          pointHoverRadius: 4,
+          pointHoverBackgroundColor: palette.cumExpectStroke,
           tension: 0,
           fill: false,
         },
         {
           label: t('chart.labelCumulativeRerun'),
           data: toSeries(rerunPoints, data.rerunTail),
-          borderColor: '#4fc3f7',
-          backgroundColor: 'rgba(79, 195, 247, 0.10)',
+          borderColor: palette.cumRerunStroke,
+          backgroundColor: palette.cumRerunFill,
           borderWidth: 2,
           pointRadius: 2.5,
           pointHoverRadius: 5,
-          pointBackgroundColor: '#4fc3f7',
+          pointBackgroundColor: palette.cumRerunStroke,
           tension: 0,
           fill: true,
           spanGaps: true,
@@ -568,21 +612,40 @@ function renderCumulativeOrWeaponChart(): void {
       responsive: true,
       maintainAspectRatio: false,
       animation: { duration: 600, easing: 'easeOutQuart' },
-      interaction: { mode: 'index', intersect: false },
+      // 指针进入出货节点 ±32px 水平范围时自动吸附锁定，便于直接对比实际与期望值
+      interaction: { mode: 'endfieldSnap', intersect: false },
       plugins: {
-        legend: {
-          position: 'bottom',
-          labels: { font: { family: 'Consolas', size: 11 }, boxWidth: 10, padding: 10 },
-        },
+        legend: createChartLegend(palette),
         title: { display: false },
-        tooltip: {
+        tooltip: createIndustrialTooltip<'line'>(palette, {
           filter: (item) => item.parsed.y !== null,
           callbacks: {
             title: (tipItems) =>
               `${t('chart.cumulativeAt')} ${tipItems[0].label} ${t('chart.pullsUnit')}`,
-            label: (ctx) => `${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(2)}`,
+            label: (ctx) => ` ${ctx.dataset.label}: ${Number(ctx.parsed.y).toFixed(2)}`,
+            footer: (tipItems) => {
+              const expectItem = tipItems.find((item) => item.datasetIndex === 1);
+              const actualItems = tipItems.filter(
+                (item) => item.datasetIndex === 0 || item.datasetIndex === 2,
+              );
+              if (!expectItem || actualItems.length === 0) return '';
+              const expectVal = Number(expectItem.parsed.y) || 0;
+              return actualItems.map((item) => {
+                const diff = (Number(item.parsed.y) || 0) - expectVal;
+                const sign = diff > 0 ? '+' : '';
+                const verdict =
+                  Math.abs(diff) < 0.05
+                    ? t('chart.deltaFlat')
+                    : diff > 0
+                      ? t('chart.deltaLucky')
+                      : t('chart.deltaUnlucky');
+                const prefix =
+                  actualItems.length > 1 ? `${item.dataset.label} ` : `${t('chart.deltaPrefix')} `;
+                return `${prefix}${sign}${diff.toFixed(2)} (${verdict})`;
+              });
+            },
           },
-        },
+        }),
       },
       scales: {
         x: {
@@ -590,26 +653,131 @@ function renderCumulativeOrWeaponChart(): void {
           title: {
             display: true,
             text: t('chart.xAxisPulls'),
-            font: { family: 'Consolas', size: 11 },
+            color: palette.axisText,
+            font: axisFont,
           },
-          border: { color: grid, display: true },
+          border: { color: palette.axisBorder, display: true },
           grid: { display: false },
-          ticks: { font: { family: 'Consolas', size: 11 }, maxTicksLimit: 12 },
+          ticks: { color: palette.axisText, font: axisFont, maxTicksLimit: 12 },
         },
         y: {
           title: {
             display: true,
             text: t('chart.yAxis6Count'),
-            font: { family: 'Consolas', size: 11 },
+            color: palette.axisText,
+            font: axisFont,
           },
-          border: { color: grid, display: true },
-          grid: { color: grid },
+          border: { color: palette.axisBorder, display: true },
+          grid: { color: palette.grid },
           beginAtZero: true,
-          ticks: { font: { family: 'Consolas', size: 11 }, stepSize: 5 },
+          ticks: { color: palette.axisText, font: axisFont, stepSize: 5 },
         },
       },
     },
+    plugins: [createCrosshairPlugin<'line'>(() => appStore.theme, 'activeTop')],
   });
+}
+
+/** 原地刷新直角坐标系图表的图例、Tooltip 与坐标轴昼夜配色 */
+function applyCartesianChrome<TType extends ChartType>(
+  instance: Chart<TType>,
+  palette: ChartThemePalette,
+): void {
+  const opts = instance.options;
+  if (!opts) return;
+
+  const legendLabels = opts.plugins?.legend?.labels;
+  if (legendLabels) {
+    legendLabels.color = palette.legendText;
+  }
+  applyIndustrialTooltipTheme(opts.plugins?.tooltip, palette);
+
+  const scales = opts.scales;
+  if (!scales) return;
+  for (const key of Object.keys(scales)) {
+    const scale = scales[key] as
+      | {
+          border?: { color?: string };
+          grid?: { color?: string };
+          ticks?: { color?: string };
+          title?: { color?: string };
+        }
+      | undefined;
+    if (!scale) continue;
+    if (scale.border) scale.border.color = palette.axisBorder;
+    if (scale.grid && key !== 'x' && key !== 'y1') scale.grid.color = palette.grid;
+    if (scale.ticks) scale.ticks.color = palette.axisText;
+    if (scale.title) scale.title.color = palette.axisText;
+  }
+}
+
+/** 同步刷新统计页全部图表的主题配色并跳过重绘动画，确保与 View Transition 无缝衔接 */
+function applyChartsTheme(): void {
+  const palette = getActivePalette();
+
+  const pity = pityChart.chart.value;
+  if (pity) {
+    const [dsTotal, dsUp, dsOff] = pity.data.datasets;
+    if (dsTotal) {
+      dsTotal.backgroundColor = [...palette.pityBars];
+      dsTotal.borderColor = [...palette.pityBars];
+    }
+    if (dsUp) {
+      dsUp.backgroundColor = palette.upFill;
+      dsUp.borderColor = palette.upStroke;
+    }
+    if (dsOff) {
+      dsOff.backgroundColor = palette.offFill;
+      dsOff.borderColor = palette.offStroke;
+    }
+    applyCartesianChrome(pity, palette);
+    pity.update('none');
+  }
+
+  const monthly = monthlyChart.chart.value;
+  if (monthly) {
+    const [dsBar, dsSix, dsUp, dsOff] = monthly.data.datasets;
+    if (dsBar) {
+      dsBar.backgroundColor = palette.monthlyBarFill;
+      dsBar.hoverBackgroundColor = palette.monthlyBarHover;
+      dsBar.borderColor = palette.monthlyBarBorder;
+    }
+    if (dsSix) {
+      dsSix.borderColor = palette.sixLine;
+      dsSix.backgroundColor = palette.sixLine;
+    }
+    if (dsUp) {
+      dsUp.borderColor = palette.upStroke;
+      dsUp.backgroundColor = palette.upStroke;
+    }
+    if (dsOff) {
+      dsOff.borderColor = palette.offStroke;
+      dsOff.backgroundColor = palette.offStroke;
+    }
+    applyCartesianChrome(monthly, palette);
+    monthly.update('none');
+  }
+
+  const cum = cumChart.chart.value;
+  if (cum) {
+    const [dsMain, dsExpect, dsRerun] = cum.data.datasets;
+    if (dsMain) {
+      dsMain.borderColor = palette.cumMainStroke;
+      dsMain.backgroundColor = palette.cumMainFill;
+      dsMain.pointBackgroundColor = palette.cumMainStroke;
+    }
+    if (dsExpect) {
+      dsExpect.borderColor = palette.cumExpectStroke;
+      dsExpect.pointHoverBackgroundColor = palette.cumExpectStroke;
+    }
+    if (dsRerun) {
+      dsRerun.borderColor = palette.cumRerunStroke;
+      dsRerun.backgroundColor = palette.cumRerunFill;
+      dsRerun.pointBackgroundColor = palette.cumRerunStroke;
+    }
+    applyCartesianChrome(cum, palette);
+    cum.update('none');
+  }
 }
 
 function renderAllCharts(): void {
@@ -624,9 +792,18 @@ onMounted(() => {
   renderAllCharts();
 });
 
-watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
+watch([items, isAll, isWeapon], () => {
   renderAllCharts();
 });
+
+// 同步响应主题切换，确保在 View Transition 采集新帧快照前完成画布重绘
+watch(
+  () => appStore.themeVersion,
+  () => {
+    applyChartsTheme();
+  },
+  { flush: 'sync' },
+);
 </script>
 
 <template>
@@ -728,14 +905,23 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
         </div>
         <div class="stats-chart-body stats-chart-body--block">
           <table v-if="sortedUpHitRecords.length > 0" class="up-hit-record-table">
+            <colgroup>
+              <col class="up-hit-col--name" />
+              <col class="up-hit-col--pool" />
+              <col class="up-hit-col--num" />
+              <col class="up-hit-col--num-sm" />
+              <col class="up-hit-col--num" />
+              <col class="up-hit-col--num" />
+              <col class="up-hit-col--num" />
+              <col class="up-hit-col--num" />
+            </colgroup>
             <thead>
               <tr>
                 <th
                   v-for="col in upHitCols"
                   :key="col.key"
                   class="up-hit-record-table__sort"
-                  :class="{ sorted: sortKey === col.key }"
-                  :style="{ textAlign: col.align }"
+                  :class="[`col-${col.align}`, { sorted: sortKey === col.key }]"
                   @click="toggleUpSort(col.key)"
                 >
                   {{ col.label }}{{ sortKey === col.key ? (sortAsc ? ' ▲' : ' ▼') : '' }}
@@ -744,7 +930,7 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
             </thead>
             <tbody>
               <tr v-for="rec in sortedUpHitRecords" :key="rec.poolName">
-                <td class="up-hit-record-table__name" style="text-align: left">
+                <td class="up-hit-record-table__name col-left">
                   <div class="up-hit-record-table__name-cell">
                     <AssetIcon
                       :src="metaStore.getItemIconUrl(dataType, undefined, rec.upName)"
@@ -756,16 +942,15 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
                   </div>
                 </td>
                 <td
-                  class="up-hit-record-table__pools"
-                  style="text-align: left"
+                  class="up-hit-record-table__pools col-left"
                   :title="formatPoolLabel(rec.poolName)"
                 >
                   {{ formatPoolLabel(rec.poolName) }}
                 </td>
-                <td style="text-align: center">{{ rec.pulls }}</td>
-                <td style="text-align: center">{{ rec.sixStarCount }}</td>
+                <td class="col-center">{{ rec.pulls }}</td>
+                <td class="col-center">{{ rec.sixStarCount }}</td>
                 <td
-                  style="text-align: center"
+                  class="col-center"
                   :class="{
                     'up-hit-record-table__rate-best': rec.rate === bestUpRate,
                     'up-hit-record-table__rate-worst':
@@ -774,10 +959,10 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
                 >
                   {{ rec.rate }}%
                 </td>
-                <td style="text-align: center">{{ rec.avgPity }}</td>
-                <td style="text-align: center">{{ rec.offRate }}%</td>
+                <td class="col-center">{{ rec.avgPity }}</td>
+                <td class="col-center">{{ rec.offRate }}%</td>
                 <td
-                  style="text-align: center"
+                  class="col-center"
                   :class="{
                     'up-hit-record-table__deepest-max':
                       rec.deepest === deepestMax && deepestMax > 0,
@@ -884,13 +1069,25 @@ watch([items, isAll, isWeapon, () => appStore.themeVersion], () => {
             <div v-if="singleRarityStack" class="spp-row">
               <span class="spp-name">{{ formatPoolLabel(singleRarityStack.poolName) }}</span>
               <div class="spp-bar">
-                <div class="spp-seg spp-6" :style="{ width: `${singleRarityStack.p6}%` }">
+                <div
+                  class="spp-seg spp-6"
+                  :style="{ width: `${singleRarityStack.p6}%` }"
+                  :title="`6★ · ${singleRarityStack.six} (${singleRarityStack.p6}%)`"
+                >
                   {{ singleRarityStack.p6 >= 8 ? `6★ ${singleRarityStack.p6}%` : '' }}
                 </div>
-                <div class="spp-seg spp-5" :style="{ width: `${singleRarityStack.p5}%` }">
+                <div
+                  class="spp-seg spp-5"
+                  :style="{ width: `${singleRarityStack.p5}%` }"
+                  :title="`5★ · ${singleRarityStack.five} (${singleRarityStack.p5}%)`"
+                >
                   {{ singleRarityStack.p5 >= 8 ? `5★ ${singleRarityStack.p5}%` : '' }}
                 </div>
-                <div class="spp-seg spp-4" :style="{ width: `${singleRarityStack.p4}%` }">
+                <div
+                  class="spp-seg spp-4"
+                  :style="{ width: `${singleRarityStack.p4}%` }"
+                  :title="`4★ · ${singleRarityStack.four} (${singleRarityStack.p4}%)`"
+                >
                   {{ singleRarityStack.p4 >= 8 ? `4★ ${singleRarityStack.p4}%` : '' }}
                 </div>
               </div>

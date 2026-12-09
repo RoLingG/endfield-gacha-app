@@ -6,6 +6,12 @@ import { useEndFieldStore } from '@/stores/endfield';
 import { useMetadataStore } from '@/stores/metadata';
 import { useChart } from '@/composables/useChart';
 import {
+  CHART_FONT_FAMILY,
+  applyIndustrialTooltipTheme,
+  createIndustrialTooltip,
+  getChartThemePalette,
+} from '@/utils/chartTheme';
+import {
   calculateSixStarDetails,
   formatPoolLabel,
   isDraw,
@@ -22,39 +28,7 @@ const metaStore = useMetadataStore();
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const { chart, render, destroy } = useChart<'doughnut'>(canvasRef);
 
-interface RarityThemePalette {
-  colors: [string, string, string];
-  hoverColors: [string, string, string];
-  innerRing: string;
-  textMain: string;
-  textMuted: string;
-  tooltipBg: string;
-  tooltipBorder: string;
-}
-
 const RARITY_LABELS = ['6★', '5★', '4★'] as const;
-
-// 昼夜主题下的星级环形图配色，数组顺序与 RARITY_LABELS 一致
-const RARITY_PALETTES: Record<'night' | 'day', RarityThemePalette> = {
-  night: {
-    colors: ['#ff7a1a', '#f5c828', '#9d6cff'],
-    hoverColors: ['#ff9442', '#ffdb58', '#b38aff'],
-    innerRing: 'rgba(255, 255, 255, 0.16)',
-    textMain: '#f4f4f0',
-    textMuted: '#ffffff',
-    tooltipBg: 'rgba(18, 18, 18, 0.95)',
-    tooltipBorder: '#444444',
-  },
-  day: {
-    colors: ['#e85d17', '#d9a404', '#7c4dff'],
-    hoverColors: ['#ff732c', '#ebb614', '#956eff'],
-    innerRing: 'rgba(31, 31, 31, 0.16)',
-    textMain: '#1f1f1f',
-    textMuted: '#1f1f1f',
-    tooltipBg: 'rgba(252, 252, 248, 0.96)',
-    tooltipBorder: '#cfcfc7',
-  },
-};
 
 // 传送至 body 的 6★ 标签悬浮详情卡状态，避免受面板 overflow 裁剪或层叠上下文遮挡
 const hoveredItem = ref<SixStarDetail | null>(null);
@@ -186,8 +160,8 @@ function countRarities(): [number, number, number] {
   return [counts[6], counts[5], counts[4]];
 }
 
-function getActivePalette(): RarityThemePalette {
-  return appStore.theme === 'day' ? RARITY_PALETTES.day : RARITY_PALETTES.night;
+function getActivePalette() {
+  return getChartThemePalette(appStore.theme);
 }
 
 /** 创建环心内圈虚线与动态读数绘制插件，常态展示总抽数，悬停扇区时切换为对应星级与占比 */
@@ -213,7 +187,7 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
       const ctx = chartInstance.ctx;
       // 以 62px 内径为基准，画布缩小时按比例缩小环心字号以防溢出内环
       const s = Math.min(1, innerRadius / 62);
-      const focusColor = activeIdx >= 0 ? palette.colors[activeIdx] : '';
+      const focusColor = activeIdx >= 0 ? palette.rarityColors[activeIdx] : '';
 
       ctx.save();
 
@@ -245,7 +219,7 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
 
       ctx.font = `bold ${Math.round(22 * s)}px Consolas, Monaco, monospace`;
       ctx.fillStyle = focusColor || palette.textMain;
-      ctx.fillText(mainText, x, y * s);
+      ctx.fillText(mainText, x, y);
 
       ctx.font = `${Math.round(12 * s)}px Consolas, Monaco, monospace`;
       ctx.fillStyle = palette.textMuted;
@@ -281,8 +255,8 @@ function syncDoughnut(forceRebuild = false): void {
       datasets: [
         {
           data,
-          backgroundColor: [...palette.colors],
-          hoverBackgroundColor: [...palette.hoverColors],
+          backgroundColor: [...palette.rarityColors],
+          hoverBackgroundColor: [...palette.rarityHoverColors],
           borderWidth: 0,
           borderRadius: multiSlice ? 4 : 0,
           spacing: multiSlice ? 3 : 0,
@@ -299,31 +273,15 @@ function syncDoughnut(forceRebuild = false): void {
           position: 'bottom',
           labels: {
             color: palette.textMuted,
-            font: { family: "'Consolas', 'Monaco', monospace", size: 11 },
+            font: { family: CHART_FONT_FAMILY, size: 11 },
             boxWidth: 8,
             boxHeight: 8,
             padding: 14,
           },
         },
         title: { display: false },
-        tooltip: {
-          enabled: true,
-          backgroundColor: palette.tooltipBg,
-          borderColor: palette.tooltipBorder,
-          borderWidth: 1,
-          cornerRadius: 0,
+        tooltip: createIndustrialTooltip<'doughnut'>(palette, {
           padding: { top: 6, bottom: 6, left: 10, right: 10 },
-          caretPadding: 10,
-          displayColors: true,
-          boxWidth: 8,
-          boxHeight: 8,
-          boxPadding: 5,
-          bodyColor: palette.textMain,
-          bodyFont: {
-            family: "'Consolas', 'Monaco', monospace",
-            size: 12,
-            weight: 'bold',
-          },
           callbacks: {
             title: () => '',
             label: (ctx) => {
@@ -336,7 +294,7 @@ function syncDoughnut(forceRebuild = false): void {
               return ` ${ctx.label}  ${val}${unit} (${pct}%)`;
             },
           },
-        },
+        }),
       },
     },
     plugins: [createInnerHudPlugin()],
@@ -352,20 +310,15 @@ function applyChartTheme(): void {
   }
   const palette = getActivePalette();
   const ds = instance.data.datasets[0];
-  ds.backgroundColor = [...palette.colors];
-  ds.hoverBackgroundColor = [...palette.hoverColors];
+  ds.backgroundColor = [...palette.rarityColors];
+  ds.hoverBackgroundColor = [...palette.rarityHoverColors];
 
   const legendLabels = instance.options.plugins?.legend?.labels;
   if (legendLabels) {
     legendLabels.color = palette.textMuted;
   }
 
-  const tooltip = instance.options.plugins?.tooltip;
-  if (tooltip) {
-    tooltip.backgroundColor = palette.tooltipBg;
-    tooltip.borderColor = palette.tooltipBorder;
-    tooltip.bodyColor = palette.textMain;
-  }
+  applyIndustrialTooltipTheme(instance.options.plugins?.tooltip, palette);
 
   instance.update('none');
 }
@@ -418,52 +371,27 @@ watch(
     <!-- 右侧：6★ 出货记录与头像标签 -->
     <div class="panel-right">
       <template v-if="hasData">
-        <div style="margin-left: 8px">
+        <div class="panel-right-body">
           <div class="panel-right-head">
             <span class="rarity-hud-head__title">{{ headerText }}</span>
           </div>
-          <div
-            style="
-              font-size: 18px;
-              font-weight: bold;
-              color: var(--ef-accent);
-              margin-bottom: 12px;
-              font-family: 'Consolas', 'Monaco', monospace;
-              text-transform: uppercase;
-            "
-          >
+          <div class="panel-right-title">
             {{ titleText }}
           </div>
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              gap: 10px;
-              border-bottom: 1px solid #777;
-              padding-bottom: 12px;
-              margin-bottom: 12px;
-            "
-          >
-            <div style="font-size: 16px; font-weight: bold; color: var(--ef-text-strong)">
+          <div class="panel-right-count">
+            <div>
               {{ countLabel }}
             </div>
-            <div style="font-size: 16px; font-weight: bold; color: var(--ef-text-strong)">
+            <div>
               {{ countValue }}
             </div>
           </div>
 
           <div>
-            <div
-              style="
-                font-size: 10px;
-                color: var(--ef-text-muted);
-                margin-bottom: 8px;
-                font-family: 'Consolas', 'Monaco', monospace;
-              "
-            >
+            <div class="panel-right-subhead">
               // {{ labelText }}
             </div>
-            <div style="display: flex; flex-wrap: wrap; margin-left: -4px">
+            <div class="rare-chip-list">
               <template v-if="sixStarDetails.length > 0">
                 <span
                   v-for="(item, idx) in sixStarDetails"
@@ -488,10 +416,7 @@ watch(
                   </span>
                 </span>
               </template>
-              <span
-                v-else
-                style="color: var(--ef-empty); font-style: italic; font-size: 12px"
-              >
+              <span v-else class="rare-chip-empty">
                 // NO SIGNAL DETECTED
               </span>
             </div>
@@ -499,15 +424,15 @@ watch(
         </div>
       </template>
 
-      <div v-else style="padding: 16px 8px; color: #666">
-        <div style="font-size: 12px; letter-spacing: 2px; margin-bottom: 16px">
+      <div v-else class="panel-right-empty">
+        <div class="panel-right-empty__eyebrow">
           {{ isAll ? t('noData.allPoolsAnalysis') : t('noData.targetUnavailable') }}
         </div>
-        <div style="font-size: 28px; font-weight: bold; margin-bottom: 16px">
+        <div class="panel-right-empty__title">
           {{ isAll ? t('noData.allPoolsSummary') : t('noData.detail') }}
         </div>
         <div
-          style="font-size: 14px; line-height: 1.8"
+          class="panel-right-empty__desc"
           v-html="isAll ? t('noData.allPoolsDesc') : t('noData.desc')"
         ></div>
       </div>

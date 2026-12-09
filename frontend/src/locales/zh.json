@@ -236,6 +236,11 @@
   "chart.yAxis6Count": "累计 6★",
   "chart.yAxisPulls": "抽数",
   "chart.yAxisTimes": "次数",
+  "chart.softPityZone": "SOFT PITY 65+",
+  "chart.deltaPrefix": "欧非差值",
+  "chart.deltaLucky": "偏欧",
+  "chart.deltaUnlucky": "偏非",
+  "chart.deltaFlat": "持平",
 
   "history.title": "[ Gacha Record List ]",
   "history.searchPlaceholder": "SEARCH NAME...",

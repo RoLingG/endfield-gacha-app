@@ -1913,6 +1913,72 @@ body {
   font-family: 'Consolas', 'Monaco', monospace;
 }
 
+.panel-right-body {
+  margin-left: 8px;
+}
+
+.panel-right-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--ef-accent);
+  margin-bottom: 12px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  text-transform: uppercase;
+}
+
+.panel-right-count {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #777;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ef-text-strong);
+}
+
+.panel-right-subhead {
+  font-size: 10px;
+  color: var(--ef-text-muted);
+  margin-bottom: 8px;
+  font-family: 'Consolas', 'Monaco', monospace;
+}
+
+.rare-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -4px;
+}
+
+.rare-chip-empty {
+  color: var(--ef-empty);
+  font-style: italic;
+  font-size: 12px;
+}
+
+.panel-right-empty {
+  padding: 16px 8px;
+  color: #666;
+}
+
+.panel-right-empty__eyebrow {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.panel-right-empty__title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.panel-right-empty__desc {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
 .chart-no-data {
   display: flex;
   align-items: center;
@@ -2262,6 +2328,30 @@ body {
   table-layout: fixed;
 }
 
+.up-hit-col--name {
+  width: 20%;
+}
+
+.up-hit-col--pool {
+  width: 24%;
+}
+
+.up-hit-col--num {
+  width: 9.5%;
+}
+
+.up-hit-col--num-sm {
+  width: 8.5%;
+}
+
+.up-hit-record-table .col-left {
+  text-align: left;
+}
+
+.up-hit-record-table .col-center {
+  text-align: center;
+}
+
 .up-hit-record-table th {
   font-weight: bold;
   color: var(--ef-yellow);
@@ -2514,18 +2604,18 @@ body {
 }
 
 .spp-6 {
-  background: #a1341c;
-  color: #ffdccf;
+  background: #c24b13;
+  color: #fff0e6;
 }
 
 .spp-5 {
-  background: #8a6d1a;
-  color: #ffeec2;
+  background: #a88612;
+  color: #fff6d6;
 }
 
 .spp-4 {
-  background: #4f3a6e;
-  color: #e5d8fa;
+  background: #5b3d96;
+  color: #eee4ff;
 }
 
 .spp-total {
@@ -2820,4 +2910,74 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--ef-yellow);
+}
+
+/* === 窄桌面窗口适配（最小 1024×768 窗口防挤压） === */
+@media (max-width: 1180px) {
+  .info-cards {
+    gap: 12px;
+  }
+
+  .info-card {
+    padding: 12px 14px;
+  }
+
+  .info-label {
+    font-size: 11px;
+    left: 14px;
+    right: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .info-value {
+    font-size: 24px;
+  }
+
+  .info-sub {
+    right: 12px;
+  }
+
+  .info-card .pity-bar {
+    left: 14px;
+    width: 64px;
+  }
+
+  .panel-left {
+    width: 38%;
+    padding: 14px 14px 12px;
+  }
+
+  .panel-right {
+    padding: 14px 18px 16px;
+  }
+
+  .stats-cards-row {
+    gap: 14px;
+  }
+
+  .stats-card {
+    padding: 14px 16px;
+  }
+
+  .stats-card .stats-card-label {
+    left: 16px;
+  }
+
+  .stats-card .stats-card-value {
+    font-size: 24px;
+  }
+
+  .stats-card .stats-card-sub {
+    right: 12px;
+  }
+
+  .up-hit-record-table th,
+  .up-hit-record-table td {
+    padding: 6px;
+  }
+
+  .ps-item {
+    width: 132px;
+  }
 }
