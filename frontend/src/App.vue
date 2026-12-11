@@ -15,6 +15,7 @@ import LoadingOverlay from '@/components/common/LoadingOverlay.vue';
 import EfDialog from '@/components/common/EfDialog.vue';
 import EfSnackbar from '@/components/common/EfSnackbar.vue';
 import AuthCard from '@/components/endfield/AuthCard.vue';
+import ExportCardModal from '@/components/endfield/ExportCardModal.vue';
 import EndFieldView from '@/views/EndFieldView.vue';
 
 const appStore = useAppStore();
@@ -45,6 +46,10 @@ useKeyboard({
   onEscape: () => {
     if (appStore.activeDialog) {
       appStore.closeDialog(false);
+      return;
+    }
+    if (appStore.exportCardOpen) {
+      appStore.closeExportCard();
       return;
     }
     endfieldViewRef.value?.closePoolMenu();
@@ -85,6 +90,7 @@ onBeforeUnmount(() => {
 
   <LoadingOverlay />
   <StatusFooter />
+  <ExportCardModal />
   <EfDialog />
   <EfSnackbar />
 </template>

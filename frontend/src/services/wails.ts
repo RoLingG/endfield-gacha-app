@@ -6,6 +6,7 @@ import {
   ReloadFrontend,
   ExportData,
   ExportDataDirect,
+  SavePngImage,
   CancelCurrentOperation,
   CheckUpdate,
   CheckLocalFiles,
@@ -96,6 +97,8 @@ export const wailsApi = {
   exportData: (uid: string, serverType: string): Promise<string> => ExportData(uid, serverType),
   exportDataDirect: (jsonData: string, dataType: string): Promise<string> =>
     ExportDataDirect(jsonData, dataType),
+  savePngImage: (defaultName: string, base64Data: string): Promise<string> =>
+    SavePngImage(defaultName, base64Data),
 
   // 卡池配置
   getPoolConfig: (): Promise<PoolConfigList> =>

@@ -28,6 +28,7 @@ const syncMetaText = computed(() => {
 async function handleReload(): Promise<void> {
   wailsApi.offEvent('fetch-progress');
   appStore.closeDialog(false);
+  appStore.closeExportCard();
   appStore.isFetching = false;
   await wailsApi.reloadFrontend();
 }
@@ -68,6 +69,17 @@ async function handleExport(): Promise<void> {
       autoCloseDelay: SNACKBAR_AUTO_CLOSE,
     });
   }
+}
+
+function handleExportCard(): void {
+  if (!appStore.appLoaded || !efStore.hasActiveData) {
+    appStore.showSnackbar({
+      message: t('snackbar.loadDataFirst'),
+      type: 'warning',
+    });
+    return;
+  }
+  appStore.openExportCard();
 }
 
 async function handleCancelFetch(): Promise<void> {
@@ -115,6 +127,7 @@ async function handleToggleMax(): Promise<void> {
     <span class="fake-menu-item" @click="handleReload">{{ t('menu.reload') }}</span>
     <span class="fake-menu-item" @click="handleOpenFolder">{{ t('menu.dataFolder') }}</span>
     <span class="fake-menu-item" @click="handleExport">{{ t('menu.exportData') }}</span>
+    <span class="fake-menu-item" @click="handleExportCard">{{ t('menu.exportCard') }}</span>
     <span
       v-if="appStore.isFetching"
       class="fake-menu-item"

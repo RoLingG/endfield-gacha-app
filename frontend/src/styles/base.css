@@ -2981,3 +2981,209 @@ body {
     width: 132px;
   }
 }
+
+/* === 战绩图生成预览弹窗 === */
+.export-card-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9000;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.export-card-modal {
+  width: 920px;
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 56px);
+  background: var(--ef-dark-grey);
+  border: 1px solid var(--ef-grey);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  animation: dialogPanelIn 0.2s ease-out;
+}
+
+.export-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--ef-grey);
+  flex-shrink: 0;
+}
+
+.export-card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.export-card-title {
+  color: var(--ef-yellow);
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-weight: bold;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.export-card-dim {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.export-card-close {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #888;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.export-card-close:hover {
+  color: #fff;
+  border-color: var(--ef-grey);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.export-card-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--ef-grey);
+  background: rgba(255, 255, 255, 0.02);
+  flex-shrink: 0;
+}
+
+.export-card-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.export-card-group__label {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.export-card-seg {
+  display: inline-flex;
+  border: 1px solid var(--ef-grey);
+}
+
+.export-card-seg__btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--ef-grey);
+  color: #888;
+  padding: 5px 11px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.export-card-seg__btn:last-child {
+  border-right: none;
+}
+
+.export-card-seg__btn:hover:not(:disabled) {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.export-card-seg__btn.active {
+  background: rgba(255, 250, 0, 0.12);
+  color: var(--ef-yellow);
+  font-weight: bold;
+}
+
+.export-card-seg__btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.export-card-stage {
+  flex: 1;
+  min-height: 240px;
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: #0b0c0d;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.export-card-status {
+  align-self: center;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  color: #777;
+  letter-spacing: 1px;
+}
+
+.export-card-preview-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.export-card-preview {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #2a2c30;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.15s;
+}
+
+.export-card-preview.is-updating {
+  opacity: 0.6;
+}
+
+.export-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--ef-grey);
+  flex-shrink: 0;
+}
+
+.export-card-hint {
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 11px;
+  color: #666;
+}
+
+.export-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.export-card-actions .ef-dialog-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

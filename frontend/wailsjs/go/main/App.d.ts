@@ -34,6 +34,8 @@ export function OpenOfficialLoginWindow():Promise<main.LoginResponse>;
 
 export function ReloadFrontend():Promise<void>;
 
+export function SavePngImage(arg1:string,arg2:string):Promise<string>;
+
 export function SyncDataByChoice(arg1:string,arg2:string,arg3:string,arg4:boolean):Promise<string>;
 
 export function SyncMetadata(arg1:string):Promise<metadata.SyncResult>;

@@ -11,6 +11,7 @@ import (
 	"Go_Arknights_Gacha_App/internal/update"
 	"context"
 	_ "embed"
+	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -234,6 +235,55 @@ func (a *App) ExportDataDirect(jsonData string, dataType string) (string, error)
 		return "", fmt.Errorf("导出文件失败: %v", exportErr)
 	}
 
+	return "success", nil
+}
+
+// SavePngImage 将前端生成的 Base64 PNG 分享图通过系统保存对话框写入本地文件。
+// 用户取消保存对话框时返回 "cancelled"，保存成功返回 "success"。
+func (a *App) SavePngImage(defaultName string, base64Data string) (string, error) {
+	logger.Log.Info("Frontend requested: SavePngImage", zap.String("defaultName", defaultName))
+	payload := strings.TrimSpace(base64Data)
+	if idx := strings.Index(payload, ","); idx >= 0 {
+		payload = payload[idx+1:]
+	}
+	if payload == "" {
+		return "", fmt.Errorf("图片数据不能为空")
+	}
+
+	raw, err := base64.StdEncoding.DecodeString(payload)
+	if err != nil {
+		return "", fmt.Errorf("图片数据解码失败: %v", err)
+	}
+
+	filename := strings.TrimSpace(defaultName)
+	if filename == "" {
+		filename = "endfield_gacha_card.png"
+	} else if !strings.HasSuffix(strings.ToLower(filename), ".png") {
+		filename += ".png"
+	}
+
+	savePath, err := wailsRuntime.SaveFileDialog(a.ctx, wailsRuntime.SaveDialogOptions{
+		Title:           "保存寻访记录图",
+		DefaultFilename: filename,
+		Filters: []wailsRuntime.FileFilter{
+			{DisplayName: "PNG Image (*.png)", Pattern: "*.png"},
+		},
+	})
+	if err != nil {
+		logger.Log.Error("Failed to open PNG save dialog", zap.Error(err))
+		return "", err
+	}
+	if savePath == "" {
+		return "cancelled", nil
+	}
+	if !strings.HasSuffix(strings.ToLower(savePath), ".png") {
+		savePath += ".png"
+	}
+
+	if err := os.WriteFile(savePath, raw, 0644); err != nil {
+		logger.Log.Error("Failed to write PNG file", zap.String("path", savePath), zap.Error(err))
+		return "", fmt.Errorf("保存图片失败: %v", err)
+	}
 	return "success", nil
 }
 

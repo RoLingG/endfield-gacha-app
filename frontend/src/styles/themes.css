@@ -865,3 +865,62 @@ body.theme-day,
   background: #7c4dff;
   color: #ffffff;
 }
+
+/* === 战绩图生成预览弹窗 === */
+.theme-day .export-card-backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.theme-day .export-card-modal {
+  background: #f9f9f5;
+  border-color: #cfcfc7;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.theme-day .export-card-header,
+.theme-day .export-card-toolbar,
+.theme-day .export-card-footer {
+  border-color: #cfcfc7;
+}
+
+.theme-day .export-card-toolbar {
+  background: #f2f2ec;
+}
+
+.theme-day .export-card-title {
+  color: #8a7400;
+}
+
+.theme-day .export-card-close:hover {
+  color: #1f1f1f;
+  border-color: #cfcfc7;
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.theme-day .export-card-seg {
+  border-color: #cfcfc7;
+}
+
+.theme-day .export-card-seg__btn {
+  border-right-color: #cfcfc7;
+  color: #666;
+}
+
+.theme-day .export-card-seg__btn:hover:not(:disabled) {
+  color: #1f1f1f;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.theme-day .export-card-seg__btn.active {
+  background: #efe6b5;
+  color: #6b5a00;
+}
+
+.theme-day .export-card-stage {
+  background: #e9e9e2;
+}
+
+.theme-day .export-card-preview {
+  border-color: #cfcfc7;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
