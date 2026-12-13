@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useEndFieldStore } from '@/stores/endfield';
 import { useMetadataStore } from '@/stores/metadata';
 import {
@@ -14,19 +14,14 @@ import AssetIcon from '@/components/common/AssetIcon.vue';
 const efStore = useEndFieldStore();
 const metaStore = useMetadataStore();
 
-const wrapperRef = ref<HTMLElement | null>(null);
 const primaryFailed = ref(false);
 const fallbackFailed = ref(false);
 const swapDirection = ref<'forward' | 'backward'>('forward');
 
-// 展开/折叠高度过渡竞态守卫：避免快速切页或反向触发时旧回调误改样式
-let animSeq = 0;
-let activeRaf: number | null = null;
-let activeEnd: ((e: TransitionEvent) => void) | null = null;
-
-const isSingleView = computed(
-  () => efStore.currentTab === 'char' || efStore.currentTab === 'weapon',
-);
+const isSingleView = computed(() => {
+  if (efStore.pendingTab === 'all' || efStore.pendingTab === 'stats') return false;
+  return efStore.currentTab === 'char' || efStore.currentTab === 'weapon';
+});
 
 const poolKey = computed(() => efStore.currentPoolKey || '');
 const poolId = computed(() => efStore.currentPoolItems[0]?.poolId || '');
@@ -119,116 +114,10 @@ function onBannerError(failedSrc: string): void {
     fallbackFailed.value = true;
   }
 }
-
-function cleanupAnim(): void {
-  if (activeRaf !== null) {
-    cancelAnimationFrame(activeRaf);
-    activeRaf = null;
-  }
-  const el = wrapperRef.value;
-  if (el && activeEnd) {
-    el.removeEventListener('transitionend', activeEnd);
-    activeEnd = null;
-  }
-}
-
-/** 通过显式起始帧与 rAF 目标帧驱动横幅容器的平滑展开/折叠 */
-function animateVisibility(visible: boolean): void {
-  const el = wrapperRef.value;
-  if (!el) return;
-
-  cleanupAnim();
-  const seq = ++animSeq;
-
-  if (visible) {
-    const startH = el.offsetHeight;
-    const targetH = 112;
-    el.dataset.bannerState = 'shown';
-    el.style.transition = 'none';
-    el.style.overflow = 'hidden';
-    el.style.height = `${startH}px`;
-    if (startH === 0) {
-      el.style.marginBottom = '0px';
-      el.style.opacity = '0';
-    }
-    void el.offsetHeight;
-
-    el.style.transition =
-      'height .25s ease-out, opacity .20s ease-out, margin-bottom .25s ease-in';
-
-    const onEnd = (e: TransitionEvent) => {
-      if (e.propertyName !== 'height') return;
-      if (seq !== animSeq || el.dataset.bannerState !== 'shown') return;
-      el.removeEventListener('transitionend', onEnd);
-      activeEnd = null;
-      el.style.transition = '';
-    };
-    activeEnd = onEnd;
-    el.addEventListener('transitionend', onEnd);
-
-    activeRaf = requestAnimationFrame(() => {
-      activeRaf = null;
-      if (seq !== animSeq || el.dataset.bannerState !== 'shown') return;
-      el.style.height = `${targetH}px`;
-      el.style.opacity = '1';
-      el.style.marginBottom = '20px';
-      el.style.pointerEvents = '';
-    });
-  } else {
-    el.dataset.bannerState = 'hidden';
-    const startH = el.offsetHeight;
-    el.style.transition = 'none';
-    el.style.overflow = 'hidden';
-    el.style.height = `${startH}px`;
-    el.style.pointerEvents = 'none';
-    void el.offsetHeight;
-
-    el.style.transition =
-      'height .25s ease-in, opacity .20s ease-out, margin-bottom .25s ease-in';
-
-    activeRaf = requestAnimationFrame(() => {
-      activeRaf = null;
-      if (seq !== animSeq || el.dataset.bannerState !== 'hidden') return;
-      el.style.height = '0px';
-      el.style.opacity = '0';
-      el.style.marginBottom = '0px';
-    });
-  }
-}
-
-watch(
-  shouldShow,
-  (visible) => {
-    animateVisibility(visible);
-  },
-  { flush: 'post' },
-);
-
-onMounted(() => {
-  const el = wrapperRef.value;
-  if (!el) return;
-  if (shouldShow.value) {
-    el.dataset.bannerState = 'shown';
-    el.style.height = '112px';
-    el.style.opacity = '1';
-    el.style.marginBottom = '20px';
-  } else {
-    el.dataset.bannerState = 'hidden';
-    el.style.height = '0px';
-    el.style.opacity = '0';
-    el.style.marginBottom = '0px';
-    el.style.overflow = 'hidden';
-    el.style.pointerEvents = 'none';
-  }
-});
-
-onBeforeUnmount(() => {
-  cleanupAnim();
-});
 </script>
 
 <template>
-  <div ref="wrapperRef" class="pool-banner-wrapper">
+  <div class="pool-banner-wrapper" :class="{ 'pool-banner-wrapper--hidden': !shouldShow }">
     <div class="pool-banner-card">
       <Transition :name="bannerTransitionName" :duration="{ enter: 260, leave: 180 }">
         <div :key="activeSlide.key" class="pool-banner-layer">

@@ -195,6 +195,22 @@
   transform: translateX(-26px);
 }
 
+/* 顶部高度伸缩时的纯淡入淡出，避免水平位移与纵向折叠叠加成斜移感 */
+.tab-fade-leave-active {
+  will-change: opacity;
+  transition: opacity 0.12s cubic-bezier(0.4, 0, 1, 1);
+}
+
+.tab-fade-enter-active {
+  will-change: opacity;
+  transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tab-fade-leave-to,
+.tab-fade-enter-from {
+  opacity: 0;
+}
+
 /* === 卡池横幅内部交叉滑动过渡 === */
 .pool-banner-layer {
   position: absolute;
@@ -270,10 +286,14 @@
 
 /* === 减弱动态效果适配 === */
 @media (prefers-reduced-motion: reduce) {
+  .pool-selector-wrapper,
+  .pool-banner-wrapper,
   .tab-slide-forward-leave-active,
   .tab-slide-forward-enter-active,
   .tab-slide-backward-leave-active,
   .tab-slide-backward-enter-active,
+  .tab-fade-leave-active,
+  .tab-fade-enter-active,
   .banner-swap-forward-enter-active,
   .banner-swap-forward-leave-active,
   .banner-swap-backward-enter-active,

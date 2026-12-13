@@ -17,9 +17,10 @@ const historyTableRef = ref<InstanceType<typeof HistoryTable> | null>(null);
 
 const paneVisible = ref(true);
 
-const tabTransitionName = computed(() =>
-  efStore.tabDirection === 'backward' ? 'tab-slide-backward' : 'tab-slide-forward',
-);
+const tabTransitionName = computed(() => {
+  if (efStore.tabTransitionMode === 'fade') return 'tab-fade';
+  return efStore.tabDirection === 'backward' ? 'tab-slide-backward' : 'tab-slide-forward';
+});
 
 /** 离场过渡结束后提交待切换页签并重新挂载目标面板 */
 function finalizePendingTab(): void {
