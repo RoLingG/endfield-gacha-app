@@ -343,21 +343,8 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
     sixRows > 0 ? sixRows * SIX_CARD_H + (sixRows - 1) * GRID_GAP : EMPTY_WALL_H;
   const overflowRowH = overflowCount > 0 ? 22 : 0;
 
-  const totalHeight =
-    CARD_PAD +
-    HEADER_H +
-    14 +
-    METRIC_H +
-    14 +
-    RARITY_H +
-    16 +
-    SIX_HEADER_H +
-    8 +
-    wallH +
-    overflowRowH +
-    16 +
-    FOOTER_H +
-    18;
+  const totalHeight = CARD_PAD + HEADER_H + 14 + METRIC_H + 14 +
+    RARITY_H + 16 + SIX_HEADER_H + 8 + wallH + overflowRowH + 16 + FOOTER_H + 18;
 
   const canvas = document.createElement('canvas');
   canvas.width = CARD_WIDTH * DPR;
