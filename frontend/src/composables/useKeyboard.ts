@@ -8,14 +8,21 @@ export interface KeyboardHandlers {
   onNextPage: () => void;
   onEscape: () => void;
   isAppLoaded: () => boolean;
+  isModalOpen?: () => boolean;
 }
 
 /**
- * 注册应用级键盘快捷键监听（自动忽略表单输入控件内的按键）。
- * 支持：`Ctrl+R` 重载、`Escape` 关闭弹窗/菜单，以及主界面加载后的 `Tab` 切页与方向键翻页。
+ * 注册应用级键盘快捷键监听，自动忽略表单输入控件内的按键。
+ * 支持 `Ctrl+R` 重载、`Escape` 关闭弹窗或菜单，以及主界面无弹窗时的 `Tab` 切页与方向键翻页。
  */
 export function useKeyboard(handlers: KeyboardHandlers): void {
   function onKeydown(e: KeyboardEvent): void {
+    if (e.key === 'Escape') {
+      if (e.defaultPrevented) return;
+      handlers.onEscape();
+      return;
+    }
+
     const target = e.target as HTMLElement | null;
     const tag = target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
@@ -26,12 +33,8 @@ export function useKeyboard(handlers: KeyboardHandlers): void {
       return;
     }
 
-    if (e.key === 'Escape') {
-      handlers.onEscape();
-      return;
-    }
-
     if (!handlers.isAppLoaded()) return;
+    if (handlers.isModalOpen?.()) return;
 
     if (e.key === 'Tab') {
       e.preventDefault();

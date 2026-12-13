@@ -70,6 +70,13 @@ function resetToDefault(): void {
   efStore.cachedHgToken = '';
 }
 
+/** 处于认证子步骤且未进入全屏加载时返回默认接入页 */
+function goBack(): void {
+  if (step.value === 'default') return;
+  if (appStore.loadingPhase !== 'hidden' || appStore.isFetching) return;
+  resetToDefault();
+}
+
 async function openTokenInput(): Promise<void> {
   authActionSeq++;
   step.value = 'token';
@@ -271,24 +278,17 @@ async function handleImportTemp(): Promise<void> {
     }
   }
 }
+
+defineExpose({ goBack });
 </script>
 
 <template>
   <div id="analyzeContainer" :class="{ show: mounted }">
-    <!-- 背景战术网格与四角氛围标尺 -->
+    <!-- 背景战术网格与右上角版本标尺 -->
     <div class="auth-bg-grid" aria-hidden="true"></div>
     <div class="auth-bg-glow" aria-hidden="true"></div>
-    <div class="auth-ambient-mark auth-ambient-mark--tl" aria-hidden="true">
-      ENDFIELD INDUSTRIES // PROTOCOL TERMINAL
-    </div>
     <div class="auth-ambient-mark auth-ambient-mark--tr" aria-hidden="true">
       SYS.VER {{ APP_VERSION_DISPLAY }} // READY
-    </div>
-    <div class="auth-ambient-mark auth-ambient-mark--bl" aria-hidden="true">
-      TALOS-II // ARCHIVE NODE
-    </div>
-    <div class="auth-ambient-mark auth-ambient-mark--br" aria-hidden="true">
-      LOCAL-FIRST // ZERO-TELEMETRY
     </div>
 
     <div class="auth-console">
@@ -351,28 +351,32 @@ async function handleImportTemp(): Promise<void> {
         <!-- 右侧：接入方式交互面板 -->
         <section class="auth-action-pane">
           <div class="auth-deck-header">
-            <span class="auth-deck-title">{{ deckHeaderText }}</span>
-            <button
-              v-if="step !== 'default'"
-              type="button"
-              class="auth-back-btn"
-              :title="t('login.back')"
-              :aria-label="t('login.back')"
-              @click="resetToDefault"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M19 12H5" />
-                <path d="M12 19l-7-7 7-7" />
-              </svg>
-            </button>
+            <Transition name="auth-step" mode="out-in">
+              <div :key="step" class="auth-deck-header__inner">
+                <span class="auth-deck-title">{{ deckHeaderText }}</span>
+                <button
+                  v-if="step !== 'default'"
+                  type="button"
+                  class="auth-back-btn"
+                  :title="t('login.back')"
+                  :aria-label="t('login.back')"
+                  @click="resetToDefault"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M19 12H5" />
+                    <path d="M12 19l-7-7 7-7" />
+                  </svg>
+                </button>
+              </div>
+            </Transition>
           </div>
 
           <Transition name="auth-step" mode="out-in">

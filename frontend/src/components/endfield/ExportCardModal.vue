@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useAppStore } from '@/stores/app';
 import { useEndFieldStore } from '@/stores/endfield';
 import { useMetadataStore } from '@/stores/metadata';
@@ -442,6 +442,39 @@ async function handleSavePng(): Promise<void> {
     isSaving.value = false;
   }
 }
+
+/** 弹窗打开时支持 `Ctrl+C` 复制与 `Ctrl+S` 保存，有文本选区时放行默认复制 */
+function onModalKeydown(e: KeyboardEvent): void {
+  if (!appStore.exportCardOpen || appStore.activeDialog) return;
+  if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
+
+  const target = e.target as HTMLElement | null;
+  const tag = target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+  const key = e.key.toLowerCase();
+  if (key === 'c') {
+    if (window.getSelection()?.toString()) return;
+    if (!previewBlob.value || isRendering.value || isCopying.value) return;
+    e.preventDefault();
+    void handleCopyPng();
+    return;
+  }
+
+  if (key === 's') {
+    if (!previewUrl.value || isRendering.value || isSaving.value) return;
+    e.preventDefault();
+    void handleSavePng();
+  }
+}
+
+onMounted(() => {
+  document.addEventListener('keydown', onModalKeydown);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener('keydown', onModalKeydown);
+});
 </script>
 
 <template>
