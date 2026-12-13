@@ -1,5 +1,5 @@
 import type { ThemeMode } from '@/types/game';
-import { getChartThemePalette } from './chartTheme';
+import { CHART_FONT_FAMILY, getChartThemePalette } from './chartTheme';
 
 /** 分享图统计范围，区分当前选中卡池与全池生涯汇总 */
 export type CardScope = 'pool' | 'all';
@@ -173,12 +173,25 @@ const FOOTER_H = 26;
 const MAX_SIX_DISPLAY = 80;
 const IMAGE_LOAD_TIMEOUT_MS = 4000;
 
-const DEFAULT_CARD_FONT = "'Consolas', 'Monaco', sans-serif";
-
-/** 读取应用主体 `body` 的生效字体栈，保证画布与主界面字体完全一致 */
+/** 优先读取全局 `--font-mono` 令牌，使画布内数字/UID/中文与主界面更纱黑体保持一致 */
 function resolveCardFontFamily(): string {
-  if (typeof window === 'undefined' || !document.body) return DEFAULT_CARD_FONT;
-  return window.getComputedStyle(document.body).fontFamily || DEFAULT_CARD_FONT;
+  if (typeof window === 'undefined' || !document.documentElement) return CHART_FONT_FAMILY;
+  const mono = window.getComputedStyle(document.documentElement).getPropertyValue('--font-mono').trim();
+  return mono || CHART_FONT_FAMILY;
+}
+
+/** 预加载内嵌更纱黑体字重，确保首次离线绘制 Canvas 时即采用目标字体 */
+async function ensureCardFontsLoaded(): Promise<void> {
+  if (typeof document === 'undefined' || !('fonts' in document) || !document.fonts) return;
+  await Promise.allSettled([
+    document.fonts.load('400 12px "Sarasa UI SC"'),
+    document.fonts.load('600 12px "Sarasa UI SC"'),
+    document.fonts.load('700 12px "Sarasa UI SC"'),
+    document.fonts.load('400 12px "Sarasa Mono Latin"'),
+    document.fonts.load('600 12px "Sarasa Mono Latin"'),
+    document.fonts.load('700 12px "Sarasa Mono Latin"'),
+    document.fonts.ready,
+  ]);
 }
 
 /** 根据脱敏策略格式化 UID（默认保留前 3 位与后 3 位） */
@@ -317,7 +330,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   const visibleSixStars = payload.sixStars.slice(0, MAX_SIX_DISPLAY);
   const overflowCount = Math.max(0, payload.sixStars.length - visibleSixStars.length);
 
-  // 并行去重预加载横幅与全部 6★ 头像
+  // 并行去重预加载字体、横幅与全部 6★ 头像
   const imageCache = new Map<string, Promise<HTMLImageElement | null>>();
   const getCachedImage = (url?: string): Promise<HTMLImageElement | null> => {
     if (!url) return Promise.resolve(null);
@@ -335,7 +348,11 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   })();
 
   const iconPromises = visibleSixStars.map((item) => getCachedImage(item.iconUrl));
-  const [bannerImg, ...loadedIcons] = await Promise.all([bannerPromise, ...iconPromises]);
+  const [, bannerImg, ...loadedIcons] = await Promise.all([
+    ensureCardFontsLoaded(),
+    bannerPromise,
+    ...iconPromises,
+  ]);
 
   // 计算画布动态高度
   const sixRows = visibleSixStars.length > 0 ? Math.ceil(visibleSixStars.length / GRID_COLS) : 0;
@@ -415,7 +432,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   ctx.fillRect(CARD_PAD, y, 4, HEADER_H);
 
   const leftTextX = CARD_PAD + 18;
-  ctx.font = `bold 10px ${cardFont}`;
+  ctx.font = `600 10px ${cardFont}`;
   ctx.fillStyle = surface.textMuted;
   const eyebrow = 'ENDFIELD // 寻访记录';
   ctx.fillText(eyebrow, leftTextX, y + 14);
@@ -423,7 +440,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   if (payload.tagText) {
     const eyebrowW = ctx.measureText(eyebrow).width;
     const tagX = leftTextX + eyebrowW + 10;
-    ctx.font = `bold 9px ${cardFont}`;
+    ctx.font = `600 9px ${cardFont}`;
     const tagW = ctx.measureText(payload.tagText).width + 10;
     ctx.strokeStyle = surface.accent;
     ctx.lineWidth = 1;
@@ -452,7 +469,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
     subX += ctx.measureText(sep).width;
 
     const remainW = Math.max(40, leftTextX + titleMaxW - subX);
-    ctx.font = `bold 11px ${cardFont}`;
+    ctx.font = `600 11px ${cardFont}`;
     ctx.fillStyle =
       payload.subtitleHighlightTone === 'sixStar'
         ? chartPalette.rarityColors[0]
@@ -469,7 +486,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   if (hasServer) {
     const svY = hasUidText ? y + 25 : y + 39;
-    ctx.font = `bold 9px ${cardFont}`;
+    ctx.font = `600 9px ${cardFont}`;
     const svW = ctx.measureText(payload.serverLabel).width + 12;
     ctx.fillStyle = surface.cardBg;
     ctx.fillRect(rightTextX - svW, svY, svW, 17);
@@ -482,7 +499,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   if (hasUidText) {
     const uidY = hasServer ? y + 51 : y + 42;
-    ctx.font = `bold 11px ${cardFont}`;
+    ctx.font = `600 11px ${cardFont}`;
     ctx.fillStyle = surface.textMain;
     ctx.fillText(payload.uidText, rightTextX, uidY);
   }
@@ -505,11 +522,11 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
       m.tone === 'warn' ? surface.warn : m.tone === 'accent' ? surface.accent : surface.border;
     ctx.fillRect(mx, y, 3, METRIC_H);
 
-    ctx.font = `bold 10px ${cardFont}`;
+    ctx.font = `600 10px ${cardFont}`;
     ctx.fillStyle = surface.textMuted;
     ctx.fillText(truncateText(ctx, m.label, CELL_W - 24), mx + 13, y + 11);
 
-    ctx.font = `bold 21px ${cardFont}`;
+    ctx.font = `600 21px ${cardFont}`;
     ctx.fillStyle =
       m.tone === 'warn'
         ? surface.warn
@@ -520,7 +537,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
     if (m.valueSuffix) {
       const valW = ctx.measureText(m.value).width;
-      ctx.font = `bold 11px ${cardFont}`;
+      ctx.font = `600 11px ${cardFont}`;
       ctx.fillStyle = surface.textMuted;
       ctx.fillText(m.valueSuffix, mx + 13 + valW + 5, y + 36);
     }
@@ -539,7 +556,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   ctx.lineWidth = 1;
   ctx.strokeRect(CARD_PAD + 0.5, y + 0.5, CONTENT_W - 1, RARITY_H - 1);
 
-  ctx.font = `bold 10px ${cardFont}`;
+  ctx.font = `600 10px ${cardFont}`;
   ctx.fillStyle = surface.textMuted;
   ctx.fillText('RARITY RATIO // 稀有度占比', CARD_PAD + 14, y + 11);
 
@@ -553,7 +570,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   // 右对齐图例
   let legendRight = CARD_PAD + CONTENT_W - 14;
-  ctx.font = `bold 10px ${cardFont}`;
+  ctx.font = `600 10px ${cardFont}`;
   for (let i = legendEntries.length - 1; i >= 0; i--) {
     const entry = legendEntries[i];
     const textW = ctx.measureText(entry.label).width;
@@ -601,7 +618,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   // 5. 6★ 出货记录墙
   ctx.fillStyle = surface.accent;
   ctx.fillRect(CARD_PAD, y + 2, 3, 12);
-  ctx.font = `bold 11px ${cardFont}`;
+  ctx.font = `600 11px ${cardFont}`;
   ctx.fillStyle = surface.textMain;
   ctx.fillText('6★ RECORDS // 六星出货记录', CARD_PAD + 10, y + 2);
 
@@ -623,9 +640,9 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
     ctx.save();
     ctx.textAlign = 'center';
-    ctx.font = `bold 11px ${cardFont}`;
+    ctx.font = `600 11px ${cardFont}`;
     ctx.fillStyle = surface.textMuted;
-    ctx.fillText('// NO 6★ SIGNAL DETECTED', CARD_PAD + CONTENT_W / 2, y + 23);
+    ctx.fillText('// 暂无 6★ 出货记录', CARD_PAD + CONTENT_W / 2, y + 23);
     ctx.restore();
   } else {
     for (let i = 0; i < visibleSixStars.length; i++) {
@@ -676,7 +693,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
       const badgeTop = hasMeta ? cy + 8 : cy + 12;
 
       const drawCompactBadge = (label: string, bg: string) => {
-        ctx.font = `bold 8.5px ${cardFont}`;
+        ctx.font = `600 8.5px ${cardFont}`;
         const bw = ctx.measureText(label).width + 6;
         const bx = tagsRight - bw;
         ctx.fillStyle = bg;
@@ -690,7 +707,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
       if (item.isUp) drawCompactBadge('UP', surface.upTagBg);
 
       const nameMaxW = Math.max(40, tagsRight - infoX - 2);
-      ctx.font = `bold 11px ${cardFont}`;
+      ctx.font = `600 11px ${cardFont}`;
       ctx.fillStyle = surface.textMain;
       ctx.fillText(truncateText(ctx, item.name, nameMaxW), infoX, hasMeta ? cy + 9 : cy + 13);
 
@@ -702,7 +719,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
             : item.pityTone === 'free'
               ? surface.pityFree
               : surface.pityNormal;
-      ctx.font = `bold ${hasMeta ? 12 : 13}px ${cardFont}`;
+      ctx.font = `600 ${hasMeta ? 12 : 13}px ${cardFont}`;
       ctx.fillStyle = pityColor;
       ctx.fillText(
         truncateText(ctx, item.pityLabel, cardRight - infoX),
@@ -725,7 +742,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
     ctx.textAlign = 'center';
     ctx.font = `10px ${cardFont}`;
     ctx.fillStyle = surface.textMuted;
-    ctx.fillText(`+ ${overflowCount} MORE 6★ RECORDS`, CARD_PAD + CONTENT_W / 2, y + 7);
+    ctx.fillText(`+ 另有 ${overflowCount} 条 6★ 记录`, CARD_PAD + CONTENT_W / 2, y + 7);
     ctx.restore();
     y += overflowRowH;
   }
@@ -740,7 +757,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   ctx.lineTo(CARD_PAD + CONTENT_W, y + 0.5);
   ctx.stroke();
 
-  ctx.font = `bold 9.5px ${cardFont}`;
+  ctx.font = `600 9.5px ${cardFont}`;
   ctx.fillStyle = surface.textMuted;
   ctx.fillText('ENDFIELD // GACHA LOG', CARD_PAD, y + 10);
 

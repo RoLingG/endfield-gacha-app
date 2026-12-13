@@ -77,8 +77,9 @@ Interaction.modes.endfieldSnap = function endfieldSnap(chart, e, options, useFin
   return items;
 };
 
-/** 图表统一使用的等宽字体栈 */
-export const CHART_FONT_FAMILY = "'Consolas', 'Monaco', monospace";
+/** 图表统一使用的等宽字体栈（更纱等宽拉丁 + 更纱黑体 SC） */
+export const CHART_FONT_FAMILY =
+  "'Sarasa Mono Latin', 'Sarasa UI SC', 'Consolas', 'Microsoft YaHei UI', monospace";
 
 /** 昼夜主题下的全站图表色板 */
 export interface ChartThemePalette {

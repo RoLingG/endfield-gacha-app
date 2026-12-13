@@ -1,0 +1,54 @@
+/* === 内嵌开源字体：Sarasa Gothic（更纱黑体，SIL OFL 1.1） === */
+
+/* 正文与界面中文：Sarasa UI SC（Regular 400 / SemiBold 600 / Bold 700） */
+@font-face {
+  font-family: 'Sarasa UI SC';
+  src: url('../assets/fonts/SarasaUiSC-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sarasa UI SC';
+  src: url('../assets/fonts/SarasaUiSC-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sarasa UI SC';
+  src: url('../assets/fonts/SarasaUiSC-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 等宽拉丁与数字子集：Sarasa Mono SC（仅覆盖 ASCII / 拉丁 / 箭头 / 星标，汉字无缝回落至 Sarasa UI SC） */
+@font-face {
+  font-family: 'Sarasa Mono Latin';
+  src: url('../assets/fonts/SarasaMonoLatin-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+2190-21FF, U+2605-2606;
+}
+
+@font-face {
+  font-family: 'Sarasa Mono Latin';
+  src: url('../assets/fonts/SarasaMonoLatin-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+2190-21FF, U+2605-2606;
+}
+
+@font-face {
+  font-family: 'Sarasa Mono Latin';
+  src: url('../assets/fonts/SarasaMonoLatin-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-205E, U+2190-21FF, U+2605-2606;
+}

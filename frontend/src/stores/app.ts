@@ -14,6 +14,7 @@ import {
   THEME_STORAGE_KEY,
   UPDATE_SNACKBAR_DELAY,
 } from '@/utils/constants';
+import { CHART_FONT_FAMILY } from '@/utils/chartTheme';
 import { wailsApi } from '@/services/wails';
 import { t } from '@/i18n';
 
@@ -38,7 +39,7 @@ const THEME_CONFIGS: Record<
       '--ef-empty': '#777',
     },
     chartTextColor: '#1f1f1f',
-    chartFontFamily: "'Consolas', 'Monaco', monospace",
+    chartFontFamily: CHART_FONT_FAMILY,
     chartBorderColor: '#333333',
   },
   night: {
@@ -50,7 +51,7 @@ const THEME_CONFIGS: Record<
       '--ef-empty': '#444',
     },
     chartTextColor: '#ffffff',
-    chartFontFamily: "'Consolas', 'Monaco', monospace",
+    chartFontFamily: CHART_FONT_FAMILY,
     chartBorderColor: '#333333',
   },
 };
