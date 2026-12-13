@@ -75,10 +75,11 @@ export const useAppStore = defineStore('app', () => {
   // 主视图挂载标记（false 显示认证页，true 显示主分析视图）
   const appLoaded = ref(false);
 
-  // 全局提示队列、确认弹窗与战绩图导出弹窗
+  // 全局提示队列与浮层弹窗状态
   const snackbars = ref<SnackbarItem[]>([]);
   const activeDialog = ref<DialogRequest | null>(null);
   const exportCardOpen = ref(false);
+  const archiveSwitcherOpen = ref(false);
 
   /** 切换当前游戏标识并同步到 `body[data-game]` 主题作用域 */
   function setGame(game: GameId): void {
@@ -209,14 +210,24 @@ export const useAppStore = defineStore('app', () => {
     }
   }
 
-  /** 打开战绩图生成预览弹窗 */
+  /** 打开寻访记录分享图预览弹窗 */
   function openExportCard(): void {
     exportCardOpen.value = true;
   }
 
-  /** 关闭战绩图生成预览弹窗 */
+  /** 关闭寻访记录分享图预览弹窗 */
   function closeExportCard(): void {
     exportCardOpen.value = false;
+  }
+
+  /** 打开本地存档切换弹窗 */
+  function openArchiveSwitcher(): void {
+    archiveSwitcherOpen.value = true;
+  }
+
+  /** 关闭本地存档切换弹窗 */
+  function closeArchiveSwitcher(): void {
+    archiveSwitcherOpen.value = false;
   }
 
   /** 显示全屏加载遮罩；通过双帧 rAF 触发入场过渡，并用 `loadingSeq` 守卫防止竞态 */
@@ -318,6 +329,7 @@ export const useAppStore = defineStore('app', () => {
     snackbars,
     activeDialog,
     exportCardOpen,
+    archiveSwitcherOpen,
     setGame,
     applyTheme,
     initTheme,
@@ -328,6 +340,8 @@ export const useAppStore = defineStore('app', () => {
     closeDialog,
     openExportCard,
     closeExportCard,
+    openArchiveSwitcher,
+    closeArchiveSwitcher,
     showLoading,
     updateLoadingText,
     finishLoadingToApp,

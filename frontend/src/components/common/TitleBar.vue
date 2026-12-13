@@ -12,6 +12,8 @@ const appStore = useAppStore();
 const metaStore = useMetadataStore();
 const efStore = useEndFieldStore();
 
+const canOperateData = computed(() => appStore.appLoaded && !appStore.isFetching);
+
 const themeBtnText = computed(() =>
   appStore.theme === 'day' ? t('menu.modeDay') : t('menu.modeNight'),
 );
@@ -29,12 +31,17 @@ async function handleReload(): Promise<void> {
   wailsApi.offEvent('fetch-progress');
   appStore.closeDialog(false);
   appStore.closeExportCard();
+  appStore.closeArchiveSwitcher();
   appStore.isFetching = false;
   await wailsApi.reloadFrontend();
 }
 
 async function handleOpenFolder(): Promise<void> {
   await wailsApi.openDataFolder();
+}
+
+function handleOpenArchives(): void {
+  appStore.openArchiveSwitcher();
 }
 
 async function handleExport(): Promise<void> {
@@ -115,8 +122,7 @@ async function handleSyncMeta(): Promise<void> {
 }
 
 async function handleToggleMax(): Promise<void> {
-  const isMax = await wailsApi.windowToggleMax();
-  appStore.isMaximized = isMax;
+  appStore.isMaximized = await wailsApi.windowToggleMax();
 }
 </script>
 
@@ -126,8 +132,15 @@ async function handleToggleMax(): Promise<void> {
     <GameSwitcher :visible="false" />
     <span class="fake-menu-item" @click="handleReload">{{ t('menu.reload') }}</span>
     <span class="fake-menu-item" @click="handleOpenFolder">{{ t('menu.dataFolder') }}</span>
-    <span class="fake-menu-item" @click="handleExport">{{ t('menu.exportData') }}</span>
-    <span class="fake-menu-item" @click="handleExportCard">{{ t('menu.exportCard') }}</span>
+    <span v-if="canOperateData" class="fake-menu-item" @click="handleOpenArchives">
+      {{ t('menu.archives') }}
+    </span>
+    <span v-if="canOperateData" class="fake-menu-item" @click="handleExport">
+      {{ t('menu.exportData') }}
+    </span>
+    <span v-if="canOperateData" class="fake-menu-item" @click="handleExportCard">
+      {{ t('menu.exportCard') }}
+    </span>
     <span
       v-if="appStore.isFetching"
       class="fake-menu-item"

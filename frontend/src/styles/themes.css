@@ -639,6 +639,14 @@ body.theme-day,
   color: #666;
 }
 
+.theme-day .footer-status-val {
+  color: #8a7400;
+}
+
+.theme-day .footer-status-val--standby {
+  color: #888;
+}
+
 .theme-day ::-webkit-scrollbar-track {
   background: #f6f6f2;
 }
@@ -923,4 +931,57 @@ body.theme-day,
 .theme-day .export-card-preview {
   border-color: #cfcfc7;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+}
+
+/* === 本地存档切换弹窗 === */
+.theme-day .archive-switcher-backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.theme-day .archive-switcher-modal {
+  background: #f9f9f5;
+  border-color: #cfcfc7;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.theme-day .archive-switcher-header,
+.theme-day .archive-switcher-footer {
+  border-color: #cfcfc7;
+}
+
+.theme-day .archive-switcher-title {
+  color: #8a7400;
+}
+
+.theme-day .archive-switcher-item {
+  background: #f2f2ec;
+  border-color: #cfcfc7;
+}
+
+.theme-day .archive-switcher-item:hover:not(:disabled) {
+  background: #efe6b5;
+  border-color: #d9b500;
+}
+
+.theme-day .archive-switcher-item.is-current {
+  background: #f5efd1;
+  border-color: #d9b500;
+}
+
+.theme-day .archive-switcher-uid {
+  color: #1f1f1f;
+}
+
+.theme-day .archive-current-badge {
+  color: #8a7400;
+}
+
+.theme-day .archive-srv-tag--official {
+  border-color: #c5a300;
+  color: #8a7400;
+}
+
+.theme-day .archive-srv-tag--bilibili {
+  border-color: #1a8fc0;
+  color: #0e729c;
 }

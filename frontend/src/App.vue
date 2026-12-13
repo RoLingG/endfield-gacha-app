@@ -16,12 +16,14 @@ import EfDialog from '@/components/common/EfDialog.vue';
 import EfSnackbar from '@/components/common/EfSnackbar.vue';
 import AuthCard from '@/components/endfield/AuthCard.vue';
 import ExportCardModal from '@/components/endfield/ExportCardModal.vue';
+import ArchiveSwitcherModal from '@/components/endfield/ArchiveSwitcherModal.vue';
 import EndFieldView from '@/views/EndFieldView.vue';
 
 const appStore = useAppStore();
 const metaStore = useMetadataStore();
 const efStore = useEndFieldStore();
 
+const authCardRef = ref<InstanceType<typeof AuthCard> | null>(null);
 const endfieldViewRef = ref<InstanceType<typeof EndFieldView> | null>(null);
 let offFetchProgress: (() => void) | null = null;
 let updateTimer: number | null = null;
@@ -29,6 +31,9 @@ let updateTimer: number | null = null;
 useKeyboard({
   onReload: () => {
     wailsApi.offEvent('fetch-progress');
+    appStore.closeDialog(false);
+    appStore.closeExportCard();
+    appStore.closeArchiveSwitcher();
     appStore.isFetching = false;
     void wailsApi.reloadFrontend();
   },
@@ -52,9 +57,19 @@ useKeyboard({
       appStore.closeExportCard();
       return;
     }
+    if (appStore.archiveSwitcherOpen) {
+      appStore.closeArchiveSwitcher();
+      return;
+    }
+    if (!appStore.appLoaded) {
+      authCardRef.value?.goBack();
+      return;
+    }
     endfieldViewRef.value?.closePoolMenu();
   },
   isAppLoaded: () => appStore.appLoaded,
+  isModalOpen: () =>
+    Boolean(appStore.activeDialog || appStore.exportCardOpen || appStore.archiveSwitcherOpen),
 });
 
 onMounted(() => {
@@ -85,12 +100,13 @@ onBeforeUnmount(() => {
 <template>
   <TitleBar />
 
-  <AuthCard v-if="!appStore.appLoaded" />
+  <AuthCard v-if="!appStore.appLoaded" ref="authCardRef" />
   <EndFieldView v-else ref="endfieldViewRef" />
 
   <LoadingOverlay />
   <StatusFooter />
   <ExportCardModal />
+  <ArchiveSwitcherModal />
   <EfDialog />
   <EfSnackbar />
 </template>

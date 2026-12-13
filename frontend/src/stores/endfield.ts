@@ -49,6 +49,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
   const currentTab = ref<EndFieldTab>('char');
   const pendingTab = ref<EndFieldTab | null>(null);
   const tabDirection = ref<'forward' | 'backward'>('forward');
+  const tabTransitionMode = ref<'slide' | 'fade'>('slide');
   const lastDataType = ref<EndFieldDataType>('char');
   const isAllPoolsMode = ref(false);
   const comingFromStats = ref(false);
@@ -114,9 +115,8 @@ export const useEndFieldStore = defineStore('endfield', () => {
   });
 
   const shouldShowPoolSelector = computed<boolean>(() => {
-    if (currentTab.value === 'all') return false;
-    if (currentTab.value === 'stats' && isAllPoolsMode.value) return false;
-    return true;
+    if (currentTab.value === 'all' || pendingTab.value === 'all') return false;
+    return !(currentTab.value === 'stats' && isAllPoolsMode.value);
   });
 
   const hasActiveData = computed<boolean>(() => {
@@ -158,8 +158,8 @@ export const useEndFieldStore = defineStore('endfield', () => {
   }
 
   /**
-   * 发起页签切换并计算滑动方向。
-   * 默认写入 `pendingTab` 交由视图层先播离场过渡，再于 `@after-leave` 调用 `commitPendingTab` 提交；
+   * 发起页签切换并计算滑动方向与过渡模式。
+   * 顶部高度不变的同级切换沿用水平滑动，涉及顶部收放时改用纯淡入淡出避免斜向位移感；
    * `immediate` 为 true 时跳过过渡直接生效。
    */
   function switchTab(nextTab: EndFieldTab, immediate = false): void {
@@ -169,6 +169,10 @@ export const useEndFieldStore = defineStore('endfield', () => {
     const prevIdx = TAB_ORDER.indexOf(activeTarget);
     const nextIdx = TAB_ORDER.indexOf(nextTab);
     tabDirection.value = nextIdx >= prevIdx ? 'forward' : 'backward';
+
+    const prevIsSingle = activeTarget === 'char' || activeTarget === 'weapon';
+    const nextIsSingle = nextTab === 'char' || nextTab === 'weapon';
+    tabTransitionMode.value = prevIsSingle === nextIsSingle ? 'slide' : 'fade';
 
     if (immediate) {
       pendingTab.value = null;
@@ -289,6 +293,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     currentTab.value = 'char';
     pendingTab.value = null;
     tabDirection.value = 'forward';
+    tabTransitionMode.value = 'slide';
     lastDataType.value = 'char';
     isAllPoolsMode.value = false;
     resetFilters();
@@ -296,6 +301,34 @@ export const useEndFieldStore = defineStore('endfield', () => {
     appStore.updateLoadingText(t('login.status.dataReceived'));
     appStore.isFetching = false;
     await appStore.finishLoadingToApp();
+  }
+
+  /** 在主视图内原地切换本地存档，仅重载数据与视图状态，不触发全屏加载幕布 */
+  async function switchLocalArchive(serverName: string, uid: string): Promise<void> {
+    const dataStruct = await wailsApi.loadLocalGachaHistory(uid, serverName);
+    await loadPoolConfig();
+
+    const charGrouped = dataStruct?.char || {};
+    const weaponGrouped = dataStruct?.weapon || {};
+    const defaultType: EndFieldDataType =
+      Object.keys(charGrouped).length === 0 && Object.keys(weaponGrouped).length > 0
+        ? 'weapon'
+        : 'char';
+
+    currentUid.value = uid;
+    currentServerType.value = serverName;
+    charData.value = charGrouped;
+    weaponData.value = weaponGrouped;
+    tempExportData.value = null;
+    selectedPoolByType.value = { char: null, weapon: null };
+    currentTab.value = defaultType;
+    pendingTab.value = null;
+    tabDirection.value = 'forward';
+    tabTransitionMode.value = 'slide';
+    lastDataType.value = defaultType;
+    isAllPoolsMode.value = false;
+    comingFromStats.value = false;
+    resetFilters();
   }
 
   /** 解析外部导入的临时 JSON（兼容纯数组或 `{ list }` 结构）并以单维度预览模式进入主界面 */
@@ -322,6 +355,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     currentTab.value = dataType;
     pendingTab.value = null;
     tabDirection.value = 'forward';
+    tabTransitionMode.value = 'slide';
     lastDataType.value = dataType;
     isAllPoolsMode.value = false;
     resetFilters();
@@ -349,6 +383,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     currentTab.value = 'char';
     pendingTab.value = null;
     tabDirection.value = 'forward';
+    tabTransitionMode.value = 'slide';
     lastDataType.value = 'char';
     isAllPoolsMode.value = false;
     comingFromStats.value = false;
@@ -381,6 +416,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     pendingTab,
     visualTab,
     tabDirection,
+    tabTransitionMode,
     lastDataType,
     isAllPoolsMode,
     comingFromStats,
@@ -407,6 +443,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     loadPoolConfig,
     updatePoolConfig,
     initFromLocalArchive,
+    switchLocalArchive,
     loadTempImport,
     resetAll,
     getUpNameForPool,
