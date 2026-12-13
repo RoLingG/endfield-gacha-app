@@ -1,0 +1,537 @@
+/* === 数据统计面板 === */
+.stats-panel {
+  width: 90%;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats-cards-row {
+  display: flex;
+  gap: 20px;
+}
+
+.stats-card {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ef-grey);
+  padding: 15px 20px;
+  position: relative;
+  height: 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--ef-grey);
+  transition: 0.3s;
+}
+
+.stats-card:hover::before {
+  background: var(--ef-yellow);
+}
+
+.stats-card .stats-card-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  position: absolute;
+  top: 15px;
+  left: 20px;
+}
+
+.stats-card .stats-card-value {
+  font-family: var(--font-mono);
+  font-size: 25px;
+  color: #fff;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.stats-card .stats-card-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #666;
+  margin-top: 5px;
+  text-align: right;
+  white-space: nowrap;
+  position: absolute;
+  bottom: 10px;
+  right: 15px;
+}
+
+.stats-card__info-anchor {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+
+.stats-charts {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.stats-chart-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ef-grey);
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+}
+
+.stats-chart-box--compact {
+  min-height: 0;
+}
+
+.stats-chart-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ef-yellow);
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ef-grey);
+}
+
+.stats-chart-body {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  min-height: 240px;
+}
+
+.stats-chart-body--block {
+  display: block;
+  width: 100%;
+  min-height: 0;
+}
+
+.stats-chart-empty {
+  color: #666;
+  font-weight: 600;
+  text-align: center;
+  padding: 40px 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* === 规则说明浮层（InfoPopover） === */
+.cc-info-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid #666;
+  border-radius: 50%;
+  color: #888;
+  cursor: help;
+  transition: all 0.2s;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.cc-info-trigger svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.cc-info-trigger:hover {
+  border-color: var(--ef-yellow);
+  color: var(--ef-yellow);
+  box-shadow: 0 0 6px rgba(255, 250, 0, 0.3);
+}
+
+.cc-info-pop-teleported {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  max-width: 320px;
+  padding: 10px 12px;
+  background: #0d0d0d;
+  border: 1px solid var(--ef-yellow);
+  border-radius: 4px;
+  z-index: 9000;
+  font-weight: normal;
+  letter-spacing: normal;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+}
+
+.cc-info-pop__head {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--ef-yellow);
+  margin-bottom: 8px;
+}
+
+.cc-info-pop__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #888;
+  line-height: 1.9;
+}
+
+.cc-info-pop__row b {
+  font-weight: 600;
+  color: #ddd;
+}
+
+.cc-info-pop__sep {
+  height: 1px;
+  background: #333;
+  margin: 7px 0;
+}
+
+.cc-info-pop__desc {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #999;
+  line-height: 1.8;
+}
+
+.cc-info-pop__desc b {
+  font-weight: 600;
+  color: #ddd;
+}
+
+/* === UP 命中战绩表 === */
+.up-hit-record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  table-layout: fixed;
+}
+
+.up-hit-col--name {
+  width: 20%;
+}
+
+.up-hit-col--pool {
+  width: 24%;
+}
+
+.up-hit-col--num {
+  width: 9.5%;
+}
+
+.up-hit-col--num-sm {
+  width: 8.5%;
+}
+
+.up-hit-record-table .col-left {
+  text-align: left;
+}
+
+.up-hit-record-table .col-center {
+  text-align: center;
+}
+
+.up-hit-record-table th {
+  font-weight: 600;
+  color: var(--ef-yellow);
+  padding: 7px 10px;
+  border-bottom: 1px solid #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.up-hit-record-table td {
+  color: #aaa;
+  padding: 7px 10px;
+  border-bottom: 1px solid #282828;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.up-hit-record-table__sort {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+}
+
+.up-hit-record-table__sort:hover {
+  color: #fff;
+  text-shadow: 0 0 5px var(--ef-yellow);
+}
+
+.up-hit-record-table__sort.sorted {
+  color: var(--ef-yellow);
+}
+
+.up-hit-record-table__name {
+  color: #eee;
+  font-weight: 600;
+}
+
+.up-hit-record-table__name-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.up-hit-record-table__pools {
+  color: #777;
+  font-size: 10.5px;
+}
+
+.up-hit-record-table__rate-best {
+  color: #7dd87d;
+  font-weight: 600;
+}
+
+.up-hit-record-table__rate-worst {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.up-hit-record-table__deepest-max {
+  color: #ff5722;
+  font-weight: 600;
+}
+
+/* === 单池出货周期剖面 === */
+.pool-slice .ps-name {
+  color: var(--ef-yellow);
+}
+
+.ps-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.ps-name {
+  color: #ccc;
+  white-space: nowrap;
+}
+
+.ps-meta {
+  font-family: var(--font-mono);
+  color: #666;
+  text-align: right;
+}
+
+.ps-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ps-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+}
+
+.ps-idx {
+  flex: 0 0 auto;
+  width: 30px;
+  color: #555;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: right;
+}
+
+.ps-track {
+  flex: 1 1 auto;
+  position: relative;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 2px;
+}
+
+.ps-fill-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(76, 175, 80, 0.25), rgba(76, 175, 80, 0.55));
+}
+
+.ps-fill-bar.up {
+  background: linear-gradient(90deg, rgba(244, 67, 54, 0.35), rgba(244, 67, 54, 0.75));
+}
+
+.ps-fill-bar.current {
+  background: repeating-linear-gradient(45deg, #2a2a2a 0 5px, #242424 5px 10px);
+  border: 1px dashed #444;
+}
+
+.ps-item {
+  flex: 0 0 auto;
+  width: 150px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ps-item__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ps-item.up {
+  color: #ff8a80;
+  font-weight: 600;
+}
+
+.ps-item.current {
+  color: #555;
+  font-style: italic;
+}
+
+.ps-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.ps-badge--up {
+  color: #ffd7c9;
+  background: rgba(255, 87, 34, 0.3);
+}
+
+.ps-badge--new {
+  color: #ffe0a8;
+  background: rgba(232, 160, 53, 0.25);
+}
+
+.ps-count {
+  flex: 0 0 auto;
+  width: 46px;
+  text-align: right;
+  color: #777;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.ps-count.hi {
+  color: var(--ef-chip-border);
+}
+
+.ps-count.dim {
+  color: #444;
+}
+
+.ps-sum {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #2a2a2a;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #666;
+}
+
+.ps-sum b {
+  font-weight: 600;
+  color: #aaa;
+}
+
+/* === 单池星级占比堆叠条 === */
+.spp-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 10.5px;
+}
+
+.spp-name {
+  flex: 0 0 auto;
+  max-width: 140px;
+  color: #ccc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spp-bar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid #333;
+  border-radius: 3px;
+}
+
+.spp-seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.spp-6 {
+  background: #c24b13;
+  color: #fff0e6;
+}
+
+.spp-5 {
+  background: #a88612;
+  color: #fff6d6;
+}
+
+.spp-4 {
+  background: #5b3d96;
+  color: #eee4ff;
+}
+
+.spp-total {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: right;
+  font-family: var(--font-mono);
+  color: #777;
+}

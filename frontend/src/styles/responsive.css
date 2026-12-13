@@ -1,0 +1,108 @@
+/* === 窄桌面窗口适配（最小 1024×768 窗口防挤压） === */
+@media (max-width: 1180px) {
+  .fake-menu {
+    padding: 0 10px;
+  }
+
+  .brand-tag {
+    margin-right: 10px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .fake-menu-item {
+    padding: 4px 5px;
+    font-size: 11px;
+  }
+
+  .win-btn {
+    width: 34px;
+  }
+
+  .info-strip {
+    gap: 12px;
+  }
+
+  .info-card {
+    padding: 12px 14px;
+  }
+
+  .info-label {
+    font-size: 11px;
+    left: 14px;
+    right: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .info-value {
+    font-size: 22px;
+  }
+
+  .info-sub {
+    right: 12px;
+  }
+
+  .info-card .pity-bar {
+    left: 14px;
+    width: 64px;
+  }
+
+  .panel-left {
+    width: 38%;
+    padding: 14px 14px 12px;
+  }
+
+  .panel-right {
+    padding: 14px 18px 16px;
+  }
+
+  .stats-cards-row {
+    gap: 14px;
+  }
+
+  .stats-card {
+    padding: 14px 16px;
+  }
+
+  .stats-card .stats-card-label {
+    left: 16px;
+  }
+
+  .stats-card .stats-card-value {
+    font-size: 22px;
+  }
+
+  .stats-card .stats-card-sub {
+    right: 12px;
+  }
+
+  .up-hit-record-table th,
+  .up-hit-record-table td {
+    padding: 6px;
+  }
+
+  .ps-item {
+    width: 132px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .fake-menu {
+    padding: 0 8px;
+  }
+
+  .brand-tag {
+    margin-right: 8px;
+    font-size: 12px;
+  }
+
+  .fake-menu-item {
+    padding: 4px 3px;
+    font-size: 10px;
+  }
+
+  .win-btn {
+    width: 32px;
+  }
+}
