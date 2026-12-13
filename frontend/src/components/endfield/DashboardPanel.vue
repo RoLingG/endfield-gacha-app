@@ -213,15 +213,15 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      ctx.font = `bold ${Math.round(14 * s)}px Consolas, Monaco, monospace`;
+      ctx.font = `600 ${Math.round(13 * s)}px ${CHART_FONT_FAMILY}`;
       ctx.fillStyle = focusColor || palette.textMuted;
       ctx.fillText(eyebrow, x, y - 20 * s);
 
-      ctx.font = `bold ${Math.round(22 * s)}px Consolas, Monaco, monospace`;
+      ctx.font = `600 ${Math.round(21 * s)}px ${CHART_FONT_FAMILY}`;
       ctx.fillStyle = focusColor || palette.textMain;
       ctx.fillText(mainText, x, y);
 
-      ctx.font = `${Math.round(12 * s)}px Consolas, Monaco, monospace`;
+      ctx.font = `${Math.round(12 * s)}px ${CHART_FONT_FAMILY}`;
       ctx.fillStyle = palette.textMuted;
       ctx.fillText(subText, x, y + 21 * s);
 
@@ -357,7 +357,7 @@ watch(
       <template v-if="hasData">
         <div class="rarity-hud-head">
           <span class="rarity-hud-head__title">{{ t('chart.rarityHeader') }}</span>
-          <span class="rarity-hud-head__tag">{{ isAll ? 'ALL' : 'POOL' }}</span>
+          <span class="rarity-hud-head__tag">{{ isAll ? '全池' : '单池' }}</span>
         </div>
         <div class="panel-left__chart">
           <canvas ref="canvasRef"></canvas>
@@ -417,7 +417,7 @@ watch(
                 </span>
               </template>
               <span v-else class="rare-chip-empty">
-                // NO SIGNAL DETECTED
+                // 暂无 6★ 出货记录
               </span>
             </div>
           </div>
@@ -454,29 +454,29 @@ watch(
             :size="32"
           />
           <div>
-            <div class="rare-chip-pop__head">// 6★ DETAIL</div>
+            <div class="rare-chip-pop__head">// 6★ 出货详情</div>
             <div class="rare-chip-pop__name">{{ hoveredItem.name }}</div>
           </div>
         </div>
         <div class="rare-chip-pop__row">
-          <span>POOL</span>
+          <span>卡池</span>
           <b>{{ hoveredItem.poolName ? formatPoolLabel(hoveredItem.poolName) : '-' }}</b>
         </div>
         <div class="rare-chip-pop__row">
-          <span>PITY</span>
+          <span>水位</span>
           <b>{{ hoveredItem.pityText }}</b>
         </div>
         <div v-if="hoveredItem.inheritedPity" class="rare-chip-pop__row">
-          <span>INHERITED</span>
+          <span>跨池继承</span>
           <b>+{{ hoveredItem.inheritedPity }}</b>
         </div>
         <div class="rare-chip-pop__row">
-          <span>UP</span>
-          <b>{{ isUpItem(hoveredItem) ? 'YES' : '-' }}</b>
+          <span>当期 UP</span>
+          <b>{{ isUpItem(hoveredItem) ? '是' : '-' }}</b>
         </div>
         <div class="rare-chip-pop__row">
-          <span>NEW</span>
-          <b>{{ hoveredItem.isNew ? 'YES' : '-' }}</b>
+          <span>首次获得</span>
+          <b>{{ hoveredItem.isNew ? '是' : '-' }}</b>
         </div>
       </div>
     </Teleport>

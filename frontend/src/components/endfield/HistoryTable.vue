@@ -335,8 +335,8 @@ defineExpose({
                 text-align: center;
                 color: #666;
                 padding: 32px 0;
-                font-weight: bold;
-                font-size: 16px;
+                font-weight: 600;
+                font-size: 14px;
               "
             >
               {{ isAll && !hasAnyData ? t('noData.allPoolsHistory') : t('noData.history') }}
@@ -385,7 +385,9 @@ defineExpose({
                   {{ '★'.repeat(Math.max(0, item.rarity)) }}
                 </td>
                 <td class="history-muted-cell">[ {{ getPoolLabel(item) }} ]</td>
-                <td class="history-muted-cell">{{ item.isFree ? 'YES' : 'NO' }}</td>
+                <td class="history-muted-cell">
+                  {{ item.isFree ? t('history.yes') : t('history.no') }}
+                </td>
               </template>
             </tr>
           </template>
@@ -399,10 +401,10 @@ defineExpose({
           :disabled="!hasAnyData || efStore.currentHistoryPage <= 1"
           @click="changePage(-1)"
         >
-          [ PREV ]
+          {{ t('pagination.prev') }}
         </button>
 
-        <span class="page-indicator" @dblclick="startEditPage">
+        <span class="page-indicator" title="双击可快速跳转页码" @dblclick="startEditPage">
           <template v-if="editingPage">
             <span class="page-jump-wrap">
               <input
@@ -420,7 +422,7 @@ defineExpose({
           </template>
           <template v-else>
             {{ t('pagination.page') }} {{ hasAnyData ? efStore.currentHistoryPage : 0 }} /
-            {{ hasAnyData ? totalPages : 0 }}
+            {{ hasAnyData ? totalPages : 0 }} {{ t('pagination.pageUnit') }}
           </template>
         </span>
 
@@ -430,7 +432,7 @@ defineExpose({
           :disabled="!hasAnyData || efStore.currentHistoryPage >= totalPages"
           @click="changePage(1)"
         >
-          [ NEXT ]
+          {{ t('pagination.next') }}
         </button>
       </div>
     </div>

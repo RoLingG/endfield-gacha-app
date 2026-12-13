@@ -28,7 +28,7 @@ const serverLabel = computed(() => {
 
 const uidLabel = computed(() => {
   if (!appStore.appLoaded || !efStore.currentUid) return '';
-  return formatUidDisplay(efStore.currentUid, 'masked');
+  return formatUidDisplay(efStore.currentUid, 'masked').replace(/^UID\s+/, '');
 });
 
 const metaLabel = computed(() => {

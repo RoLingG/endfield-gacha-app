@@ -128,22 +128,42 @@ async function handleToggleMax(): Promise<void> {
 
 <template>
   <header class="fake-menu">
-    <div class="brand-tag">ENDFIELD // GACHA LOG</div>
+    <div class="brand-tag" title="终末地寻访记录终端">ENDFIELD // GACHA LOG</div>
     <GameSwitcher :visible="false" />
-    <span class="fake-menu-item" @click="handleReload">{{ t('menu.reload') }}</span>
-    <span class="fake-menu-item" @click="handleOpenFolder">{{ t('menu.dataFolder') }}</span>
-    <span v-if="canOperateData" class="fake-menu-item" @click="handleOpenArchives">
+    <span class="fake-menu-item" :title="t('menu.reloadTip')" @click="handleReload">
+      {{ t('menu.reload') }}
+    </span>
+    <span class="fake-menu-item" :title="t('menu.dataFolderTip')" @click="handleOpenFolder">
+      {{ t('menu.dataFolder') }}
+    </span>
+    <span
+      v-if="canOperateData"
+      class="fake-menu-item"
+      :title="t('menu.archivesTip')"
+      @click="handleOpenArchives"
+    >
       {{ t('menu.archives') }}
     </span>
-    <span v-if="canOperateData" class="fake-menu-item" @click="handleExport">
+    <span
+      v-if="canOperateData"
+      class="fake-menu-item"
+      :title="t('menu.exportDataTip')"
+      @click="handleExport"
+    >
       {{ t('menu.exportData') }}
     </span>
-    <span v-if="canOperateData" class="fake-menu-item" @click="handleExportCard">
+    <span
+      v-if="canOperateData"
+      class="fake-menu-item"
+      :title="t('menu.exportCardTip')"
+      @click="handleExportCard"
+    >
       {{ t('menu.exportCard') }}
     </span>
     <span
       v-if="appStore.isFetching"
       class="fake-menu-item"
+      :title="t('menu.cancelFetchTip')"
       @click="handleCancelFetch"
     >
       {{ t('menu.cancelFetch') }}
@@ -151,22 +171,38 @@ async function handleToggleMax(): Promise<void> {
     <span
       class="fake-menu-item"
       :class="{ 'fake-menu-item--busy': metaStore.isSyncing }"
+      :title="t('menu.syncMetaTip')"
       @click="handleSyncMeta"
     >
       {{ syncMetaText }}
     </span>
-    <span class="fake-menu-item theme-toggle" @click="appStore.toggleTheme()">
+    <span
+      class="fake-menu-item theme-toggle"
+      :title="t('menu.modeTip')"
+      @click="appStore.toggleTheme()"
+    >
       {{ themeBtnText }}
     </span>
-    <span class="fake-menu-item" @click="appStore.checkAppUpdate(false)">
+    <span
+      class="fake-menu-item"
+      :title="t('menu.checkUpdateTip')"
+      @click="appStore.checkAppUpdate(false)"
+    >
       {{ t('menu.checkUpdate') }}
     </span>
     <div class="window-controls">
-      <button class="win-btn" type="button" @click="wailsApi.windowMin()">_</button>
-      <button class="win-btn" type="button" @click="handleToggleMax">
+      <button class="win-btn" type="button" title="最小化" @click="wailsApi.windowMin()">_</button>
+      <button
+        class="win-btn"
+        type="button"
+        :title="appStore.isMaximized ? '还原窗口' : '最大化'"
+        @click="handleToggleMax"
+      >
         {{ appStore.isMaximized ? '❐' : '□' }}
       </button>
-      <button class="win-btn close" type="button" @click="wailsApi.windowClose()">×</button>
+      <button class="win-btn close" type="button" title="关闭" @click="wailsApi.windowClose()">
+        ×
+      </button>
     </div>
   </header>
 </template>

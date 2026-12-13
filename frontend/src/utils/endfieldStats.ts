@@ -449,12 +449,12 @@ export function calculatePityBoost(
     const tenPullProb = calcCumulatedProb(currentPity, 10);
     return {
       pityColor: '#ff5722',
-      pitySubText: `1x: ${singlePullProb.toFixed(1)}% // 10x: ${tenPullProb.toFixed(1)}%`,
+      pitySubText: `单抽 ${singlePullProb.toFixed(1)}% // 十连 ${tenPullProb.toFixed(1)}%`,
     };
   }
   return {
     pityColor: 'var(--ef-yellow)',
-    pitySubText: 'SINCE LAST 6★',
+    pitySubText: '距上次 6★',
   };
 }
 
