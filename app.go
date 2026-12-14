@@ -93,7 +93,7 @@ func (a *App) WindowMinSize() {
 	wailsRuntime.WindowMinimise(a.ctx)
 }
 
-// WindowToggleMaxSize 切换窗口最大化状态，并返回切换前的最大化状态。
+// WindowToggleMaxSize 切换窗口最大化状态，并返回切换后的最大化状态。
 func (a *App) WindowToggleMaxSize() bool {
 	isMax := wailsRuntime.WindowIsMaximised(a.ctx)
 	if isMax {
@@ -101,7 +101,7 @@ func (a *App) WindowToggleMaxSize() bool {
 	} else {
 		wailsRuntime.WindowMaximise(a.ctx)
 	}
-	return isMax
+	return !isMax
 }
 
 // WindowClose 隐藏主窗口至系统托盘，不退出应用进程。

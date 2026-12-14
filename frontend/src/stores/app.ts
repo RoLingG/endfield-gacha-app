@@ -71,7 +71,7 @@ export const useAppStore = defineStore('app', () => {
   const isFetching = ref(false);
   const loadingPhase = ref<LoadingPhase>('hidden');
   const loadingMainText = ref('SYSTEM SYNCHRONIZING...');
-  const loadingSubText = ref('ACCESSING HG_WEBVIEW_LOG // SECURE');
+  const loadingSubText = ref('ENDFIELD TERMINAL // STANDBY');
 
   // 主视图挂载标记（false 显示认证页，true 显示主分析视图）
   const appLoaded = ref(false);

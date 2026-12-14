@@ -191,7 +191,7 @@ async function handleToggleMax(): Promise<void> {
       {{ t('menu.checkUpdate') }}
     </span>
     <div class="window-controls">
-      <button class="win-btn" type="button" title="最小化" @click="wailsApi.windowMin()">_</button>
+      <button class="win-btn" type="button" title="最小化" @click="wailsApi.windowMin()">–</button>
       <button
         class="win-btn"
         type="button"

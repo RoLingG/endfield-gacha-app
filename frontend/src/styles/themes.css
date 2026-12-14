@@ -623,6 +623,26 @@ body.theme-day,
   color: #999;
 }
 
+.theme-day .history-filter-count {
+  color: #777;
+}
+
+.theme-day .history-filter-count--filtered {
+  color: #8a7400;
+}
+
+.theme-day .history-reset-btn {
+  background: #fff;
+  border-color: #cfcfc7;
+  color: #555;
+}
+
+.theme-day .history-reset-btn:hover {
+  border-color: #d9b500;
+  color: #8a7400;
+  background: #efe6b5;
+}
+
 .theme-day .page-indicator {
   color: #1f1f1f;
 }

@@ -117,6 +117,27 @@ const pageItems = computed(() => {
 
 const hasAnyData = computed(() => efStore.hasActiveData);
 
+const hasActiveFilter = computed(() =>
+  Boolean(
+    localSearch.value.trim() ||
+      efStore.filterSearchText ||
+      efStore.filterRarity > 0 ||
+      efStore.filterIsFree !== -1,
+  ),
+);
+
+function resetFilters(): void {
+  if (searchTimer !== null) {
+    window.clearTimeout(searchTimer);
+    searchTimer = null;
+  }
+  localSearch.value = '';
+  efStore.filterSearchText = '';
+  efStore.filterRarity = 0;
+  efStore.filterIsFree = -1;
+  efStore.currentHistoryPage = 1;
+}
+
 function clearSlideState(): void {
   if (animTimer !== null) {
     window.clearTimeout(animTimer);
@@ -297,6 +318,13 @@ defineExpose({
     <div class="section-title">
       <span>{{ t('history.title') }}</span>
       <div class="history-filter-bar">
+        <span
+          v-if="hasAnyData"
+          class="history-filter-count"
+          :class="{ 'history-filter-count--filtered': hasActiveFilter }"
+        >
+          {{ t('history.matchCount', { matched: filteredItems.length, total: items.length }) }}
+        </span>
         <input
           v-model="localSearch"
           type="text"
@@ -313,6 +341,15 @@ defineExpose({
           <option value="0">{{ t('history.paid') }}</option>
           <option value="1">{{ t('history.free') }}</option>
         </select>
+        <button
+          v-if="hasActiveFilter"
+          type="button"
+          class="history-reset-btn"
+          :title="t('history.resetFilterTip')"
+          @click="resetFilters"
+        >
+          {{ t('history.resetFilter') }}
+        </button>
       </div>
     </div>
 

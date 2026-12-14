@@ -39,7 +39,7 @@ func main() {
 	app := NewApp(metaMgr)
 
 	err := wails.Run(&options.App{
-		Title:     "明日方舟终末地抽卡记录",
+		Title:     "明日方舟终末地寻访记录",
 		Width:     1440,
 		Height:    900,
 		MinWidth:  1024,
@@ -49,7 +49,7 @@ func main() {
 			Assets:  assets,
 			Handler: metaMgr.NewHTTPHandler(),
 		},
-		BackgroundColour: &options.RGBA{R: 27, G: 38, B: 54, A: 1},
+		BackgroundColour: &options.RGBA{R: 20, G: 20, B: 20, A: 1},
 		OnStartup:        app.startup,
 		Bind: []interface{}{
 			app,

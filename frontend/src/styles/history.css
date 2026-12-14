@@ -153,9 +153,42 @@
 /* === 历史记录筛选栏 === */
 .history-filter-bar {
   display: flex;
+  align-items: center;
   gap: 6px;
   font-family: var(--font-sans);
   font-weight: 400;
+}
+
+.history-filter-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #888;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.history-filter-count--filtered {
+  color: var(--ef-yellow);
+}
+
+.history-reset-btn {
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: #bbb;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ef-grey);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+}
+
+.history-reset-btn:hover {
+  border-color: var(--ef-yellow);
+  color: var(--ef-yellow);
+  background: rgba(255, 250, 0, 0.08);
 }
 
 .history-filter-bar input[type='text'] {
