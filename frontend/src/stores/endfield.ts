@@ -13,6 +13,7 @@ import {
   FALLBACK_POOL_ORDER,
   SNACKBAR_AUTO_CLOSE,
   HISTORY_PAGE_SIZE,
+  LAST_ARCHIVE_STORAGE_KEY,
 } from '@/utils/constants';
 import {
   getOrderedPoolKeys,
@@ -26,6 +27,51 @@ import { useMetadataStore } from './metadata';
 import { t } from '@/i18n';
 
 const TAB_ORDER: readonly EndFieldTab[] = ['char', 'weapon', 'all', 'stats'];
+
+/** 上次打开的本地存档指针（仅存 UID 与区服标识，绝不记录任何登录凭据） */
+export interface LastArchiveRef {
+  uid: string;
+  serverType: string;
+}
+
+/** 读取上次成功打开的本地存档指针，存储异常或格式不合法时返回 `null` */
+export function readLastArchive(): LastArchiveRef | null {
+  try {
+    const raw = localStorage.getItem(LAST_ARCHIVE_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<LastArchiveRef> | null;
+    const uid = typeof parsed?.uid === 'string' ? parsed.uid.trim() : '';
+    const serverType = typeof parsed?.serverType === 'string' ? parsed.serverType.trim() : '';
+    if (!uid || !serverType) return null;
+    return { uid, serverType };
+  } catch {
+    return null;
+  }
+}
+
+/** 记录最近成功加载的本地存档指针，供下次启动或重载后一键继续 */
+export function saveLastArchive(uid: string, serverType: string): void {
+  const cleanUid = uid.trim();
+  const cleanServer = serverType.trim();
+  if (!cleanUid || !cleanServer) return;
+  try {
+    localStorage.setItem(
+      LAST_ARCHIVE_STORAGE_KEY,
+      JSON.stringify({ uid: cleanUid, serverType: cleanServer }),
+    );
+  } catch {
+    // WebView 隐私/受限存储环境下静默跳过，不影响正常使用
+  }
+}
+
+/** 清除已失效的上次存档记录（如对应本地目录已被删除） */
+export function clearLastArchive(): void {
+  try {
+    localStorage.removeItem(LAST_ARCHIVE_STORAGE_KEY);
+  } catch {
+    // 静默忽略
+  }
+}
 
 /** 终末地核心业务 Store：管理抽卡数据、卡池配置、页签切换动画协同与历史筛选状态 */
 export const useEndFieldStore = defineStore('endfield', () => {
@@ -64,6 +110,8 @@ export const useEndFieldStore = defineStore('endfield', () => {
   const filterSearchText = ref('');
   const filterRarity = ref(0);
   const filterIsFree = ref(-1);
+  // 跨面板联动触发计数：点击 6★ 标签时递增，通知历史列表平滑滚入视口
+  const historyScrollToken = ref(0);
 
   // ---- 派生视图状态 ----
   const visualTab = computed<EndFieldTab>(() => pendingTab.value ?? currentTab.value);
@@ -142,6 +190,25 @@ export const useEndFieldStore = defineStore('endfield', () => {
     filterRarity.value = 0;
     filterIsFree.value = -1;
     currentHistoryPage.value = 1;
+  }
+
+  /** 点击 6★ 标签联动筛选历史列表；再次点击同一项则自动取消筛选 */
+  function toggleHistoryItemFilter(name: string, rarity = 6): void {
+    const clean = name.trim();
+    if (!clean) return;
+    if (
+      filterSearchText.value === clean &&
+      filterRarity.value === rarity &&
+      filterIsFree.value === -1
+    ) {
+      resetFilters();
+      return;
+    }
+    filterSearchText.value = clean;
+    filterRarity.value = rarity;
+    filterIsFree.value = -1;
+    currentHistoryPage.value = 1;
+    historyScrollToken.value++;
   }
 
   function applyTabCommit(nextTab: EndFieldTab): void {
@@ -297,6 +364,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     lastDataType.value = 'char';
     isAllPoolsMode.value = false;
     resetFilters();
+    saveLastArchive(uid, serverName);
 
     appStore.updateLoadingText(t('login.status.dataReceived'));
     appStore.isFetching = false;
@@ -329,6 +397,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     isAllPoolsMode.value = false;
     comingFromStats.value = false;
     resetFilters();
+    saveLastArchive(uid, serverName);
   }
 
   /** 解析外部导入的临时 JSON（兼容纯数组或 `{ list }` 结构）并以单维度预览模式进入主界面 */
@@ -426,6 +495,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     filterSearchText,
     filterRarity,
     filterIsFree,
+    historyScrollToken,
     activeDataType,
     activeDataMap,
     activePoolOrder,
@@ -438,6 +508,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     hasActiveData,
     setCurrentPool,
     resetFilters,
+    toggleHistoryItemFilter,
     switchTab,
     commitPendingTab,
     loadPoolConfig,

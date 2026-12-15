@@ -39,6 +39,7 @@ export const UPDATE_CHECK_DELAY = 3000;     // 启动后延迟检测新版本（
 export const UPDATE_SNACKBAR_DELAY = 15000; // 更新提示停留时长（ms）
 export const HISTORY_PAGE_SIZE = 10;
 export const THEME_STORAGE_KEY = 'ef-theme';
+export const LAST_ARCHIVE_STORAGE_KEY = 'ef-last-archive';
 export const APP_VERSION_DISPLAY = __APP_VERSION__; // 取自 wails.json 的 info.productVersion
 
 /** 兜底角色卡池 UP 映射表（后端配置加载失败时使用） */

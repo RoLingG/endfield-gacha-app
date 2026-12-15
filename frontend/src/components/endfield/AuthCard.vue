@@ -2,9 +2,15 @@
 import { ref, computed, onMounted, nextTick } from 'vue';
 import type { LocalArchive, PlayerBindingInfo } from '@/types/endfield';
 import { useAppStore } from '@/stores/app';
-import { useEndFieldStore } from '@/stores/endfield';
+import {
+  useEndFieldStore,
+  readLastArchive,
+  clearLastArchive,
+  type LastArchiveRef,
+} from '@/stores/endfield';
 import { useMetadataStore } from '@/stores/metadata';
 import { wailsApi } from '@/services/wails';
+import { formatUidDisplay } from '@/utils/cardRenderer';
 import { t } from '@/i18n';
 import { APP_VERSION_DISPLAY, SNACKBAR_AUTO_CLOSE } from '@/utils/constants';
 import logoUrl from '@/assets/images/logo.jpg';
@@ -27,9 +33,13 @@ const manualBusy = ref(false);
 const localBusy = ref(false);
 // 异步认证竞态守卫：用户返回或切换操作时递增，丢弃已过期的回调结果
 let authActionSeq = 0;
+let probeSeq = 0;
 
 const players = ref<PlayerBindingInfo[]>([]);
 const archives = ref<LocalArchive[]>([]);
+// 经本地目录核验有效的上次存档指针与当前可用存档总数，驱动 02 槽位弹性分舱形态
+const resumeArchive = ref<LastArchiveRef | null>(null);
+const localArchiveCount = ref(0);
 
 const deckHeaderText = computed(() => {
   switch (step.value) {
@@ -51,10 +61,78 @@ const metaBadgeText = computed(() => {
   return st.packageVersion ? `META: ${src} (${st.packageVersion})` : `META: ${src}`;
 });
 
+const isResumeOfficial = computed(() => {
+  const raw = (resumeArchive.value?.serverType || '').toLowerCase();
+  return raw === 'official' || raw === '官服';
+});
+
+const resumeServerText = computed(() => {
+  if (!resumeArchive.value) return '';
+  if (isResumeOfficial.value) return t('login.serverOfficialShort');
+  const raw = resumeArchive.value.serverType.toLowerCase();
+  if (raw === 'bilibili' || raw === 'b服') return t('login.serverBilibiliShort');
+  return resumeArchive.value.serverType.toUpperCase();
+});
+
+const maskedResumeUid = computed(() => {
+  if (!resumeArchive.value) return '';
+  return formatUidDisplay(resumeArchive.value.uid, 'masked').replace(/^UID\s+/, '');
+});
+
+const formattedArchiveCount = computed(() =>
+  String(localArchiveCount.value).padStart(2, '0'),
+);
+
+const showElasticResumeBay = computed(
+  () => Boolean(resumeArchive.value) && localArchiveCount.value >= 2,
+);
+
+/** 静默扫描本地存档并核验上次存档指针是否仍有效，已失效时自动清理缓存 */
+async function probeResumeState(): Promise<void> {
+  const seq = ++probeSeq;
+  const saved = readLastArchive();
+  if (!saved) {
+    resumeArchive.value = null;
+    localArchiveCount.value = 0;
+    return;
+  }
+  try {
+    const list = await wailsApi.checkLocalFiles();
+    if (seq !== probeSeq) return;
+    const safeList = Array.isArray(list) ? list : [];
+    const totalSlots = safeList.reduce((sum, arc) => sum + (arc.servers?.length || 0), 0);
+    localArchiveCount.value = totalSlots;
+
+    const targetServerLower = saved.serverType.toLowerCase();
+    let matchedServer: string | null = null;
+    for (const arc of safeList) {
+      if (arc.uid !== saved.uid) continue;
+      const found = (arc.servers || []).find((s) => s.toLowerCase() === targetServerLower);
+      if (found) {
+        matchedServer = found;
+        break;
+      }
+    }
+
+    if (matchedServer) {
+      resumeArchive.value = { uid: saved.uid, serverType: matchedServer };
+    } else {
+      clearLastArchive();
+      resumeArchive.value = null;
+    }
+  } catch {
+    if (seq === probeSeq) {
+      resumeArchive.value = null;
+      localArchiveCount.value = 0;
+    }
+  }
+}
+
 onMounted(() => {
   window.setTimeout(() => {
     mounted.value = true;
   }, 80);
+  void probeResumeState();
 });
 
 function resetToDefault(): void {
@@ -68,6 +146,7 @@ function resetToDefault(): void {
   players.value = [];
   archives.value = [];
   efStore.cachedHgToken = '';
+  void probeResumeState();
 }
 
 /** 处于认证子步骤且未进入全屏加载时返回默认接入页 */
@@ -177,6 +256,37 @@ async function doTokenSync(player: PlayerBindingInfo): Promise<void> {
   }
 }
 
+/** 一键直接加载上次打开的本地存档 */
+async function handleQuickResume(): Promise<void> {
+  if (localBusy.value || !resumeArchive.value) return;
+  const { uid, serverType } = resumeArchive.value;
+  await handleSelectArchive(uid, serverType);
+}
+
+/** 打开全部本地存档选择与管理列表（供弹性分舱右翼触发） */
+async function handleOpenArchiveList(): Promise<void> {
+  if (localBusy.value) return;
+  localBusy.value = true;
+  errorText.value = '';
+  try {
+    const list = await wailsApi.checkLocalFiles();
+    if (!list || list.length === 0) {
+      clearLastArchive();
+      resumeArchive.value = null;
+      localArchiveCount.value = 0;
+      throw t('login.error.noArchives');
+    }
+    archives.value = list;
+    step.value = 'archives';
+  } catch (err) {
+    console.error(err);
+    errorText.value = 'ERR: ' + String(err);
+    step.value = 'default';
+  } finally {
+    localBusy.value = false;
+  }
+}
+
 async function handleLoadLocal(): Promise<void> {
   if (localBusy.value) return;
   localBusy.value = true;
@@ -220,6 +330,7 @@ async function handleSelectArchive(uid: string, serverName: string): Promise<voi
     appStore.hideLoadingImmediate();
     errorText.value = 'LOAD ERR: ' + String(err);
     step.value = 'default';
+    void probeResumeState();
   }
 }
 
@@ -246,7 +357,21 @@ async function handleDeleteArchive(e: MouseEvent, arc: LocalArchive): Promise<vo
       message: t('snackbar.archiveDeleted'),
       type: 'success',
     });
-    await handleLoadLocal();
+    if (resumeArchive.value && resumeArchive.value.uid === arc.uid) {
+      clearLastArchive();
+      resumeArchive.value = null;
+    }
+    const remaining = await wailsApi.checkLocalFiles();
+    const safeList = Array.isArray(remaining) ? remaining : [];
+    localArchiveCount.value = safeList.reduce((sum, item) => sum + (item.servers?.length || 0), 0);
+    if (safeList.length === 0) {
+      clearLastArchive();
+      resumeArchive.value = null;
+      archives.value = [];
+      step.value = 'default';
+    } else {
+      archives.value = safeList;
+    }
   } catch (err) {
     console.error(err);
     appStore.showSnackbar({
@@ -516,11 +641,64 @@ defineExpose({ goBack });
                 <span class="auth-mode-card__arrow" aria-hidden="true">→</span>
               </button>
 
+              <!-- 02 槽位：多存档且有上次记录时启用弹性机械分舱，单存档/首次自动退化为整卡 -->
+              <div v-if="showElasticResumeBay" class="auth-elastic-bay">
+                <button
+                  type="button"
+                  class="auth-elastic-bay__main"
+                  :disabled="localBusy"
+                  @click="handleQuickResume"
+                >
+                  <span class="auth-mode-card__index">02</span>
+                  <span class="auth-mode-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" />
+                      <path d="M8 13h8" />
+                    </svg>
+                  </span>
+                  <span class="auth-mode-card__text">
+                    <span class="auth-mode-card__title">{{ t('login.localResume') }}</span>
+                    <span class="auth-resume-meta">
+                      <span
+                        class="auth-resume-dot"
+                        :class="{ 'auth-resume-dot--bili': !isResumeOfficial }"
+                        aria-hidden="true"
+                      ></span>
+                      <span>{{ maskedResumeUid }} · {{ resumeServerText }}</span>
+                    </span>
+                  </span>
+                  <span class="auth-mode-card__arrow" aria-hidden="true">→</span>
+                </button>
+
+                <button
+                  type="button"
+                  class="auth-elastic-bay__wing"
+                  :disabled="localBusy"
+                  :title="t('login.allArchivesTip')"
+                  :aria-label="t('login.allArchivesTip')"
+                  @click="handleOpenArchiveList"
+                >
+                  <span class="auth-elastic-bay__wing-compact" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M4 7h16M4 12h16M4 17h10" />
+                    </svg>
+                    <span class="auth-elastic-bay__wing-count">{{ formattedArchiveCount }}</span>
+                  </span>
+                  <span class="auth-elastic-bay__wing-reveal">
+                    <span class="auth-elastic-bay__wing-title">{{ t('login.allArchivesTitle') }}</span>
+                    <span class="auth-elastic-bay__wing-sub">
+                      {{ t('login.allArchivesSub', { count: localArchiveCount }) }}
+                    </span>
+                  </span>
+                </button>
+              </div>
+
               <button
+                v-else
                 type="button"
                 class="auth-mode-card auth-mode-card--secondary"
                 :disabled="localBusy"
-                @click="handleLoadLocal"
+                @click="resumeArchive ? handleQuickResume() : handleLoadLocal()"
               >
                 <span class="auth-mode-card__index">02</span>
                 <span class="auth-mode-card__icon" aria-hidden="true">
@@ -531,9 +709,24 @@ defineExpose({ goBack });
                 </span>
                 <span class="auth-mode-card__text">
                   <span class="auth-mode-card__title">
-                    {{ localBusy ? t('login.status.scanning') : t('login.localInit') }}
+                    {{
+                      localBusy
+                        ? t('login.status.scanning')
+                        : resumeArchive
+                          ? t('login.localResume')
+                          : t('login.localInit')
+                    }}
                   </span>
-                  <span class="auth-mode-card__hint">{{ t('login.localInitHint') }}</span>
+                  <span class="auth-mode-card__hint">
+                    {{
+                      resumeArchive
+                        ? t('login.localResumeHint', {
+                            uid: maskedResumeUid,
+                            server: resumeServerText,
+                          })
+                        : t('login.localInitHint')
+                    }}
+                  </span>
                 </span>
                 <span class="auth-mode-card__arrow" aria-hidden="true">→</span>
               </button>

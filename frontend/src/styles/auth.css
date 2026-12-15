@@ -408,10 +408,11 @@
 
 .auth-mode-card {
   width: 100%;
+  height: 74px;
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 16px 18px;
+  padding: 0 18px;
   text-align: left;
   cursor: pointer;
   position: relative;
@@ -465,11 +466,17 @@
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .auth-mode-card__hint {
   font-size: 12px;
   opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .auth-mode-card__arrow {
@@ -516,6 +523,256 @@
 .auth-mode-card--secondary:hover:not(:disabled) {
   background: rgba(255, 250, 0, 0.1);
   box-shadow: 0 6px 20px rgba(255, 250, 0, 0.14);
+}
+
+/* === 02 槽位：弹性机械分舱卡（与标准入口卡等高 74px，零高度增加） === */
+.auth-elastic-bay {
+  width: 100%;
+  height: 74px;
+  display: flex;
+  border: 1px solid var(--ef-yellow);
+  background: rgba(255, 255, 255, 0.025);
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s ease;
+}
+
+.auth-elastic-bay:hover {
+  box-shadow: 0 6px 22px rgba(255, 250, 0, 0.14);
+}
+
+/* 左主舱改用显式外边距替代 flex gap，便于右侧弹仓时将装饰图标与箭头平滑收起至 0px */
+.auth-elastic-bay__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0 14px 0 18px;
+  display: flex;
+  align-items: center;
+  border: none;
+  background: transparent;
+  color: #f0f0f0;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  transition:
+    padding 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-elastic-bay__main:disabled,
+.auth-elastic-bay__wing:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* 悬停主舱时的斜向扫光反馈 */
+.auth-elastic-bay__main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 250, 0, 0.12) 50%, transparent 70%);
+  transform: translateX(-110%);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.auth-elastic-bay__main:hover:not(:disabled)::after {
+  transform: translateX(110%);
+}
+
+.auth-elastic-bay__main:hover:not(:disabled) {
+  background: rgba(255, 250, 0, 0.09);
+}
+
+.auth-elastic-bay__main .auth-mode-card__index,
+.auth-elastic-bay__main .auth-mode-card__icon,
+.auth-elastic-bay__main .auth-mode-card__arrow {
+  color: var(--ef-yellow);
+  opacity: 1;
+}
+
+.auth-elastic-bay__main .auth-mode-card__index {
+  margin-right: 13px;
+  transition: margin-right 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-elastic-bay__main .auth-mode-card__icon {
+  margin-right: 13px;
+  overflow: hidden;
+  transition:
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-right 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease;
+}
+
+.auth-elastic-bay__main .auth-mode-card__arrow {
+  width: 16px;
+  margin-left: 12px;
+  overflow: hidden;
+  text-align: right;
+  transition:
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-left 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-elastic-bay__main:hover:not(:disabled) .auth-mode-card__arrow {
+  transform: translateX(4px);
+}
+
+.auth-resume-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #bdbdbd;
+}
+
+.auth-resume-meta > span:last-child {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-resume-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--ef-yellow);
+  box-shadow: 0 0 6px rgba(255, 250, 0, 0.75);
+}
+
+.auth-resume-dot--bili {
+  background: #23ade5;
+  box-shadow: 0 0 6px rgba(35, 173, 229, 0.75);
+}
+
+/* 右侧机械侧翼：常态 62px 紧凑卡扣，悬停或聚焦时阻尼展开至 144px 露出全部存档入口 */
+.auth-elastic-bay__wing {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 100%;
+  padding: 0 11px;
+  border: none;
+  border-left: 1px solid rgba(255, 250, 0, 0.35);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 250, 0, 0.03),
+    rgba(255, 250, 0, 0.03) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  color: #bbb;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  transition:
+    flex-basis 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.24s ease,
+    border-left-color 0.24s ease,
+    color 0.24s ease;
+}
+
+.auth-elastic-bay__wing:hover:not(:disabled),
+.auth-elastic-bay__wing:focus-visible:not(:disabled) {
+  flex-basis: 144px;
+  width: 144px;
+  border-left-color: var(--ef-yellow);
+  background: rgba(255, 250, 0, 0.14);
+  color: #ffffff;
+  outline: none;
+}
+
+/* 右侧弹仓展开时同步收起左舱装饰图标与箭头，腾出约 170px 纯文字空间避免标题换行或 UID 截断 */
+.auth-elastic-bay:has(.auth-elastic-bay__wing:hover) .auth-elastic-bay__main,
+.auth-elastic-bay:has(.auth-elastic-bay__wing:focus-visible) .auth-elastic-bay__main {
+  opacity: 0.65;
+  padding: 0 10px 0 14px;
+}
+
+.auth-elastic-bay:has(.auth-elastic-bay__wing:hover) .auth-elastic-bay__main .auth-mode-card__index,
+.auth-elastic-bay:has(.auth-elastic-bay__wing:focus-visible) .auth-elastic-bay__main .auth-mode-card__index {
+  margin-right: 8px;
+}
+
+.auth-elastic-bay:has(.auth-elastic-bay__wing:hover) .auth-elastic-bay__main .auth-mode-card__icon,
+.auth-elastic-bay:has(.auth-elastic-bay__wing:focus-visible) .auth-elastic-bay__main .auth-mode-card__icon {
+  width: 0;
+  margin-right: 0;
+  opacity: 0;
+}
+
+.auth-elastic-bay:has(.auth-elastic-bay__wing:hover) .auth-elastic-bay__main .auth-mode-card__arrow,
+.auth-elastic-bay:has(.auth-elastic-bay__wing:focus-visible) .auth-elastic-bay__main .auth-mode-card__arrow {
+  width: 0;
+  margin-left: 0;
+  opacity: 0;
+}
+
+.auth-elastic-bay__wing-compact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  color: var(--ef-yellow);
+}
+
+.auth-elastic-bay__wing-count {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+.auth-elastic-bay__wing-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  max-width: 0;
+  opacity: 0;
+  transform: translateX(8px);
+  overflow: hidden;
+  transition:
+    max-width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease 0.06s,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.04s;
+}
+
+.auth-elastic-bay__wing:hover:not(:disabled) .auth-elastic-bay__wing-reveal,
+.auth-elastic-bay__wing:focus-visible:not(:disabled) .auth-elastic-bay__wing-reveal {
+  max-width: 96px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.auth-elastic-bay__wing-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.auth-elastic-bay__wing-sub {
+  font-size: 10.5px;
+  opacity: 0.78;
 }
 
 .auth-mode-card--dashed {

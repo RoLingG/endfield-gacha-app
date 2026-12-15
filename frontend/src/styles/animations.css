@@ -80,48 +80,55 @@
   }
 }
 
-@keyframes historySlideOutLeft {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
+/* === 历史记录翻页纯 CSS 过渡（配合 Vue <Transition mode="out-in">） === */
+.history-page-next-leave-active,
+.history-page-prev-leave-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.1s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.1s cubic-bezier(0.4, 0, 1, 1);
 }
 
-@keyframes historySlideOutRight {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(30px);
-  }
+.history-page-next-enter-active,
+.history-page-prev-enter-active {
+  will-change: transform, opacity;
+  transition:
+    opacity 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes historySlideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.history-page-next-leave-to {
+  opacity: 0;
+  transform: translateX(-16px);
 }
 
-@keyframes historySlideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.history-page-next-enter-from {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.history-page-prev-leave-to {
+  opacity: 0;
+  transform: translateX(16px);
+}
+
+.history-page-prev-enter-from {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+
+/* 筛选变更、切换卡池或跳页时采用纯淡入淡出，避免产生误导性的左右翻页方向感 */
+.history-page-fade-leave-active {
+  transition: opacity 0.09s ease-out;
+}
+
+.history-page-fade-enter-active {
+  transition: opacity 0.14s ease-out;
+}
+
+.history-page-fade-leave-to,
+.history-page-fade-enter-from {
+  opacity: 0;
 }
 
 @keyframes dialogPanelIn {
@@ -299,7 +306,20 @@
   .banner-swap-backward-enter-active,
   .banner-swap-backward-leave-active,
   .pool-label-swap-enter-active,
-  .pool-label-swap-leave-active {
+  .pool-label-swap-leave-active,
+  .history-page-next-leave-active,
+  .history-page-next-enter-active,
+  .history-page-prev-leave-active,
+  .history-page-prev-enter-active,
+  .history-page-fade-leave-active,
+  .history-page-fade-enter-active,
+  .auth-elastic-bay__wing,
+  .auth-elastic-bay__wing-reveal,
+  .auth-elastic-bay__main,
+  .auth-elastic-bay__main .auth-mode-card__index,
+  .auth-elastic-bay__main .auth-mode-card__icon,
+  .auth-elastic-bay__main .auth-mode-card__arrow,
+  .auth-elastic-bay__main::after {
     transition-duration: 0.01ms !important;
   }
 
@@ -312,7 +332,11 @@
   .banner-swap-backward-enter-from,
   .banner-swap-backward-leave-to,
   .pool-label-swap-enter-from,
-  .pool-label-swap-leave-to {
+  .pool-label-swap-leave-to,
+  .history-page-next-leave-to,
+  .history-page-next-enter-from,
+  .history-page-prev-leave-to,
+  .history-page-prev-enter-from {
     transform: none !important;
   }
 }

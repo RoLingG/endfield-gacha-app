@@ -257,6 +257,61 @@ body.theme-day,
   box-shadow: 0 6px 18px rgba(217, 181, 0, 0.16);
 }
 
+.theme-day .auth-elastic-bay {
+  background: #ffffff;
+  border-color: #d9b500;
+}
+
+.theme-day .auth-elastic-bay:hover {
+  box-shadow: 0 6px 20px rgba(217, 181, 0, 0.18);
+}
+
+.theme-day .auth-elastic-bay__main {
+  color: #1f1f1f;
+}
+
+.theme-day .auth-elastic-bay__main:hover:not(:disabled) {
+  background: #fffbeb;
+}
+
+.theme-day .auth-elastic-bay__main .auth-mode-card__index,
+.theme-day .auth-elastic-bay__main .auth-mode-card__icon,
+.theme-day .auth-elastic-bay__main .auth-mode-card__arrow {
+  color: #9e8200;
+}
+
+.theme-day .auth-resume-meta {
+  color: #555;
+}
+
+.theme-day .auth-resume-dot--bili {
+  background: #0e729c;
+  box-shadow: 0 0 6px rgba(14, 114, 156, 0.55);
+}
+
+.theme-day .auth-elastic-bay__wing {
+  border-left-color: rgba(217, 181, 0, 0.45);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(217, 181, 0, 0.06),
+    rgba(217, 181, 0, 0.06) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  color: #666;
+}
+
+.theme-day .auth-elastic-bay__wing:hover:not(:disabled),
+.theme-day .auth-elastic-bay__wing:focus-visible:not(:disabled) {
+  border-left-color: #c5a300;
+  background: #efe6b5;
+  color: #1f1f1f;
+}
+
+.theme-day .auth-elastic-bay__wing-compact {
+  color: #8a7400;
+}
+
 .theme-day .auth-mode-card--dashed {
   background: #fafaf6;
   color: #444;
@@ -546,7 +601,7 @@ body.theme-day,
   border-bottom-color: #cfcfc7;
 }
 
-/* === 历史记录表格、筛选与分页 === */
+/* === 历史记录列表、筛选与分页 === */
 .theme-day .history-table-container {
   border-color: #cfcfc7;
   background: #f9f9f5;
@@ -556,29 +611,66 @@ body.theme-day,
   border-bottom-color: #cfcfc7;
 }
 
-.theme-day .ef-table th {
+.theme-day .history-grid-head {
   background: #f0efe8;
   color: #666;
   border-bottom-color: #cfcfc7;
 }
 
-.theme-day .ef-table td {
+.theme-day .history-row {
   color: #333;
   border-bottom-color: #e2e2da;
 }
 
-.theme-day .ef-table tr:hover {
+.theme-day .history-page--partial .history-row:last-child {
+  border-bottom-color: #e2e2da;
+}
+
+.theme-day .history-row:hover {
   background: #f6f1d6;
 }
 
-.theme-day .ef-table tr.history-gift-row {
-  background: rgba(217, 181, 0, 0.06);
+.theme-day .history-row--r6 {
+  box-shadow: inset 3px 0 0 #d4421a;
+  background: linear-gradient(90deg, rgba(212, 66, 26, 0.09), rgba(212, 66, 26, 0.015) 48%, transparent);
+}
+
+.theme-day .history-row--r6:hover {
+  background: linear-gradient(90deg, rgba(212, 66, 26, 0.14), #f6f1d6 55%);
+}
+
+.theme-day .history-row--r6 .history-name-cell__text {
+  color: #1f1f1f;
+}
+
+.theme-day .history-row--r5 {
+  box-shadow: inset 3px 0 0 #c59400;
+  background: linear-gradient(90deg, rgba(181, 132, 0, 0.075), transparent 42%);
+}
+
+.theme-day .history-row--r5:hover {
+  background: linear-gradient(90deg, rgba(181, 132, 0, 0.13), #f6f1d6 50%);
+}
+
+.theme-day .history-row--gift {
+  box-shadow: inset 3px 0 0 #d9b500;
+  background: linear-gradient(90deg, rgba(217, 181, 0, 0.1), rgba(217, 181, 0, 0.02) 45%, transparent);
+}
+
+.theme-day .history-row--gift:hover {
+  background: linear-gradient(90deg, rgba(217, 181, 0, 0.16), #f6f1d6 50%);
 }
 
 .theme-day .history-gift-badge {
   color: #6b5a00;
   background: #efe6b5;
   border-color: #d9b500;
+}
+
+.theme-day .history-free-badge {
+  color: #0277bd;
+  background: rgba(2, 119, 189, 0.1);
+  border-color: rgba(2, 119, 189, 0.35);
 }
 
 .theme-day .history-gift-stars {
@@ -595,6 +687,52 @@ body.theme-day,
 
 .theme-day .history-rarity--4 {
   color: #7b3fa0;
+}
+
+.theme-day .history-empty-state__btn {
+  color: #8a7400;
+  background: #f5efd1;
+  border-color: #d9b500;
+}
+
+.theme-day .history-empty-state__btn:hover {
+  background: #d9b500;
+  color: #fff;
+}
+
+.theme-day .history-rarity-seg {
+  border-color: #cfcfc7;
+  background: #fff;
+}
+
+.theme-day .history-rarity-seg__btn {
+  color: #666;
+  border-right-color: #e2e2da;
+}
+
+.theme-day .history-rarity-seg__btn:hover {
+  color: #1f1f1f;
+  background: #f5f5ef;
+}
+
+.theme-day .history-rarity-seg__btn--all.active {
+  color: #6b5a00;
+  background: #efe6b5;
+}
+
+.theme-day .history-rarity-seg__btn--r6.active {
+  color: #d4421a;
+  background: rgba(212, 66, 26, 0.12);
+}
+
+.theme-day .history-rarity-seg__btn--r5.active {
+  color: #9e7300;
+  background: rgba(181, 132, 0, 0.14);
+}
+
+.theme-day .history-rarity-seg__btn--r4.active {
+  color: #7b3fa0;
+  background: rgba(123, 63, 160, 0.12);
 }
 
 .theme-day .pagination-controls {
@@ -616,6 +754,11 @@ body.theme-day,
 .theme-day .history-filter-bar select {
   background: #fff;
   border-color: #cfcfc7;
+  color: #1f1f1f;
+}
+
+.theme-day .history-filter-bar select option {
+  background: #fff;
   color: #1f1f1f;
 }
 
@@ -723,6 +866,10 @@ body.theme-day,
 }
 
 /* === 悬浮详情与规则说明浮层 === */
+.theme-day .rare-chip--linked {
+  box-shadow: 0 0 0 1px #d9b500, 0 0 10px rgba(217, 181, 0, 0.28);
+}
+
 .theme-day .rare-chip-pop-teleported {
   background: #fdfdfa;
   border-color: var(--ef-yellow);
@@ -739,6 +886,11 @@ body.theme-day,
 
 .theme-day .rare-chip-pop__row b {
   color: #333;
+}
+
+.theme-day .rare-chip-pop__hint {
+  border-top-color: #e2e2da;
+  color: #8a7400;
 }
 
 .theme-day .cc-info-trigger {
