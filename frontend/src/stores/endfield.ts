@@ -110,7 +110,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
   const filterSearchText = ref('');
   const filterRarity = ref(0);
   const filterIsFree = ref(-1);
-  // 跨面板联动触发计数：点击 6★ 标签时递增，通知历史列表平滑滚入视口
+  // 每次点击 6★ 标签递增，通知历史列表平滑滚入视口
   const historyScrollToken = ref(0);
 
   // ---- 派生视图状态 ----
@@ -192,7 +192,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     currentHistoryPage.value = 1;
   }
 
-  /** 点击 6★ 标签联动筛选历史列表；再次点击同一项则自动取消筛选 */
+  /** 点击 6★ 标签联动筛选历史列表，再次点击同一项则自动取消筛选 */
   function toggleHistoryItemFilter(name: string, rarity = 6): void {
     const clean = name.trim();
     if (!clean) return;

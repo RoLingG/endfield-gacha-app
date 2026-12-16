@@ -85,6 +85,21 @@ function isUpItem(item: SixStarDetail): boolean {
   return Boolean(upName && item.name === upName);
 }
 
+/** 判断该 6★ 是否正处于下方寻访列表的联动筛选态 */
+function isChipLinked(item: SixStarDetail): boolean {
+  return (
+    efStore.filterSearchText === item.name &&
+    efStore.filterRarity === 6 &&
+    efStore.filterIsFree === -1
+  );
+}
+
+/** 点击 6★ 标签联动筛选下方列表，先收起固定定位浮层避免平滑滚屏时残留 */
+function onChipClick(item: SixStarDetail): void {
+  onChipLeave();
+  efStore.toggleHistoryItemFilter(item.name, 6);
+}
+
 function chipClasses(item: SixStarDetail): string[] {
   const up = isUpItem(item);
   const classes = ['rare-chip'];
@@ -98,6 +113,9 @@ function chipClasses(item: SixStarDetail): string[] {
     classes.push('rare-chip--new');
   } else {
     classes.push('rare-chip--muted');
+  }
+  if (isChipLinked(item)) {
+    classes.push('rare-chip--linked');
   }
   return classes;
 }
@@ -399,6 +417,7 @@ watch(
                   class="rare-chip-wrap"
                   @mouseenter="onChipEnter(item, $event)"
                   @mouseleave="onChipLeave"
+                  @click="onChipClick(item)"
                 >
                   <span :class="chipClasses(item)">
                     <span class="rare-chip__label">
@@ -477,6 +496,9 @@ watch(
         <div class="rare-chip-pop__row">
           <span>首次获得</span>
           <b>{{ hoveredItem.isNew ? '是' : '-' }}</b>
+        </div>
+        <div class="rare-chip-pop__hint">
+          {{ isChipLinked(hoveredItem) ? '再次点击取消列表筛选' : '点击筛选下方寻访列表' }}
         </div>
       </div>
     </Teleport>

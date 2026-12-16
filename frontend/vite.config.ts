@@ -35,6 +35,10 @@ export default defineConfig({
       '@wails': fileURLToPath(new URL('./wailsjs', import.meta.url)),
     },
   },
+  server: {
+    host: '127.0.0.1',
+    port: 15173,
+  },
   build: {
     outDir: 'dist',
     emptyOutDir: true,
