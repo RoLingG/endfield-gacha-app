@@ -30,6 +30,23 @@
     }
   },
   {
+    "id": "rerun_wpn_wulfa",
+    "type": "weapon",
+    "poolType": "special",
+    "poolName": {
+      "zh-cn": "赤獠申领",
+      "en-us": "Scarlet Claws Issue",
+      "ja-jp": "赤牙・申請",
+      "ko-kr": "적아 신청",
+      "zh-tw": "赤獠申領",
+      "ru-ru": "Поставка «Алые когти»"
+    },
+    "up6Id": "wpn_sword_0022",
+    "assets": {
+      "poolImage": "endfield/images/weapon/pools/rerun_wpn_wulfa.png"
+    }
+  },
+  {
     "id": "rerun_wpn_yvonne",
     "type": "weapon",
     "poolType": "rerun",

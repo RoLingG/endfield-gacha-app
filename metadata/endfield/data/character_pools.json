@@ -60,6 +60,23 @@
     }
   },
   {
+    "id": "rerun_chr_wulfa",
+    "type": "character",
+    "poolType": "rerun",
+    "poolName": {
+      "zh-cn": "绯红瑰宝",
+      "en-us": "Precious Scarlet",
+      "ja-jp": "スカーレットパール",
+      "ko-kr": "붉은색의 진주",
+      "zh-tw": "緋紅瑰寶",
+      "ru-ru": "Драгоценный багрянец"
+    },
+    "up6Id": "chr_0028_wulfa",
+    "assets": {
+      "poolImage": "endfield/images/character/pools/rerun_chr_wulfa.png"
+    }
+  },
+  {
     "id": "rerun_chr_yvonne",
     "type": "character",
     "poolType": "rerun",

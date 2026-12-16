@@ -1,14 +1,14 @@
 {
   "schemaVersion": 2,
-  "packageVersion": "20261127142343",
-  "generatedAt": "2026-11-27T14:23:43.021Z",
-  "metadataChecksum": "9BA38B5F2715B0B8F1FCB4D7DD2E0A01C2E1F031D0BB736D6EB88FF724F07C88",
+  "packageVersion": "20261216122548",
+  "generatedAt": "2026-12-16T12:25:48.395Z",
+  "metadataChecksum": "A4FB6A81266EAC3D1872B09B2DD88EE84ECABB403781189725D5880073A21732",
   "upstreamSource": "https://raw.giteeusercontent.com/Bhao/ArkMetaData/raw/main",
   "scopes": {
     "endfield": {
-      "dataChecksum": "9BA38B5F2715B0B8F1FCB4D7DD2E0A01C2E1F031D0BB736D6EB88FF724F07C88",
+      "dataChecksum": "A4FB6A81266EAC3D1872B09B2DD88EE84ECABB403781189725D5880073A21732",
       "dataCount": 4,
-      "imageCount": 162
+      "imageCount": 166
     }
   },
   "files": [
@@ -18,9 +18,9 @@
       "module": "character_pools",
       "path": "endfield/data/character_pools.json",
       "mimeType": "application/json",
-      "size": 8055,
-      "sha256": "4C3CD238E8C0E5A633539C6CEB7C9F3188F56A58FBCA6863E69E2B34C101405F",
-      "recordCount": 20
+      "size": 8532,
+      "sha256": "AF111462C055997864C3713277945772833807787FB6719C191667749A1DB192",
+      "recordCount": 21
     },
     {
       "scope": "endfield",
@@ -28,9 +28,9 @@
       "module": "characters",
       "path": "endfield/data/characters.json",
       "mimeType": "application/json",
-      "size": 92437,
-      "sha256": "BBC0355A2A089917259F3FF5FD612F2C32F15561E766637CF9875AE564CB64F4",
-      "recordCount": 36
+      "size": 95039,
+      "sha256": "B9F9F8F5957A524F792E693F742C24CD1D5984C8DFC90DABFBEBDF610C7DBD60",
+      "recordCount": 37
     },
     {
       "scope": "endfield",
@@ -38,9 +38,9 @@
       "module": "weapon_pools",
       "path": "endfield/data/weapon_pools.json",
       "mimeType": "application/json",
-      "size": 8739,
-      "sha256": "E8C70FBA1A6D83C1BD90741F55481F592FE13DBCDF9E0F359932BC40017CFDBA",
-      "recordCount": 24
+      "size": 9198,
+      "sha256": "84BC136B8A9C6460918147855F902E28D6BC844550069EA8BCD68A42F93B2C03",
+      "recordCount": 25
     },
     {
       "scope": "endfield",
@@ -48,9 +48,9 @@
       "module": "weapons",
       "path": "endfield/data/weapons.json",
       "mimeType": "application/json",
-      "size": 199365,
-      "sha256": "4B8DA1A76C7EF47E9E6C99BD9A391A48DAA326D4516966B1BE65162FD994E88E",
-      "recordCount": 86
+      "size": 201828,
+      "sha256": "9F18846789B5F7835355EEB7FEFBC91CF97FDA682EB5FBF5F525D8A39090BA7D",
+      "recordCount": 87
     },
     {
       "scope": "endfield",
@@ -371,6 +371,15 @@
       "scope": "endfield",
       "kind": "image",
       "module": "character",
+      "path": "endfield/images/character/icon/chr_0039_mimino.png",
+      "mimeType": "image/png",
+      "size": 54741,
+      "sha256": "BEA6C7D5F760B5163AA11D0768D4119D87F3AD7ABAD32A619F7EFAF0B55FCFCD"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
       "path": "endfield/images/character/icon/chr_0040_sweetpie.png",
       "mimeType": "image/png",
       "size": 54146,
@@ -393,6 +402,15 @@
       "mimeType": "image/png",
       "size": 261536,
       "sha256": "257085AF636234A67DA399FCA5DC970C6F220F5C456661674D2DB1282EE8168A"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "character",
+      "path": "endfield/images/character/pools/rerun_chr_wulfa.png",
+      "mimeType": "image/png",
+      "size": 249387,
+      "sha256": "44D7AA357FCB30D80FA29281AAAB8A26A78E349A71B7C0B4E5D00C90A916DF40"
     },
     {
       "scope": "endfield",
@@ -1100,6 +1118,15 @@
       "scope": "endfield",
       "kind": "image",
       "module": "weapon",
+      "path": "endfield/images/weapon/icon/wpn_pistol_0013.png",
+      "mimeType": "image/png",
+      "size": 69026,
+      "sha256": "A7E3C07D275E6D3CE0DEC37D6AD747C076E2F2BAC89B14FE49E98C8D9F917BF0"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
       "path": "endfield/images/weapon/icon/wpn_sword_0003.png",
       "mimeType": "image/png",
       "size": 40735,
@@ -1320,6 +1347,15 @@
       "mimeType": "image/png",
       "size": 245500,
       "sha256": "2D334AC31EC99033A9103629D651FC897344718450229AE82FE0A074391B3A9E"
+    },
+    {
+      "scope": "endfield",
+      "kind": "image",
+      "module": "weapon",
+      "path": "endfield/images/weapon/pools/rerun_wpn_wulfa.png",
+      "mimeType": "image/png",
+      "size": 246216,
+      "sha256": "962986DDA101397B2F132A534F62444449D0C80731165F87C2999009E2CCC728"
     },
     {
       "scope": "endfield",

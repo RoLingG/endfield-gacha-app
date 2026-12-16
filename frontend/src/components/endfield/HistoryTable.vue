@@ -15,31 +15,60 @@ import type { GachaRecord } from '@/types/endfield';
 import { t } from '@/i18n';
 import AssetIcon from '@/components/common/AssetIcon.vue';
 
+type PageTransitionMode = 'next' | 'prev' | 'fade';
+
+const RARITY_OPTIONS = [
+  { value: 0, labelKey: 'history.filterAllShort', tone: 'all' },
+  { value: 6, label: '6★', tone: 'r6' },
+  { value: 5, label: '5★', tone: 'r5' },
+  { value: 4, label: '4★', tone: 'r4' },
+] as const;
+
 const appStore = useAppStore();
 const efStore = useEndFieldStore();
 const metaStore = useMetadataStore();
 
-const tbodyRef = ref<HTMLTableSectionElement | null>(null);
+const sectionRef = ref<HTMLElement | null>(null);
 const jumpInputRef = ref<HTMLInputElement | null>(null);
 
-// 本地搜索输入（300ms 防抖后写入 Store）
+// 本地搜索输入（260ms 防抖同步至 Store）
 const localSearch = ref(efStore.filterSearchText);
+const pageTransitionMode = ref<PageTransitionMode>('fade');
 let searchTimer: number | null = null;
 
 watch(localSearch, (val) => {
+  const trimmed = val.trim();
+  if (trimmed === efStore.filterSearchText) return;
   if (searchTimer !== null) window.clearTimeout(searchTimer);
   searchTimer = window.setTimeout(() => {
-    efStore.filterSearchText = val.trim();
+    pageTransitionMode.value = 'fade';
+    efStore.filterSearchText = trimmed;
     efStore.currentHistoryPage = 1;
-  }, 300);
+  }, 260);
 });
 
+// 外部联动筛选或重置时立即同步输入框，并取消未触发的防抖定时器避免覆盖新条件
 watch(
   () => efStore.filterSearchText,
   (val) => {
-    if (val === '' && localSearch.value !== '') {
-      localSearch.value = '';
+    if (searchTimer !== null) {
+      window.clearTimeout(searchTimer);
+      searchTimer = null;
     }
+    if (localSearch.value !== val) {
+      localSearch.value = val;
+    }
+  },
+);
+
+// 响应 DashboardPanel 6★ 标签点击联动，将历史记录区平滑滚入视口
+watch(
+  () => efStore.historyScrollToken,
+  () => {
+    pageTransitionMode.value = 'fade';
+    nextTick(() => {
+      sectionRef.value?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   },
 );
 
@@ -93,25 +122,24 @@ const totalPages = computed(() =>
   Math.max(1, Math.ceil(filteredItems.value.length / efStore.historyPageSize)),
 );
 
-const displayedPage = ref(1);
-const slideClass = ref('');
-let isAnimating = false;
-let animTimer: number | null = null;
-let pendingDirection: 'left' | 'right' | null = null;
-
+// 数据源或筛选条件变更时采用淡入淡出过渡，并将当前页码钳制在有效范围内
 watch(
   [items, () => efStore.filterSearchText, () => efStore.filterRarity, () => efStore.filterIsFree],
   () => {
-    clearSlideState();
+    pageTransitionMode.value = 'fade';
     const clamped = Math.min(Math.max(1, efStore.currentHistoryPage), totalPages.value);
-    efStore.currentHistoryPage = clamped;
-    displayedPage.value = clamped;
+    if (efStore.currentHistoryPage !== clamped) {
+      efStore.currentHistoryPage = clamped;
+    }
   },
 );
 
+const currentPage = computed(() =>
+  Math.min(Math.max(1, efStore.currentHistoryPage), totalPages.value),
+);
+
 const pageItems = computed(() => {
-  const page = Math.min(Math.max(1, displayedPage.value), totalPages.value);
-  const start = (page - 1) * efStore.historyPageSize;
+  const start = (currentPage.value - 1) * efStore.historyPageSize;
   return filteredItems.value.slice(start, start + efStore.historyPageSize);
 });
 
@@ -126,105 +154,56 @@ const hasActiveFilter = computed(() =>
   ),
 );
 
+const isFilteredEmpty = computed(
+  () => hasAnyData.value && hasActiveFilter.value && filteredItems.value.length === 0,
+);
+
+// 多页状态下固定为每页行数高度，消除末页条数较少时翻页栏上下跳动
+const stageMinRows = computed(() => {
+  if (!hasAnyData.value || filteredItems.value.length === 0) return 0;
+  return totalPages.value > 1 ? efStore.historyPageSize : pageItems.value.length;
+});
+
+const pageTransitionName = computed(() => `history-page-${pageTransitionMode.value}`);
+
+const pageRenderKey = computed(
+  () =>
+    `${efStore.currentTab}_${efStore.currentPoolKey || ''}_${currentPage.value}_${efStore.filterRarity}_${efStore.filterIsFree}_${efStore.filterSearchText}`,
+);
+
+/** 清空全部搜索与筛选条件并回到第一页 */
 function resetFilters(): void {
   if (searchTimer !== null) {
     window.clearTimeout(searchTimer);
     searchTimer = null;
   }
+  pageTransitionMode.value = 'fade';
   localSearch.value = '';
-  efStore.filterSearchText = '';
-  efStore.filterRarity = 0;
-  efStore.filterIsFree = -1;
+  efStore.resetFilters();
+}
+
+/** 切换星级分段筛选并重置至第一页 */
+function selectRarity(rarity: number): void {
+  if (efStore.filterRarity === rarity) return;
+  pageTransitionMode.value = 'fade';
+  efStore.filterRarity = rarity;
   efStore.currentHistoryPage = 1;
 }
 
-function clearSlideState(): void {
-  if (animTimer !== null) {
-    window.clearTimeout(animTimer);
-    animTimer = null;
-  }
-  isAnimating = false;
-  pendingDirection = null;
-  slideClass.value = '';
-  if (tbodyRef.value) {
-    tbodyRef.value.style.removeProperty('height');
-  }
+/** 切换常规 / 免费来源筛选并重置至第一页 */
+function onIsFreeChange(e: Event): void {
+  pageTransitionMode.value = 'fade';
+  efStore.filterIsFree = parseInt((e.target as HTMLSelectElement).value, 10);
+  efStore.currentHistoryPage = 1;
 }
 
-function animateToPage(targetPage: number, direction: 'left' | 'right'): void {
-  const tbody = tbodyRef.value;
-  if (!tbody) {
-    displayedPage.value = targetPage;
-    return;
-  }
-
-  if (isAnimating) {
-    if (animTimer !== null) window.clearTimeout(animTimer);
-    pendingDirection = direction;
-    animTimer = window.setTimeout(() => {
-      clearSlideState();
-      displayedPage.value = efStore.currentHistoryPage;
-      if (pendingDirection) {
-        animateToPage(efStore.currentHistoryPage, pendingDirection);
-      }
-    }, 150);
-    return;
-  }
-
-  isAnimating = true;
-  const outCls = direction === 'left' ? 'history-slide-out-left' : 'history-slide-out-right';
-  const inCls = direction === 'left' ? 'history-slide-in-right' : 'history-slide-in-left';
-
-  slideClass.value = outCls;
-
-  const onOutEnd = () => {
-    const oldHeight = tbody.offsetHeight;
-    displayedPage.value = targetPage;
-    slideClass.value = '';
-
-    nextTick(() => {
-      const newHeight = tbody.offsetHeight;
-      if (oldHeight !== newHeight) {
-        tbody.style.height = `${oldHeight}px`;
-        slideClass.value = inCls;
-        const start = performance.now();
-        const duration = 100;
-        const step = (now: number) => {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          tbody.style.height = `${oldHeight + (newHeight - oldHeight) * eased}px`;
-          if (progress < 1) {
-            requestAnimationFrame(step);
-          } else {
-            tbody.style.removeProperty('height');
-            slideClass.value = '';
-            isAnimating = false;
-          }
-        };
-        requestAnimationFrame(step);
-      } else {
-        slideClass.value = inCls;
-        tbody.addEventListener(
-          'animationend',
-          () => {
-            slideClass.value = '';
-            isAnimating = false;
-          },
-          { once: true },
-        );
-      }
-    });
-  };
-
-  tbody.addEventListener('animationend', onOutEnd, { once: true });
-}
-
+/** 按相对偏移翻页并同步左右滑动方向（同时通过 `defineExpose` 供全局方向键快捷键调用） */
 function changePage(delta: number): void {
   if (!hasAnyData.value) return;
-  const next = efStore.currentHistoryPage + delta;
+  const next = currentPage.value + delta;
   if (next < 1 || next > totalPages.value) return;
+  pageTransitionMode.value = delta > 0 ? 'next' : 'prev';
   efStore.currentHistoryPage = next;
-  animateToPage(next, delta > 0 ? 'left' : 'right');
 }
 
 // 双击页码内联跳页状态
@@ -234,12 +213,13 @@ const pageInputVal = ref('');
 async function startEditPage(): Promise<void> {
   if (!hasAnyData.value) return;
   editingPage.value = true;
-  pageInputVal.value = String(efStore.currentHistoryPage);
+  pageInputVal.value = String(currentPage.value);
   await nextTick();
   jumpInputRef.value?.focus();
   jumpInputRef.value?.select();
 }
 
+/** 校验并提交内联输入的跳转页码，越界时弹出提示 */
 function confirmPageJump(): void {
   if (!editingPage.value) return;
   const parsed = parseInt(pageInputVal.value, 10);
@@ -251,9 +231,9 @@ function confirmPageJump(): void {
     });
     return;
   }
-  if (parsed !== efStore.currentHistoryPage) {
+  if (parsed !== currentPage.value) {
+    pageTransitionMode.value = 'fade';
     efStore.currentHistoryPage = parsed;
-    displayedPage.value = parsed;
   }
 }
 
@@ -282,7 +262,7 @@ function getPoolLabel(item: GachaRecord): string {
 function getDisplayNum(item: GachaRecord, idx: number): string {
   const num =
     originalNumberMap.value.get(item) ??
-    filteredItems.value.length - ((displayedPage.value - 1) * efStore.historyPageSize + idx);
+    filteredItems.value.length - ((currentPage.value - 1) * efStore.historyPageSize + idx);
   return String(num).padStart(2, '0');
 }
 
@@ -293,19 +273,18 @@ function getRarityClass(rarity: number): string {
   return '';
 }
 
-function onRarityChange(e: Event): void {
-  efStore.filterRarity = parseInt((e.target as HTMLSelectElement).value, 10);
-  efStore.currentHistoryPage = 1;
-}
-
-function onIsFreeChange(e: Event): void {
-  efStore.filterIsFree = parseInt((e.target as HTMLSelectElement).value, 10);
-  efStore.currentHistoryPage = 1;
+function getRowClasses(item: GachaRecord): Record<string, boolean> {
+  if (!isDraw(item)) {
+    return { 'history-row--gift': true };
+  }
+  return {
+    'history-row--r6': item.rarity === 6,
+    'history-row--r5': item.rarity === 5,
+  };
 }
 
 onBeforeUnmount(() => {
   if (searchTimer !== null) window.clearTimeout(searchTimer);
-  clearSlideState();
 });
 
 defineExpose({
@@ -314,7 +293,8 @@ defineExpose({
 </script>
 
 <template>
-  <div class="history-section">
+  <section ref="sectionRef" class="history-section">
+    <!-- 标题与快捷筛选栏 -->
     <div class="section-title">
       <span>{{ t('history.title') }}</span>
       <div class="history-filter-bar">
@@ -325,22 +305,35 @@ defineExpose({
         >
           {{ t('history.matchCount', { matched: filteredItems.length, total: items.length }) }}
         </span>
+
+        <div class="history-rarity-seg" role="group" aria-label="按星级筛选">
+          <button
+            v-for="opt in RARITY_OPTIONS"
+            :key="opt.value"
+            type="button"
+            class="history-rarity-seg__btn"
+            :class="[
+              `history-rarity-seg__btn--${opt.tone}`,
+              { active: efStore.filterRarity === opt.value },
+            ]"
+            @click="selectRarity(opt.value)"
+          >
+            {{ 'labelKey' in opt ? t(opt.labelKey) : opt.label }}
+          </button>
+        </div>
+
         <input
           v-model="localSearch"
           type="text"
           :placeholder="t('history.searchPlaceholder')"
         />
-        <select :value="efStore.filterRarity" @change="onRarityChange">
-          <option value="0">{{ t('history.filterAll') }}</option>
-          <option value="6">6★</option>
-          <option value="5">5★</option>
-          <option value="4">4★</option>
-        </select>
+
         <select :value="efStore.filterIsFree" @change="onIsFreeChange">
           <option value="-1">{{ t('history.filterAllSimple') }}</option>
           <option value="0">{{ t('history.paid') }}</option>
           <option value="1">{{ t('history.free') }}</option>
         </select>
+
         <button
           v-if="hasActiveFilter"
           type="button"
@@ -353,43 +346,53 @@ defineExpose({
       </div>
     </div>
 
+    <!-- 五列网格列表与无回流翻页容器 -->
     <div class="history-table-container">
-      <table class="ef-table">
-        <thead>
-          <tr>
-            <th>{{ t('history.colNumber') }}</th>
-            <th>{{ dataType === 'char' ? t('table.character') : t('table.weapon') }}</th>
-            <th>{{ t('history.colRarity') }}</th>
-            <th>{{ t('history.colPool') }}</th>
-            <th>{{ t('history.colIsFree') }}</th>
-          </tr>
-        </thead>
-        <tbody ref="tbodyRef" class="history-tbody" :class="slideClass">
-          <tr v-if="!hasAnyData || pageItems.length === 0">
-            <td
-              colspan="5"
-              style="
-                text-align: center;
-                color: #666;
-                padding: 32px 0;
-                font-weight: 600;
-                font-size: 14px;
-              "
-            >
-              {{ isAll && !hasAnyData ? t('noData.allPoolsHistory') : t('noData.history') }}
-            </td>
-          </tr>
+      <div class="history-grid-head">
+        <span>{{ t('history.colNumber') }}</span>
+        <span>{{ dataType === 'char' ? t('table.character') : t('table.weapon') }}</span>
+        <span>{{ t('history.colRarity') }}</span>
+        <span>{{ t('history.colPool') }}</span>
+        <span class="history-cell-center">{{ t('history.colIsFree') }}</span>
+      </div>
 
-          <template v-else>
-            <tr
+      <div
+        class="history-list-stage"
+        :style="stageMinRows > 0 ? { '--history-min-rows': stageMinRows } : undefined"
+      >
+        <Transition :name="pageTransitionName" mode="out-in">
+          <div v-if="!hasAnyData || pageItems.length === 0" key="empty" class="history-empty-state">
+            <template v-if="isFilteredEmpty">
+              <span class="history-empty-state__text">{{ t('history.noMatch') }}</span>
+              <button
+                type="button"
+                class="history-empty-state__btn"
+                @click="resetFilters"
+              >
+                {{ t('history.clearFiltersBtn') }}
+              </button>
+            </template>
+            <span v-else class="history-empty-state__text">
+              {{ isAll && !hasAnyData ? t('noData.allPoolsHistory') : t('noData.history') }}
+            </span>
+          </div>
+
+          <div
+            v-else
+            :key="pageRenderKey"
+            class="history-page"
+            :class="{ 'history-page--partial': stageMinRows > 0 && pageItems.length < stageMinRows }"
+          >
+            <div
               v-for="(item, idx) in pageItems"
               :key="`${item.poolId}_${item.gachaTs}_${item.seqId}_${idx}`"
-              :class="{ 'history-gift-row': !isDraw(item) }"
+              class="history-row"
+              :class="getRowClasses(item)"
             >
               <template v-if="!isDraw(item)">
-                <td class="history-muted-cell">-</td>
-                <td>
-                  <div class="history-name-cell">
+                <span class="history-cell history-muted-cell">-</span>
+                <span class="history-cell">
+                  <span class="history-name-cell">
                     <AssetIcon
                       :src="metaStore.getGiftIconUrl(dataType, item)"
                       :name="getGiftDisplayName(item)"
@@ -399,16 +402,17 @@ defineExpose({
                     />
                     <span class="history-name-cell__text">{{ getGiftDisplayName(item) }}</span>
                     <span class="history-gift-badge">{{ t('history.giftBadge') }}</span>
-                  </div>
-                </td>
-                <td class="history-gift-stars">☆☆☆☆☆☆</td>
-                <td class="history-muted-cell">[ {{ getPoolLabel(item) }} ]</td>
-                <td class="history-muted-cell">-</td>
+                  </span>
+                </span>
+                <span class="history-cell history-gift-stars">☆☆☆☆☆☆</span>
+                <span class="history-cell history-muted-cell">[ {{ getPoolLabel(item) }} ]</span>
+                <span class="history-cell history-cell-center history-muted-cell">—</span>
               </template>
+
               <template v-else>
-                <td class="history-muted-cell">{{ getDisplayNum(item, idx) }}</td>
-                <td>
-                  <div class="history-name-cell">
+                <span class="history-cell history-muted-cell">{{ getDisplayNum(item, idx) }}</span>
+                <span class="history-cell">
+                  <span class="history-name-cell">
                     <AssetIcon
                       :src="metaStore.getItemIconUrl(dataType, getItemId(item), getItemName(item))"
                       :name="getItemName(item)"
@@ -416,26 +420,30 @@ defineExpose({
                       :size="28"
                     />
                     <span class="history-name-cell__text">{{ getItemName(item) }}</span>
-                  </div>
-                </td>
-                <td :class="getRarityClass(item.rarity)">
+                  </span>
+                </span>
+                <span class="history-cell" :class="getRarityClass(item.rarity)">
                   {{ '★'.repeat(Math.max(0, item.rarity)) }}
-                </td>
-                <td class="history-muted-cell">[ {{ getPoolLabel(item) }} ]</td>
-                <td class="history-muted-cell">
-                  {{ item.isFree ? t('history.yes') : t('history.no') }}
-                </td>
+                </span>
+                <span class="history-cell history-muted-cell">[ {{ getPoolLabel(item) }} ]</span>
+                <span class="history-cell history-cell-center">
+                  <span v-if="item.isFree" class="history-free-badge">
+                    {{ t('history.yes') }}
+                  </span>
+                  <span v-else class="history-muted-cell">—</span>
+                </span>
               </template>
-            </tr>
-          </template>
-        </tbody>
-      </table>
+            </div>
+          </div>
+        </Transition>
+      </div>
 
+      <!-- 分页控制栏（支持双击页码内联跳转） -->
       <div class="pagination-controls">
         <button
           type="button"
           class="page-btn"
-          :disabled="!hasAnyData || efStore.currentHistoryPage <= 1"
+          :disabled="!hasAnyData || currentPage <= 1"
           @click="changePage(-1)"
         >
           {{ t('pagination.prev') }}
@@ -454,11 +462,11 @@ defineExpose({
                 @keydown="onJumpKeydown"
                 @blur="confirmPageJump"
               />
-              <span style="color: #666; font-size: 12px">/ {{ totalPages }}</span>
+              <span class="page-jump-total">/ {{ totalPages }}</span>
             </span>
           </template>
           <template v-else>
-            {{ t('pagination.page') }} {{ hasAnyData ? efStore.currentHistoryPage : 0 }} /
+            {{ t('pagination.page') }} {{ hasAnyData ? currentPage : 0 }} /
             {{ hasAnyData ? totalPages : 0 }} {{ t('pagination.pageUnit') }}
           </template>
         </span>
@@ -466,12 +474,12 @@ defineExpose({
         <button
           type="button"
           class="page-btn"
-          :disabled="!hasAnyData || efStore.currentHistoryPage >= totalPages"
+          :disabled="!hasAnyData || currentPage >= totalPages"
           @click="changePage(1)"
         >
           {{ t('pagination.next') }}
         </button>
       </div>
     </div>
-  </div>
+  </section>
 </template>

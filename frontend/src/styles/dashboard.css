@@ -270,6 +270,17 @@
   border-radius: 3px;
   font-family: var(--font-mono);
   overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.rare-chip-wrap:hover .rare-chip {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* 当前与下方历史列表联动筛选中的 6★ 标签高亮外框 */
+.rare-chip--linked {
+  box-shadow: 0 0 0 1px var(--ef-yellow), 0 0 10px rgba(255, 250, 0, 0.22);
 }
 
 .rare-chip__label,
@@ -313,6 +324,7 @@
   position: relative;
   display: inline-flex;
   margin: 4px;
+  cursor: pointer;
 }
 
 .rare-chip-pop-teleported {
@@ -369,4 +381,15 @@
 .rare-chip-pop__row b {
   font-weight: 600;
   color: #dddddd;
+}
+
+.rare-chip-pop__hint {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px dashed #2e2e2e;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: var(--ef-yellow);
+  opacity: 0.85;
+  text-align: center;
 }

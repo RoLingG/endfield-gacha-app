@@ -4897,6 +4897,85 @@
     ]
   },
   {
+    "id": "wpn_pistol_0013",
+    "type": "weapon",
+    "md5": "8019be4431b05e2b1acfa1d41436f4bc",
+    "name": {
+      "zh-cn": "明日之星",
+      "en-us": "Star of Tomorrow",
+      "ja-jp": "ライジングスター",
+      "ko-kr": "떠오르는 별",
+      "zh-tw": "明日之星",
+      "ru-ru": "Звезда завтрашнего дня"
+    },
+    "rarity": 5,
+    "assets": {
+      "icon": "endfield/images/weapon/icon/wpn_pistol_0013.png"
+    },
+    "skills": [
+      {
+        "key": "wpn_attr_str_mid",
+        "name": {
+          "zh-cn": "力量提升·中",
+          "en-us": "Strength [M]",
+          "ja-jp": "筋力UP・中",
+          "ko-kr": "힘 증가 · 중",
+          "zh-tw": "力量提升·中",
+          "ru-ru": "Сила [ср.]"
+        },
+        "type": "力量提升",
+        "typeName": {
+          "zh-cn": "力量提升",
+          "en-us": "Strength",
+          "ja-jp": "筋力UP",
+          "ko-kr": "힘 증가",
+          "zh-tw": "力量提升",
+          "ru-ru": "Сила"
+        }
+      },
+      {
+        "key": "wpn_sp_attr_usgs_mid",
+        "name": {
+          "zh-cn": "终结技充能效率提升·中",
+          "en-us": "ULT Efficiency [M]",
+          "ja-jp": "必殺技効率UP・中",
+          "ko-kr": "궁극기 충전 효율 증가 · 중",
+          "zh-tw": "終結技蓄能效率提升·中",
+          "ru-ru": "Накопление суперэнергии [ср.]"
+        },
+        "type": "终结技充能效率提升",
+        "typeName": {
+          "zh-cn": "终结技充能效率提升",
+          "en-us": "ULT Efficiency",
+          "ja-jp": "必殺技効率UP",
+          "ko-kr": "궁극기 충전 효율 증가",
+          "zh-tw": "終結技蓄能效率提升",
+          "ru-ru": "Накопление суперэнергии"
+        }
+      },
+      {
+        "key": "sk_wpn_pistol_0013",
+        "name": {
+          "zh-cn": "强攻·全般支援",
+          "en-us": "Assault: Total Support",
+          "ja-jp": "強攻・全般支援",
+          "ko-kr": "강공 · 전면적 지원",
+          "zh-tw": "強攻·全般支援",
+          "ru-ru": "Натиск: полная поддержка"
+        },
+        "type": "强攻",
+        "typeName": {
+          "zh-cn": "强攻",
+          "en-us": "Assault",
+          "ja-jp": "強攻",
+          "ko-kr": "강공",
+          "zh-tw": "強攻",
+          "ru-ru": "Натиск"
+        }
+      }
+    ]
+  },
+  {
     "id": "wpn_sword_0003",
     "type": "weapon",
     "md5": "43cfa19fb2698d35514f5476a2010df3",

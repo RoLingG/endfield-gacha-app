@@ -2625,6 +2625,81 @@
     ]
   },
   {
+    "id": "chr_0039_mimino",
+    "type": "character",
+    "md5": "0aabb4de899f934980c09a89a506612e",
+    "name": {
+      "zh-cn": "米米诺",
+      "en-us": "Mimino",
+      "ja-jp": "ミミノ",
+      "ko-kr": "미미노",
+      "zh-tw": "米米諾",
+      "ru-ru": "Мимино"
+    },
+    "rarity": 5,
+    "profession": "profession_supporter",
+    "property": "char_property_physical",
+    "assets": {
+      "icon": "endfield/images/character/icon/chr_0039_mimino.png",
+      "cover": "endfield/images/character/cover/chr_0039_mimino.png",
+      "illustration": "endfield/images/character/illustration/chr_0039_mimino.png"
+    },
+    "skills": [
+      {
+        "id": "12b251c97f624b1e8c791e175cb0cd26",
+        "type": "skill_type_normal_attack",
+        "name": {
+          "zh-cn": "近身距离战术",
+          "en-us": "CQB Tactics",
+          "ja-jp": "近距離戦術",
+          "ko-kr": "근접 전술",
+          "zh-tw": "近身距離戰術",
+          "ru-ru": "Тактика ближнего боя"
+        },
+        "icon": "endfield/images/character/skills/12b251c97f624b1e8c791e175cb0cd26.png"
+      },
+      {
+        "id": "2d552e7dc75a0e494d2b5191c827a8a6",
+        "type": "skill_type_normal_skill",
+        "name": {
+          "zh-cn": "抗敌突击战术",
+          "en-us": "Counter-Assault Tactic",
+          "ja-jp": "突撃戦術",
+          "ko-kr": "반격 전술",
+          "zh-tw": "抗敵突擊戰術",
+          "ru-ru": "Тактика контрштурма"
+        },
+        "icon": "endfield/images/character/skills/2d552e7dc75a0e494d2b5191c827a8a6.png"
+      },
+      {
+        "id": "7da0121b1f5ff59866d2cc8605efca81",
+        "type": "skill_type_combo_skill",
+        "name": {
+          "zh-cn": "逐次集中射击",
+          "en-us": "Concentrating Fusillade",
+          "ja-jp": "集中連射",
+          "ko-kr": "연속 사격",
+          "zh-tw": "逐次集中射擊",
+          "ru-ru": "Направленный обстрел"
+        },
+        "icon": "endfield/images/character/skills/7da0121b1f5ff59866d2cc8605efca81.png"
+      },
+      {
+        "id": "dbc9f4f361bc5861ee0fc5c897bc044b",
+        "type": "skill_type_ultimate_skill",
+        "name": {
+          "zh-cn": "直接瞄准射击",
+          "en-us": "Direct LoS Firing",
+          "ja-jp": "照準射撃",
+          "ko-kr": "조준 사격",
+          "zh-tw": "直接瞄準射擊",
+          "ru-ru": "Стрельба прямой наводкой"
+        },
+        "icon": "endfield/images/character/skills/dbc9f4f361bc5861ee0fc5c897bc044b.png"
+      }
+    ]
+  },
+  {
     "id": "chr_0040_sweetpie",
     "type": "character",
     "md5": "4bd6b9cffb427b24a3adf5767197a8c4",

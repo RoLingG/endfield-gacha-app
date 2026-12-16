@@ -1,4 +1,4 @@
-/* === 抽卡历史记录表格 === */
+/* === 抽卡历史记录列表 === */
 .history-section {
   width: 90%;
   margin-bottom: 20px;
@@ -12,11 +12,12 @@
   font-weight: 600;
   letter-spacing: 1px;
   border-bottom: 1px solid #333;
-  padding-bottom: 6px;
+  padding-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 
 .history-table-container {
@@ -24,66 +25,122 @@
   background: rgba(0, 0, 0, 0.3);
 }
 
-.ef-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-  table-layout: fixed;
+/* 表头与行共享同一套五列网格定义 */
+.history-grid-head,
+.history-row {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1.55fr) 120px minmax(0, 1.35fr) 86px;
+  align-items: center;
+  box-sizing: border-box;
 }
 
-.ef-table th {
+.history-grid-head {
   background: rgba(255, 255, 255, 0.05);
   color: #aaa;
-  padding: 9px 10px;
-  text-align: left;
+  padding: 9px 12px;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
   border-bottom: 1px solid var(--ef-grey);
+}
+
+.history-grid-head > span {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.ef-table th:nth-child(1) {
-  width: 10%;
-}
-.ef-table th:nth-child(2) {
-  width: 30%;
-}
-.ef-table th:nth-child(3) {
-  width: 18%;
-}
-.ef-table th:nth-child(4) {
-  width: 28%;
-}
-.ef-table th:nth-child(5) {
-  width: 14%;
+/* 多页态按每页行数锁定最小高度，避免末页条数不足时分页栏上下跳动 */
+.history-list-stage {
+  min-height: calc(var(--history-min-rows, 0) * 41px);
+  overflow-x: clip;
 }
 
-.ef-table td {
-  padding: 6px 10px;
-  border-bottom: 1px solid #222;
+.history-page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 使用内阴影绘制左侧星级色条，不占用列宽且保证表头与数据列严格对齐 */
+.history-row {
+  height: 41px;
+  padding: 0 12px;
+  font-size: 12px;
   color: #ccc;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  vertical-align: middle;
+  border-bottom: 1px solid #222;
+  box-shadow: inset 3px 0 0 transparent;
+  transition: background-color 0.16s ease;
 }
 
-.ef-table tr:last-child td {
+.history-row:last-child {
   border-bottom: none;
 }
 
-.ef-table tr:hover {
-  background: rgba(255, 250, 0, 0.05);
+/* 末页未满行时保留末行底边，与下方留白自然分隔 */
+.history-page--partial .history-row:last-child {
+  border-bottom: 1px solid #222;
+}
+
+.history-row:hover {
+  background: rgba(255, 250, 0, 0.055);
+}
+
+.history-row--r6 {
+  box-shadow: inset 3px 0 0 #ff6e40;
+  background: linear-gradient(90deg, rgba(255, 110, 64, 0.12), rgba(255, 110, 64, 0.025) 48%, transparent);
+}
+
+.history-row--r6:hover {
+  background: linear-gradient(90deg, rgba(255, 110, 64, 0.18), rgba(255, 250, 0, 0.05) 55%, rgba(255, 250, 0, 0.04));
+}
+
+.history-row--r6 .history-name-cell__text {
+  color: #fff;
+  font-weight: 600;
+}
+
+.history-row--r5 {
+  box-shadow: inset 3px 0 0 rgba(255, 213, 79, 0.8);
+  background: linear-gradient(90deg, rgba(255, 213, 79, 0.065), transparent 42%);
+}
+
+.history-row--r5:hover {
+  background: linear-gradient(90deg, rgba(255, 213, 79, 0.12), rgba(255, 250, 0, 0.045) 50%);
+}
+
+.history-row--gift {
+  box-shadow: inset 3px 0 0 var(--ef-yellow);
+  background: linear-gradient(90deg, rgba(255, 250, 0, 0.06), rgba(255, 250, 0, 0.015) 45%, transparent);
+}
+
+.history-row--gift:hover {
+  background: linear-gradient(90deg, rgba(255, 250, 0, 0.11), rgba(255, 250, 0, 0.04) 50%);
+}
+
+.history-cell {
+  min-width: 0;
+  padding-right: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-cell:last-child {
+  padding-right: 0;
+}
+
+.history-cell-center {
+  text-align: center;
+  justify-self: center;
+  padding-right: 0;
 }
 
 .history-name-cell {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 8px;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -93,26 +150,35 @@
   white-space: nowrap;
 }
 
-.history-gift-badge {
+.history-gift-badge,
+.history-free-badge {
+  display: inline-flex;
+  align-items: center;
   flex-shrink: 0;
-  padding: 1px 5px;
+  padding: 1px 6px;
   font-family: var(--font-mono);
   font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  line-height: 1.4;
+  line-height: 1.45;
+  border-radius: 2px;
+}
+
+.history-gift-badge {
   color: var(--ef-yellow);
   background: rgba(255, 250, 0, 0.1);
   border: 1px solid rgba(255, 250, 0, 0.35);
 }
 
+.history-free-badge {
+  color: #4fc3f7;
+  background: rgba(79, 195, 247, 0.12);
+  border: 1px solid rgba(79, 195, 247, 0.4);
+}
+
 .history-gift-stars {
   color: #888;
   letter-spacing: 1px;
-}
-
-.ef-table tr.history-gift-row {
-  background: rgba(255, 250, 0, 0.02);
 }
 
 .history-rarity--6 {
@@ -134,20 +200,42 @@
   font-size: 11px;
 }
 
-.history-tbody.history-slide-out-left {
-  animation: historySlideOutLeft 0.1s ease-out forwards;
+/* === 空状态与无匹配引导 === */
+.history-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 120px;
+  padding: 24px 16px;
+  text-align: center;
 }
 
-.history-tbody.history-slide-out-right {
-  animation: historySlideOutRight 0.1s ease-out forwards;
+.history-empty-state__text {
+  color: #666;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
-.history-tbody.history-slide-in-left {
-  animation: historySlideInLeft 0.1s ease-out forwards;
+.history-empty-state__btn {
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ef-yellow);
+  background: rgba(255, 250, 0, 0.08);
+  border: 1px solid rgba(255, 250, 0, 0.45);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.history-tbody.history-slide-in-right {
-  animation: historySlideInRight 0.1s ease-out forwards;
+.history-empty-state__btn:hover {
+  background: var(--ef-yellow);
+  border-color: var(--ef-yellow);
+  color: var(--ef-black);
 }
 
 /* === 历史记录筛选栏 === */
@@ -172,8 +260,66 @@
   color: var(--ef-yellow);
 }
 
+.history-rarity-seg {
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+  box-sizing: border-box;
+  border: 1px solid var(--ef-grey);
+  background: rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+}
+
+.history-rarity-seg__btn {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #888;
+  background: transparent;
+  border: none;
+  border-right: 1px solid #2b2b2b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.16s, background-color 0.16s;
+}
+
+.history-rarity-seg__btn:last-child {
+  border-right: none;
+}
+
+.history-rarity-seg__btn:hover {
+  color: #ddd;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.history-rarity-seg__btn--all.active {
+  color: var(--ef-yellow);
+  background: rgba(255, 250, 0, 0.14);
+}
+
+.history-rarity-seg__btn--r6.active {
+  color: #ff6e40;
+  background: rgba(255, 110, 64, 0.18);
+}
+
+.history-rarity-seg__btn--r5.active {
+  color: #ffd54f;
+  background: rgba(255, 213, 79, 0.16);
+}
+
+.history-rarity-seg__btn--r4.active {
+  color: #ba68c8;
+  background: rgba(186, 104, 200, 0.18);
+}
+
 .history-reset-btn {
-  padding: 5px 9px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 9px;
   font-size: 11.5px;
   font-family: var(--font-sans);
   font-weight: 600;
@@ -192,16 +338,18 @@
 }
 
 .history-filter-bar input[type='text'] {
-  flex: 1;
-  min-width: 0;
-  padding: 5px 10px;
+  width: 146px;
+  min-width: 100px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 9px;
   font-size: 12px;
   font-family: var(--font-sans);
   background: rgba(0, 0, 0, 0.3);
   border: 1px solid var(--ef-grey);
   color: var(--ef-white);
   outline: none;
-  transition: border-color 0.3s, box-shadow 0.3s;
+  transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .history-filter-bar input[type='text']::placeholder {
@@ -214,7 +362,9 @@
 }
 
 .history-filter-bar select {
-  padding: 5px 8px;
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0 8px;
   font-size: 12px;
   font-family: var(--font-sans);
   background: rgba(0, 0, 0, 0.3);
@@ -222,7 +372,13 @@
   color: var(--ef-white);
   outline: none;
   cursor: pointer;
-  transition: border-color 0.3s;
+  transition: border-color 0.25s;
+}
+
+/* Windows WebView2 下原生下拉弹出层不继承半透明底色，需显式指定实色背景 */
+.history-filter-bar select option {
+  background: #1b1b1b;
+  color: #e6e6e6;
 }
 
 .history-filter-bar select:focus {
@@ -273,6 +429,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.page-jump-total {
+  color: #666;
+  font-size: 12px;
 }
 
 .page-jump-input {

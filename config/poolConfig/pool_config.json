@@ -176,6 +176,16 @@
       "up6CharId": "chr_0013_aglina",
       "gachaType": "char",
       "lastUpdate": "2026-11-25 13:18:08"
+    },
+    {
+      "poolId": "rerun_chr_wulfa",
+      "poolName": "绯红瑰宝",
+      "poolType": "rerun",
+      "up6Name": "洛茜",
+      "up6CharId": "chr_0028_wulfa",
+      "up6Image": "https://web.hycdn.cn/upload/image/20261215/e27884484dd60ec2e5240cf5a16caec3.png",
+      "gachaType": "char",
+      "lastUpdate": "2026-12-16 23:39:59"
     }
   ],
   "weaponPools": [
@@ -376,7 +386,18 @@
       "up6WeaponId": "wpn_lance_0017",
       "gachaType": "weapon",
       "lastUpdate": "2026-11-25 13:18:08"
+    },
+    {
+      "poolId": "rerun_wpn_wulfa",
+      "poolName": "赤獠申领",
+      "poolType": "rerun",
+      "up6Name": "狼之绯",
+      "up6WeaponId": "wpn_sword_0022",
+      "up6Image": "https://web.hycdn.cn/upload/image/20261215/84386423074f59b7d17b13c30c2a9e23.png",
+      "up6Banner": "https://web.hycdn.cn/upload/image/20261215/7b3d9ec55a18ffb375d31ce941570870.png",
+      "gachaType": "weapon",
+      "lastUpdate": "2026-12-16 23:39:59"
     }
   ],
-  "lastUpdate": "2026-11-25 13:18:08"
+  "lastUpdate": "2026-12-16 23:39:59"
 }
