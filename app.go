@@ -287,6 +287,95 @@ func (a *App) SavePngImage(defaultName string, base64Data string) (string, error
 	return "success", nil
 }
 
+// ExportArchivesZip 弹出系统保存对话框，将本地所有有效寻访存档与 poolConfig 打包为单个 ZIP 备份文件
+// 若传入当前选中的 activeUID，会自动拼入默认文件名方便识别；用户取消对话框时返回 Status="cancelled"
+func (a *App) ExportArchivesZip(activeUID string) (storage.ArchiveBackupResult, error) {
+	logger.Log.Info("Frontend requested: ExportArchivesZip", zap.String("active_uid", activeUID))
+	datePart := time.Now().Format("20060102")
+	safeUID := strings.TrimSpace(activeUID)
+	safeUID = strings.NewReplacer("/", "", "\\", "", ":", "", "*", "", "?", "", "\"", "", "<", "", ">", "", "|", "", " ", "").Replace(safeUID)
+	defaultName := fmt.Sprintf("endfield_archives_%s.zip", datePart)
+	if safeUID != "" {
+		defaultName = fmt.Sprintf("endfield_archives_%s_%s.zip", safeUID, datePart)
+	}
+	savePath, err := wailsRuntime.SaveFileDialog(a.ctx, wailsRuntime.SaveDialogOptions{
+		Title:           "导出本地存档备份",
+		DefaultFilename: defaultName,
+		Filters: []wailsRuntime.FileFilter{
+			{DisplayName: "ZIP Archive (*.zip)", Pattern: "*.zip"},
+		},
+	})
+	if err != nil {
+		logger.Log.Error("Failed to open backup save dialog", zap.Error(err))
+		return storage.ArchiveBackupResult{}, err
+	}
+	if savePath == "" {
+		return storage.ArchiveBackupResult{Status: "cancelled"}, nil
+	}
+	if !strings.HasSuffix(strings.ToLower(savePath), ".zip") {
+		savePath += ".zip"
+	}
+
+	res, err := storage.ExportArchivesZipToFile(savePath)
+	if err != nil {
+		logger.Log.Error("Failed to export archives zip", zap.String("path", savePath), zap.Error(err))
+		return storage.ArchiveBackupResult{}, err
+	}
+	logger.Log.Info("Archives zip exported",
+		zap.String("path", savePath),
+		zap.Int("archives", res.ArchiveCount),
+		zap.Int("files", res.FileCount))
+	return res, nil
+}
+
+// InspectArchivesZip 弹出系统文件选择框选取 ZIP 备份包，执行安全校验与本地 UID 冲突预检。
+// 用户取消对话框时返回 Status="cancelled"。
+func (a *App) InspectArchivesZip() (storage.ArchiveZipInspectResult, error) {
+	logger.Log.Info("Frontend requested: InspectArchivesZip")
+	selection, err := wailsRuntime.OpenFileDialog(a.ctx, wailsRuntime.OpenDialogOptions{
+		Title: "选择要恢复的存档备份包",
+		Filters: []wailsRuntime.FileFilter{
+			{DisplayName: "ZIP Archive (*.zip)", Pattern: "*.zip"},
+		},
+	})
+	if err != nil {
+		logger.Log.Error("Failed to open backup file dialog", zap.Error(err))
+		return storage.ArchiveZipInspectResult{}, err
+	}
+	if selection == "" {
+		return storage.ArchiveZipInspectResult{Status: "cancelled"}, nil
+	}
+
+	res, err := storage.InspectArchivesZipFile(selection)
+	if err != nil {
+		logger.Log.Warn("Invalid backup zip selected", zap.String("path", selection), zap.Error(err))
+		return storage.ArchiveZipInspectResult{}, err
+	}
+	return res, nil
+}
+
+// RestoreArchivesZip 将已通过预检的备份 ZIP 解包恢复至本地 userdata 目录。
+// overwrite 为 false 时跳过本地已存在的 UID 仅补全缺失存档；为 true 时覆盖替换同名 UID 存档。
+func (a *App) RestoreArchivesZip(zipPath string, overwrite bool) (storage.ArchiveRestoreResult, error) {
+	logger.Log.Info("Frontend requested: RestoreArchivesZip",
+		zap.String("path", zipPath),
+		zap.Bool("overwrite", overwrite))
+	if strings.TrimSpace(zipPath) == "" {
+		return storage.ArchiveRestoreResult{}, fmt.Errorf("备份文件路径不能为空")
+	}
+
+	res, err := storage.RestoreArchivesZipFile(zipPath, overwrite)
+	if err != nil {
+		logger.Log.Error("Failed to restore archives zip", zap.String("path", zipPath), zap.Error(err))
+		return storage.ArchiveRestoreResult{}, err
+	}
+	logger.Log.Info("Archives zip restored",
+		zap.Int("restored", res.RestoredCount),
+		zap.Int("skipped", res.SkippedCount),
+		zap.Int("poolConfig", res.PoolConfigUpdated))
+	return res, nil
+}
+
 // ================= 鉴权与数据同步 =================
 
 // LoginResponse 封装官网登录成功后的授权凭据与绑定的终末地角色列表。

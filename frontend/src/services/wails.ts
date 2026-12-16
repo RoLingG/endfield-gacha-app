@@ -4,6 +4,7 @@ import {
   WindowToggleMaxSize,
   OpenDataFolder,
   ReloadFrontend,
+  ExportArchivesZip,
   ExportData,
   ExportDataDirect,
   SavePngImage,
@@ -13,6 +14,8 @@ import {
   LoadLocalGachaHistory,
   DeleteLocalGachaHistory,
   ImportTemporaryJson,
+  InspectArchivesZip,
+  RestoreArchivesZip,
   OpenOfficialLoginWindow,
   LoginAndFetchPlayers,
   SyncDataByChoice,
@@ -54,6 +57,31 @@ export interface LocalDataResult {
 export interface ImportTempResult {
   type: EndFieldDataType;
   jsonData: string;
+}
+
+/** 本地存档 ZIP 打包备份返回结果 */
+export interface ArchiveBackupResult {
+  status: string;
+  archiveCount: number;
+  fileCount: number;
+}
+
+/** 备份 ZIP 导入前预检与已有存档检查结果 */
+export interface ArchiveZipInspectResult {
+  status: string;
+  zipPath: string;
+  archiveCount: number;
+  newArchiveCount: number;
+  existingUids: string[];
+  poolConfigCount: number;
+}
+
+/** 备份 ZIP 恢复执行结果 */
+export interface ArchiveRestoreResult {
+  status: string;
+  restoredCount: number;
+  skippedCount: number;
+  poolConfigUpdated: number;
 }
 
 /**
@@ -99,6 +127,12 @@ export const wailsApi = {
     ExportDataDirect(jsonData, dataType),
   savePngImage: (defaultName: string, base64Data: string): Promise<string> =>
     SavePngImage(defaultName, base64Data),
+  exportArchivesZip: (activeUid = ''): Promise<ArchiveBackupResult> =>
+    ExportArchivesZip(activeUid) as unknown as Promise<ArchiveBackupResult>,
+  inspectArchivesZip: (): Promise<ArchiveZipInspectResult> =>
+    InspectArchivesZip() as unknown as Promise<ArchiveZipInspectResult>,
+  restoreArchivesZip: (zipPath: string, overwrite: boolean): Promise<ArchiveRestoreResult> =>
+    RestoreArchivesZip(zipPath, overwrite) as unknown as Promise<ArchiveRestoreResult>,
 
   // 卡池配置
   getPoolConfig: (): Promise<PoolConfigList> =>

@@ -18,6 +18,10 @@ export function DeleteLocalGachaHistory(arg1) {
   return window['go']['main']['App']['DeleteLocalGachaHistory'](arg1);
 }
 
+export function ExportArchivesZip(arg1) {
+  return window['go']['main']['App']['ExportArchivesZip'](arg1);
+}
+
 export function ExportData(arg1, arg2) {
   return window['go']['main']['App']['ExportData'](arg1, arg2);
 }
@@ -42,6 +46,10 @@ export function ImportTemporaryJson() {
   return window['go']['main']['App']['ImportTemporaryJson']();
 }
 
+export function InspectArchivesZip() {
+  return window['go']['main']['App']['InspectArchivesZip']();
+}
+
 export function LoadLocalGachaHistory(arg1, arg2) {
   return window['go']['main']['App']['LoadLocalGachaHistory'](arg1, arg2);
 }
@@ -60,6 +68,10 @@ export function OpenOfficialLoginWindow() {
 
 export function ReloadFrontend() {
   return window['go']['main']['App']['ReloadFrontend']();
+}
+
+export function RestoreArchivesZip(arg1, arg2) {
+  return window['go']['main']['App']['RestoreArchivesZip'](arg1, arg2);
 }
 
 export function SavePngImage(arg1, arg2) {

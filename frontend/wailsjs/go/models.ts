@@ -494,3 +494,64 @@ export namespace model {
 
 }
 
+export namespace storage {
+	
+	export class ArchiveBackupResult {
+	    status: string;
+	    archiveCount: number;
+	    fileCount: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new ArchiveBackupResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.status = source["status"];
+	        this.archiveCount = source["archiveCount"];
+	        this.fileCount = source["fileCount"];
+	    }
+	}
+	export class ArchiveRestoreResult {
+	    status: string;
+	    restoredCount: number;
+	    skippedCount: number;
+	    poolConfigUpdated: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new ArchiveRestoreResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.status = source["status"];
+	        this.restoredCount = source["restoredCount"];
+	        this.skippedCount = source["skippedCount"];
+	        this.poolConfigUpdated = source["poolConfigUpdated"];
+	    }
+	}
+	export class ArchiveZipInspectResult {
+	    status: string;
+	    zipPath: string;
+	    archiveCount: number;
+	    newArchiveCount: number;
+	    existingUids: string[];
+	    poolConfigCount: number;
+	
+	    static createFrom(source: any = {}) {
+	        return new ArchiveZipInspectResult(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.status = source["status"];
+	        this.zipPath = source["zipPath"];
+	        this.archiveCount = source["archiveCount"];
+	        this.newArchiveCount = source["newArchiveCount"];
+	        this.existingUids = source["existingUids"];
+	        this.poolConfigCount = source["poolConfigCount"];
+	    }
+	}
+
+}
+

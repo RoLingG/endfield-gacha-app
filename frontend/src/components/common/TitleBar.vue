@@ -137,7 +137,7 @@ async function handleToggleMax(): Promise<void> {
       {{ t('menu.dataFolder') }}
     </span>
     <span
-      v-if="canOperateData"
+      v-if="!appStore.isFetching"
       class="fake-menu-item"
       :title="t('menu.archivesTip')"
       @click="handleOpenArchives"

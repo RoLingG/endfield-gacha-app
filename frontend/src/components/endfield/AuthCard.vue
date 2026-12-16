@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, nextTick } from 'vue';
+import { ref, computed, watch, onMounted, nextTick } from 'vue';
 import type { LocalArchive, PlayerBindingInfo } from '@/types/endfield';
 import { useAppStore } from '@/stores/app';
 import {
@@ -134,6 +134,16 @@ onMounted(() => {
   }, 80);
   void probeResumeState();
 });
+
+// 认证页状态下关闭存档弹窗后重新核验本地目录，及时同步刚通过 ZIP 恢复的存档状态
+watch(
+  () => appStore.archiveSwitcherOpen,
+  (open) => {
+    if (!open && !appStore.appLoaded) {
+      void probeResumeState();
+    }
+  },
+);
 
 function resetToDefault(): void {
   authActionSeq++;
@@ -641,7 +651,7 @@ defineExpose({ goBack });
                 <span class="auth-mode-card__arrow" aria-hidden="true">→</span>
               </button>
 
-              <!-- 02 槽位：多存档且有上次记录时启用弹性机械分舱，单存档/首次自动退化为整卡 -->
+              <!-- 多存档且有上次记录时启用弹性机械分舱，单存档或首次自动退化为整卡 -->
               <div v-if="showElasticResumeBay" class="auth-elastic-bay">
                 <button
                   type="button"

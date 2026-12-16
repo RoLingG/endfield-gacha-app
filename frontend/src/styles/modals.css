@@ -560,8 +560,98 @@
   flex-shrink: 0;
 }
 
-.archive-switcher-hint {
+.archive-backup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.archive-tool-btn {
+  padding: 6px 12px;
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #666;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #ccc;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--ef-grey);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.18s, color 0.18s, background-color 0.18s;
+}
+
+.archive-tool-btn:hover:not(:disabled) {
+  border-color: var(--ef-yellow);
+  color: var(--ef-yellow);
+  background: rgba(255, 250, 0, 0.08);
+}
+
+.archive-tool-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.archive-tool-btn--accent {
+  color: var(--ef-yellow);
+  border-color: rgba(255, 250, 0, 0.5);
+  background: rgba(255, 250, 0, 0.07);
+}
+
+.archive-tool-btn--accent:hover:not(:disabled) {
+  background: var(--ef-yellow);
+  border-color: var(--ef-yellow);
+  color: var(--ef-black);
+}
+
+.archive-tool-btn--danger {
+  color: #ff6b6b;
+  border-color: rgba(255, 82, 82, 0.55);
+  background: rgba(255, 82, 82, 0.08);
+}
+
+.archive-tool-btn--danger:hover:not(:disabled) {
+  background: #ff5252;
+  border-color: #ff5252;
+  color: #ffffff;
+}
+
+/* 恢复备份检测到同 UID 冲突时的内联确认条 */
+.archive-conflict-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px;
+  border-top: 1px solid rgba(255, 250, 0, 0.35);
+  background: rgba(255, 250, 0, 0.05);
+  flex-shrink: 0;
+}
+
+.archive-conflict-bar__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.archive-conflict-bar__head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--ef-yellow);
+}
+
+.archive-conflict-bar__desc {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: #ccc;
+  line-height: 1.55;
+}
+
+.archive-conflict-bar__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
 }
