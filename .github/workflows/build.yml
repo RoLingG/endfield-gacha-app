@@ -8,6 +8,9 @@ on:
 env:
   NODE_OPTIONS: "--max-old-space-size=4096"
 
+permissions:
+  contents: read
+
 jobs:
   build:
     strategy:
@@ -63,3 +66,40 @@ jobs:
         with:
           name: ${{ matrix.build.name }}
           path: build/bin/*
+
+  release:
+    name: Create Draft Release
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v6
+        with:
+          path: downloaded-artifacts
+
+      - name: Collect binaries and generate SHA256SUMS.txt
+        run: |
+          mkdir -p release-assets
+          find downloaded-artifacts -type f -exec mv -t release-assets {} +
+          cd release-assets
+          sha256sum -- * | sort -k2 > ../SHA256SUMS.txt
+          mv ../SHA256SUMS.txt ./SHA256SUMS.txt
+          ls -la
+          cat SHA256SUMS.txt
+
+      - name: Create or update Draft Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          if gh release view "${TAG_NAME}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" release-assets/* --clobber --repo "${GITHUB_REPOSITORY}"
+          else
+            gh release create "${TAG_NAME}" release-assets/* \
+              --draft \
+              --title "${TAG_NAME}" \
+              --notes "" \
+              --repo "${GITHUB_REPOSITORY}"
+          fi

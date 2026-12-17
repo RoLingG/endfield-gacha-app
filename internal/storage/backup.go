@@ -147,6 +147,7 @@ func ExportArchivesZipToFile(destPath string) (ArchiveBackupResult, error) {
 		}
 	}
 
+	// 排序后让每次生成的压缩包内部条目顺序稳定且可预期
 	sort.Slice(toPack, func(i, j int) bool {
 		return toPack[i].arcPath < toPack[j].arcPath
 	})
