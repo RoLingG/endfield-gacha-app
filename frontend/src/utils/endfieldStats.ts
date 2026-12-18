@@ -70,18 +70,18 @@ export function createEmptyPityDistribution(): PityDistribution {
   };
 }
 
-/** 生成卡池分组 key：复刻池为 `池名#期数`（如 `绚丽异彩#1`），普通池保持池名原样 */
+/** 生成卡池分组 key，复刻池为 `池名#期数`（如 `绚丽异彩#1`），普通池保持池名原样 */
 export function makePoolKey(poolName: string, poolVersion?: number): string {
   return poolVersion && poolVersion > 0 ? `${poolName}#${poolVersion}` : poolName;
 }
 
-/** 将卡池分组 key 转为展示文案：复刻池格式化为 `池名 #期数`，普通池原样返回 */
+/** 将卡池分组 key 转为展示文案，复刻池格式化为 `池名 #期数`，普通池原样返回 */
 export function formatPoolLabel(key: string): string {
   const parsed = parsePoolKey(key);
   return parsed.version > 0 ? `${parsed.name} #${parsed.version}` : parsed.name;
 }
 
-/** 从分组 key 还原原始池名与期数；普通池返回 `{ name: key, version: 0 }` */
+/** 从分组 key 还原原始池名与期数，普通池返回 `{ name: key, version: 0 }` */
 export function parsePoolKey(key: string): { name: string; version: number } {
   if (!key) return { name: '', version: 0 };
   const idx = key.lastIndexOf('#');
@@ -116,9 +116,8 @@ export function getItemId(item: GachaRecord): string {
 }
 
 /**
- * 判断流水是否为真实抽卡记录。
- * 排除 `kind` 非 `'draw'` 的赠礼条目（如 `gift_intel_book`、`gift_operator_token` 等），
- * 并防御性过滤旧版武器存档中 `kind` 丢失且 `charId`/`weaponId` 均空、`rarity === 0` 的赠礼流水。
+ * 判断流水是否为真实抽卡记录
+ * 排除 `kind` 非 `'draw'` 的赠礼条目，并防御性过滤旧版武器存档中 `kind` 丢失且 `charId` / `weaponId` 均空、`rarity === 0` 的赠礼流水
  */
 export function isDraw(item: GachaRecord): boolean {
   if (item.kind && item.kind !== 'draw') return false;
@@ -171,7 +170,7 @@ function isPityExcluded(poolId?: string): boolean {
 
 type PityChain = 'main' | 'rerun_char';
 
-/** 解析卡池所属跨池保底链：常驻/新手/武器池独立计算返回 `null`，复刻角色池归入 `rerun_char`，其余限定角色池归入 `main` */
+/** 解析卡池所属跨池保底链，常驻、新手与武器池独立计算返回 `null`，复刻角色池归入 `rerun_char`，其余限定角色池归入 `main` */
 function getPityChain(poolId?: string): PityChain | null {
   if (!poolId) return null;
   if (isPityExcluded(poolId)) return null;
@@ -218,11 +217,10 @@ export function getOrderedPoolKeys(dataMap: PoolDataMap, poolOrder: string[]): s
 }
 
 /**
- * 计算卡池 6★ 出货详情列表。
- * 业务口径：
- * - 仅统计真实抽卡（排除 `gift_*` 赠礼记录）；免费抽 6★ 展示为 `'FREE'` 且不重置保底水位。
- * - 主线限定角色池（`main`）与复刻角色池（`rerun_char`）各自跨池继承保底；常驻、新手及武器池各自独立计数。
- * - 单池视图可传入全量记录 `allItems`，用于计算该池首个付费 6★ 继承自上池的水位 `inheritedPity`。
+ * 计算卡池 6★ 出货详情列表
+ * 仅统计真实抽卡并排除 `gift_*` 赠礼记录，免费抽 6★ 展示为 `'FREE'` 且不重置保底水位。
+ * 主线限定角色池（`main`）与复刻角色池（`rerun_char`）各自跨池继承保底，常驻、新手与武器池独立计数，
+ * 单池视图可传入全量记录 `allItems` 以计算该池首个付费 6★ 继承自上池的水位 `inheritedPity`。
  */
 export function calculateSixStarDetails(
   items: GachaRecord[],
@@ -322,9 +320,8 @@ function nextRushTier(count: number): number {
 }
 
 /**
- * 计算限定角色池大保底（120 / 240 抽）与附属奖励阶段进度。
- * 仅计入付费真实抽卡（排除免费抽与赠礼）；特许池展示寻访情报书进度，重构复刻池展示加急招募三档进度。
- * 参数 `reversed` 需按时间正序排列。
+ * 计算限定角色池大保底（120 / 240 抽）与附属奖励阶段进度
+ * 仅计入付费真实抽卡，特许池展示寻访情报书进度，重构复刻池展示加急招募三档进度，要求 `reversed` 按时间正序排列
  */
 export function calculateSparkInfo(
   reversed: GachaRecord[],
@@ -458,7 +455,7 @@ export function calculatePityBoost(
   };
 }
 
-/** 计算卡池基础汇总统计（排除赠礼记录；`notFreeTotal` 额外排除免费抽） */
+/** 计算卡池基础汇总统计（排除赠礼记录，`notFreeTotal` 额外排除免费抽） */
 export function calculatePoolStats(items: GachaRecord[]): PoolStats {
   if (!items || !Array.isArray(items) || items.length === 0) {
     return { ...DEFAULT_EMPTY_POOL_STATS };
@@ -522,8 +519,8 @@ export function calculateAvgPity(items: GachaRecord[]): AvgPityResult {
 }
 
 /**
- * 计算历史最长连续未出 6★ 抽数与主线池当前连续未出抽数。
- * `maxDrought` 仅统计已出 6★ 之间的历史间隔；排除常驻/新手池、免费抽与赠礼。
+ * 计算历史最长连续未出 6★ 抽数与主线池当前连续未出抽数
+ * `maxDrought` 仅统计已出 6★ 之间的历史间隔，排除常驻、新手池、免费抽与赠礼
  */
 export function calculateMaxDrought(items: GachaRecord[]): MaxDroughtResult {
   if (!items || !Array.isArray(items) || items.length === 0) return { ...DEFAULT_MAX_DROUGHT };
@@ -631,7 +628,7 @@ export function calculatePityDistribution(
   };
 }
 
-/** 基于平均出货抽数的正态近似 Z 分数评估出货速度欧非等级；6★ 样本数不足 3 个时返回 `null` */
+/** 基于平均出货抽数的正态近似 Z 分数评估出货速度欧非等级，6★ 样本数不足 3 个时返回 `null` */
 export function calculateLuckLevel(
   avgPity: number,
   sixStarCount: number,
@@ -648,7 +645,7 @@ export function calculateLuckLevel(
   return 'stats.luckBad';
 }
 
-/** 基于 UP 命中占比的正态近似 Z 分数评估 UP 命中欧非等级；6★ 样本数不足 3 个时返回 `null` */
+/** 基于 UP 命中占比的正态近似 Z 分数评估 UP 命中欧非等级，6★ 样本数不足 3 个时返回 `null` */
 export function calculateUpLevel(
   upCount: number,
   sixStarCount: number,

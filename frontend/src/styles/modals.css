@@ -616,7 +616,7 @@
   color: #ffffff;
 }
 
-/* 恢复备份检测到同 UID 冲突时的内联确认条 */
+/* 恢复备份检测到本地已有同 UID 存档时的内联确认条 */
 .archive-conflict-bar {
   display: flex;
   flex-direction: column;

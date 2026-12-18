@@ -5,8 +5,8 @@ export type EndFieldTab = 'char' | 'weapon' | 'all' | 'stats';
 export type EndFieldDataType = 'char' | 'weapon';
 
 /**
- * 单条抽卡或赠礼流水记录。
- * `kind` 缺省或为 `'draw'` 表示真实抽卡；`gift_*` 表示寻访情报书、信物、补充武库箱、赠送武器等非抽卡赠礼记录。
+ * 单条抽卡或赠礼流水记录
+ * `kind` 缺省或为 `'draw'` 表示真实抽卡，`gift_*` 表示寻访情报书、信物、补充武库箱、赠送武器等非抽卡赠礼记录
  */
 export interface GachaRecord {
   kind?: string;
@@ -83,8 +83,8 @@ export interface TempExportData {
 }
 
 /**
- * 单个 6★ 出货详情。
- * `pityText` 为本池付费出货抽数（免费抽为 `'FREE'`）；`inheritedPity` 仅在同保底链首金继承上池水位时存在。
+ * 单个 6★ 出货详情
+ * `pityText` 为本池付费出货抽数（免费抽为 `'FREE'`），`inheritedPity` 仅在同保底链首金继承上池水位时存在
  */
 export interface SixStarDetail {
   id: string;
@@ -104,7 +104,7 @@ export interface SparkInfo {
   subParams: Record<string, string | number>;
 }
 
-/** 卡池基础汇总统计（已排除赠礼记录；`notFreeTotal` 额外排除免费抽） */
+/** 卡池基础汇总统计（已排除赠礼记录，`notFreeTotal` 额外排除免费抽） */
 export interface PoolStats {
   total: number;
   notFreeTotal: number;

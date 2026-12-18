@@ -14,7 +14,7 @@ import { useAppStore } from './app';
 import { t } from '@/i18n';
 import { SNACKBAR_AUTO_CLOSE } from '@/utils/constants';
 
-/** 拼接本地 `/metadata/` 资源 URL；优先附带内容哈希前 10 位作为稳定缓存版本参数 */
+/** 拼接本地 `/metadata/` 资源 URL，优先附带内容哈希前 10 位作为稳定缓存版本参数 */
 function buildAssetUrl(relPath?: string, hash?: string, cacheBust?: number): string {
   if (!relPath) return '';
   const cleanPath = relPath.replace(/^\/+/, '');
@@ -22,7 +22,7 @@ function buildAssetUrl(relPath?: string, hash?: string, cacheBust?: number): str
   return version ? `/metadata/${cleanPath}?v=${version}` : `/metadata/${cleanPath}`;
 }
 
-/** 元数据与美术资产 Store：管理索引加载、自动/手动增量同步及角色/武器/卡池/赠礼图标 URL 解析 */
+/** 元数据与美术资产 Store，管理索引加载、增量同步及角色、武器、卡池与赠礼图标 URL 解析 */
 export const useMetadataStore = defineStore('metadata', () => {
   const index = ref<EndFieldMetadataIndex | null>(null);
   const status = ref<MetadataStatus | null>(null);
@@ -46,8 +46,8 @@ export const useMetadataStore = defineStore('metadata', () => {
   }
 
   /**
-   * 在全屏加载遮罩期间执行会话级首次自动同步（幂等且并发互斥）。
-   * 同步异常为非致命错误：自动回退至本地缓存或内置兜底索引，仅在无本地缓存时弹出离线提示。
+   * 在全屏加载遮罩期间执行会话级首次自动同步，具备幂等与并发互斥守卫
+   * 同步异常为非致命错误，自动回退至本地缓存或内置兜底索引，仅在无本地缓存时弹出离线提示
    */
   async function autoSyncDuringLoading(
     onStatus?: (main?: string, sub?: string) => void,
@@ -209,9 +209,8 @@ export const useMetadataStore = defineStore('metadata', () => {
   }
 
   /**
-   * 解析非抽卡赠礼条目的图标 URL。
-   * 依次按 4 类标准赠礼（寻访情报书 / 干员信物 / 补充武库箱 / 赠送武器）解析，
-   * 对缺少 `kind` 的旧版历史赠礼按维度回退至武库箱或情报书图标。
+   * 解析非抽卡赠礼条目的图标 URL
+   * 按寻访情报书、干员信物、补充武库箱与赠送武器 4 类标准赠礼依次解析，缺少 `kind` 的旧版记录按维度回退
    */
   function getGiftIconUrl(
     dataType: 'char' | 'weapon',
@@ -224,12 +223,12 @@ export const useMetadataStore = defineStore('metadata', () => {
     const poolMeta = resolvePoolMeta(dataType, record.poolId, record.poolName);
     const poolId = record.poolId || poolMeta?.poolId || '';
 
-    // 1. gift_intel_book：寻访情报书（内嵌官方 PNG）
+    // 寻访情报书使用内嵌官方图标
     if (kind === 'gift_intel_book') {
       return buildGiftAssetUrl(gifts?.intelBookIcon);
     }
 
-    // 2. gift_operator_token：概率提升干员信物（优先官方信物 PNG，缺省复用干员头像）
+    // 概率提升干员信物优先使用官方信物图标，缺失时复用干员头像
     if (kind === 'gift_operator_token') {
       if (gifts?.operatorTokenIcon) {
         return buildGiftAssetUrl(gifts.operatorTokenIcon);
@@ -244,12 +243,12 @@ export const useMetadataStore = defineStore('metadata', () => {
       return '';
     }
 
-    // 3. gift_weapon_box：补充武库箱（内嵌官方 PNG）
+    // 补充武库箱使用内嵌官方图标
     if (kind === 'gift_weapon_box') {
       return buildGiftAssetUrl(gifts?.weaponBoxIcon);
     }
 
-    // 4. gift_weapon：赠送武器（复用 ArkMetaData 武器图标）
+    // 赠送武器复用 ArkMetaData 武器图标
     if (kind === 'gift_weapon') {
       const wpnId =
         record.weaponId ||
@@ -259,7 +258,7 @@ export const useMetadataStore = defineStore('metadata', () => {
       return getItemIconUrl('weapon', wpnId, wpnName);
     }
 
-    // 5. 旧版/未知赠礼记录兜底
+    // 旧版或未知赠礼记录兜底
     if (dataType === 'weapon') {
       return buildGiftAssetUrl(gifts?.weaponBoxIcon);
     }
@@ -321,7 +320,7 @@ export const useMetadataStore = defineStore('metadata', () => {
     return getItemIconUrl(kind, id, name);
   }
 
-  /** 解析卡池选择器列表的小图标：优先 6★ UP 头像，无单 UP 时回退卡池专属凭证图标 */
+  /** 解析卡池选择器列表的小图标，优先 6★ UP 头像，无单 UP 时回退卡池专属凭证图标 */
   function getPoolListIcon(
     kind: 'char' | 'weapon',
     poolId?: string,

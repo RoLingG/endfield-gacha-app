@@ -55,19 +55,19 @@ describe('endfieldStats pity inheritance & non-draw filtering', () => {
   it('inherits pity across limited char pools, excludes free draws and gift_intel_book, and isolates rerun chain', () => {
     const records: GachaRecord[] = [];
     let ts = 1770000000000;
-    // 卡池 A：30 付费 4★ + 1 寻访情报书赠礼 + 1 免费 4★
+    // 卡池 A 包含 30 抽付费 4★、1 条寻访情报书赠礼与 1 抽免费 4★
     for (let i = 1; i <= 30; i++) {
       records.push(makeRecord({ poolId: 'special_1_0_1', poolName: '熔火灼痕', seqId: String(i), gachaTs: String(ts++) }));
     }
     records.push(makeRecord({ kind: 'gift_intel_book', nameText: '寻访情报书', poolId: 'special_1_0_1', poolName: '熔火灼痕', rarity: 0, seqId: '31', gachaTs: String(ts++) }));
     records.push(makeRecord({ isFree: true, poolId: 'special_1_0_1', poolName: '熔火灼痕', seqId: '32', gachaTs: String(ts++) }));
 
-    // 复刻池：10 付费 4★（独立 rerun_char 保底链）
+    // 复刻池 10 抽付费 4★，走独立 rerun_char 保底链
     for (let i = 1; i <= 10; i++) {
       records.push(makeRecord({ poolId: 'rerun_chr_yvonne', poolName: '绚丽异彩', poolVersion: 1, seqId: String(100 + i), gachaTs: String(ts++) }));
     }
 
-    // 卡池 B：9 付费 4★ + 1 付费 6★（应继承卡池 A 的 30 水位，合计 40 抽出金）
+    // 卡池 B 共 9 抽付费 4★ 与 1 抽付费 6★，应继承卡池 A 的 30 水位合计 40 抽出金
     for (let i = 1; i <= 9; i++) {
       records.push(makeRecord({ poolId: 'special_1_0_2', poolName: '轻飘飘的信使', seqId: String(200 + i), gachaTs: String(ts++) }));
     }
@@ -101,7 +101,7 @@ describe('endfieldStats pity inheritance & non-draw filtering', () => {
     expect(avg.avgPity).toBe(40);
 
     const statsA = calculatePoolStats(grouped['熔火灼痕']);
-    expect(statsA.total).toBe(31); // 30 付费 + 1 免费，排除 gift_intel_book
+    expect(statsA.total).toBe(31); // 30 付费与 1 免费，排除 gift_intel_book
     expect(statsA.notFreeTotal).toBe(30);
   });
 

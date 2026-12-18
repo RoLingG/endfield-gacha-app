@@ -15,7 +15,7 @@
   --ef-divider: #333;
   --ef-empty: #444;
 
-  /* 字体族：中文统一使用更纱黑体（Sarasa UI SC），终端标签/数字/代码位叠加更纱等宽拉丁子集 */
+  /* 中文统一使用更纱黑体（Sarasa UI SC），终端标签、数字与代码位叠加更纱等宽拉丁子集 */
   --font-sans: 'Sarasa UI SC', 'Microsoft YaHei UI', 'Microsoft YaHei', sans-serif;
   --font-mono: 'Sarasa Mono Latin', 'Sarasa UI SC', 'Consolas', 'Microsoft YaHei UI', monospace;
 

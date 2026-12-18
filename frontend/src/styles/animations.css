@@ -180,7 +180,7 @@
     transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 正向切换（左 → 右页签）：向左离场，从右入场 */
+/* 正向切换（左到右页签），向左离场并从右入场 */
 .tab-slide-forward-leave-to {
   opacity: 0;
   transform: translateX(-22px);
@@ -191,7 +191,7 @@
   transform: translateX(26px);
 }
 
-/* 反向切换（右 → 左页签）：向右离场，从左入场 */
+/* 反向切换（右到左页签），向右离场并从左入场 */
 .tab-slide-backward-leave-to {
   opacity: 0;
   transform: translateX(22px);

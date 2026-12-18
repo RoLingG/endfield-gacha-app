@@ -67,7 +67,7 @@ function getActivePalette(): ChartThemePalette {
   return getChartThemePalette(appStore.theme);
 }
 
-// ---- 顶部汇总指标卡片 ----
+// 顶部汇总指标卡片
 const avgResult = computed(() => calculateAvgPity(items.value));
 const droughtResult = computed(() => calculateMaxDrought(items.value));
 
@@ -123,7 +123,7 @@ const upHitInfoRows = computed<[string, string][]>(() => [
   [t('stats.infoRuleUpNone'), t('stats.infoRuleUpNoneVal')],
 ]);
 
-// ---- 图表数据计算 ----
+// 图表数据计算
 const pityDist = computed(() => calculatePityDistribution(items.value, efStore.poolConfig));
 const monthlyData = computed(() =>
   isAll.value ? calculateMonthlyStats(items.value, efStore.poolConfig) : [],
@@ -144,7 +144,7 @@ const hasCumulativePoints = computed(() => {
   return Boolean(c && (c.main.length > 1 || c.rerun.length > 1));
 });
 
-// ---- UP 命中战绩表（全池模式）----
+// UP 命中战绩表（全池模式）
 const upHitCols: { key: UpHitSortKey; label: string; align: 'left' | 'center' }[] = [
   { key: 'upName', label: t('stats.upTarget'), align: 'left' },
   { key: 'poolName', label: t('stats.upPools'), align: 'left' },
@@ -193,7 +193,7 @@ function toggleUpSort(key: UpHitSortKey): void {
   }
 }
 
-// ---- 单池剖面与星级堆叠（单池模式）----
+// 单池剖面与星级堆叠（单池模式）
 const singlePoolProfile = computed(() => {
   if (isAll.value) return null;
   const poolKey = efStore.currentPoolKey;
@@ -234,7 +234,7 @@ const singleRarityStack = computed(() => {
   };
 });
 
-// ---- Chart.js 图表渲染 ----
+// Chart.js 图表渲染
 function renderPityChart(): void {
   if (!hasItems.value) {
     pityChart.destroy();

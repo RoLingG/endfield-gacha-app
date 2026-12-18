@@ -365,7 +365,8 @@ watch(
     cardTheme.value = nextTheme;
     uidMode.value = nextUidMode;
 
-    // 选项未变化时下方监听不会触发，需主动绘制一次，有变化则交由选项监听统一触发以避免重复渲染
+    // 选项未变化时下方监听不会触发，需主动绘制一次
+    // 选项有变化则交由下方监听统一触发，避免重复渲染
     if (!changed) {
       void regenerateCard();
     }

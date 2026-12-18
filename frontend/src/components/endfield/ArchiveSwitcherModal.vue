@@ -16,7 +16,7 @@ const loadError = ref('');
 const switchingKey = ref('');
 const isBackingUp = ref(false);
 const isRestoring = ref(false);
-// 备份包预检发现本地同 UID 存档时暂存，驱动弹窗内联冲突确认条
+// 备份包预检发现本地同 UID 存档时暂存，驱动弹窗内联已有存档确认条
 const pendingRestore = ref<ArchiveZipInspectResult | null>(null);
 
 // 递增序号守卫，防止弹窗反复开关时旧的扫描结果覆盖新列表
@@ -165,7 +165,7 @@ async function handleBackupZip(): Promise<void> {
   }
 }
 
-/** 选取本地备份 ZIP 并预检冲突，无冲突直接恢复，存在同 UID 存档时展示内联确认条 */
+/** 选取本地备份 ZIP 并预检本地已有存档，无同名 UID 时直接恢复，存在时展示内联确认条 */
 async function handleRestorePick(): Promise<void> {
   if (isBusy.value) return;
   isRestoring.value = true;
@@ -240,7 +240,7 @@ async function executeRestore(
   }
 }
 
-/** 确认内联冲突条的恢复策略（仅补全缺失 / 覆盖已有） */
+/** 确认内联提示条的恢复策略（仅补全缺失或覆盖已有） */
 async function confirmPendingRestore(overwrite: boolean): Promise<void> {
   const target = pendingRestore.value;
   if (!target || isRestoring.value) return;
@@ -326,7 +326,7 @@ function cancelPendingRestore(): void {
           </div>
         </div>
 
-        <!-- 备份包内存在与本地同 UID 存档时展示的内联冲突确认条 -->
+        <!-- 备份包内存在与本地同 UID 存档时展示的内联确认条 -->
         <div v-if="pendingRestore" class="archive-conflict-bar">
           <div class="archive-conflict-bar__info">
             <div class="archive-conflict-bar__head">{{ t('archives.conflictHead') }}</div>

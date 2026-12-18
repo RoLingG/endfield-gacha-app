@@ -1,6 +1,6 @@
-/* === 内嵌开源字体：Sarasa Gothic（更纱黑体，SIL OFL 1.1） === */
+/* === 内嵌开源字体 Sarasa Gothic（更纱黑体，SIL OFL 1.1） === */
 
-/* 正文与界面中文：Sarasa UI SC（Regular 400 / SemiBold 600 / Bold 700） */
+/* 正文与界面中文使用 Sarasa UI SC（Regular 400 / SemiBold 600 / Bold 700） */
 @font-face {
   font-family: 'Sarasa UI SC';
   src: url('../assets/fonts/SarasaUiSC-Regular.woff2') format('woff2');
@@ -25,7 +25,7 @@
   font-display: swap;
 }
 
-/* 等宽拉丁与数字子集：Sarasa Mono SC（仅覆盖 ASCII / 拉丁 / 箭头 / 星标，汉字无缝回落至 Sarasa UI SC） */
+/* 等宽拉丁与数字子集使用 Sarasa Mono SC，仅覆盖 ASCII、拉丁、箭头与星标，汉字回落至 Sarasa UI SC */
 @font-face {
   font-family: 'Sarasa Mono Latin';
   src: url('../assets/fonts/SarasaMonoLatin-Regular.woff2') format('woff2');

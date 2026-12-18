@@ -20,7 +20,7 @@ export function getLocale(): string {
   return currentLang;
 }
 
-/** 按文案 key 查询多语言文本，并支持 `{param}` 占位符插值；缺失 key 时原样回退 */
+/** 按文案 key 查询多语言文本，支持 `{param}` 占位符插值，缺失 key 时原样回退 */
 export function t(key: string, params?: Record<string, string | number>): string {
   const dict = locales[currentLang] || zh;
   let str = dict[key] ?? key;

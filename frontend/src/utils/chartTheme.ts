@@ -19,9 +19,8 @@ declare module 'chart.js' {
 const NODE_SNAP_RADIUS_PX = 32;
 
 /**
- * 注册稀疏节点范围吸附交互模式：
- * 指针进入任意实际出货节点（含稀疏数据的曲线）水平吸附范围内时，自动锁定到最近节点并同步带出同 X 轴坐标的理论期望点；
- * 超出吸附范围时回退为标准 `index` 模式，保证空白区间仍可平滑查看期望曲线。
+ * 注册稀疏节点范围吸附交互模式
+ * 指针进入任意稀疏出货节点的水平吸附范围时锁定最近节点并带出同 X 轴理论期望点，超出范围回退标准 `index` 模式
  */
 Interaction.modes.endfieldSnap = function endfieldSnap(chart, e, options, useFinalPosition) {
   if (typeof e.x !== 'number' || typeof e.y !== 'number') return [];
@@ -77,7 +76,7 @@ Interaction.modes.endfieldSnap = function endfieldSnap(chart, e, options, useFin
   return items;
 };
 
-/** 图表统一使用的等宽字体栈（更纱等宽拉丁 + 更纱黑体 SC） */
+/** 图表统一使用的等宽字体栈（更纱等宽拉丁与更纱黑体 SC） */
 export const CHART_FONT_FAMILY =
   "'Sarasa Mono Latin', 'Sarasa UI SC', 'Consolas', 'Microsoft YaHei UI', monospace";
 
@@ -289,9 +288,8 @@ export function createChartLegend(palette: ChartThemePalette) {
 }
 
 /**
- * 创建悬停纵向虚线准线插件。
- * `topAnchor` 控制虚线上端点：传数据集索引时锚定该数据集元素顶部（如月度柱状图高度），
- * `'activeTop'` 锚定当前悬停组中最高的数据点，默认 `'chartTop'` 贯穿绘图区顶部。
+ * 创建悬停纵向虚线准线插件
+ * `topAnchor` 传数据集索引时锚定对应元素顶部，传 `'activeTop'` 锚定当前悬停组最高点，默认 `'chartTop'` 贯穿绘图区顶部
  */
 export function createCrosshairPlugin<TType extends ChartType>(
   getTheme: () => ThemeMode,

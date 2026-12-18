@@ -69,29 +69,29 @@ export function clearLastArchive(): void {
   try {
     localStorage.removeItem(LAST_ARCHIVE_STORAGE_KEY);
   } catch {
-    // 静默忽略
+    // 受限存储环境下忽略清理异常
   }
 }
 
-/** 终末地核心业务 Store：管理抽卡数据、卡池配置、页签切换动画协同与历史筛选状态 */
+/** 终末地核心业务 Store，管理抽卡数据、卡池配置、页签切换动画协同与历史筛选状态 */
 export const useEndFieldStore = defineStore('endfield', () => {
-  // ---- 会话级认证状态（仅驻留内存，严禁写入磁盘或 localStorage）----
+  // 会话级认证状态（仅驻留内存，严禁写入磁盘或 localStorage）
   const cachedHgToken = ref('');
   const currentUid = ref('');
   const currentServerType = ref('');
 
-  // ---- 原始抽卡数据 ----
+  // 原始抽卡数据
   const charData = ref<PoolDataMap>({});
   const weaponData = ref<PoolDataMap>({});
   const tempExportData = ref<TempExportData | null>(null);
 
-  // ---- 卡池 UP 映射与时间顺序配置 ----
+  // 卡池 UP 映射与时间顺序配置
   const poolConfigLoaded = ref(false);
   const poolConfig = ref<Record<string, string>>({});
   const charPoolOrder = ref<string[]>([]);
   const weaponPoolOrder = ref<string[]>([]);
 
-  // ---- 页签导航与卡池选择 ----
+  // 页签导航与卡池选择
   const currentTab = ref<EndFieldTab>('char');
   const pendingTab = ref<EndFieldTab | null>(null);
   const tabDirection = ref<'forward' | 'backward'>('forward');
@@ -104,7 +104,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     weapon: null,
   });
 
-  // ---- 历史记录分页与筛选 ----
+  // 历史记录分页与筛选
   const currentHistoryPage = ref(1);
   const historyPageSize = HISTORY_PAGE_SIZE;
   const filterSearchText = ref('');
@@ -113,7 +113,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
   // 每次点击 6★ 标签递增，通知历史列表平滑滚入视口
   const historyScrollToken = ref(0);
 
-  // ---- 派生视图状态 ----
+  // 派生视图状态
   const visualTab = computed<EndFieldTab>(() => pendingTab.value ?? currentTab.value);
 
   const activeDataType = computed<EndFieldDataType>(() => {
@@ -174,7 +174,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     return Object.keys(activeDataMap.value).length > 0 && currentPoolItems.value.length > 0;
   });
 
-  // ---- 核心 Actions ----
+  // 核心 Actions
 
   /** 切换指定维度下当前选中的卡池，并重置历史表格页码 */
   function setCurrentPool(poolKey: string, type: EndFieldDataType = activeDataType.value): void {
@@ -225,9 +225,9 @@ export const useEndFieldStore = defineStore('endfield', () => {
   }
 
   /**
-   * 发起页签切换并计算滑动方向与过渡模式。
-   * 顶部高度不变的同级切换沿用水平滑动，涉及顶部收放时改用纯淡入淡出避免斜向位移感；
-   * `immediate` 为 true 时跳过过渡直接生效。
+   * 发起页签切换并计算滑动方向与过渡模式
+   * 顶部高度不变的同级切换沿用水平滑动，涉及顶部收放时改用纯淡入淡出避免斜向位移感
+   * `immediate` 为 true 时跳过过渡直接生效
    */
   function switchTab(nextTab: EndFieldTab, immediate = false): void {
     const activeTarget = pendingTab.value ?? currentTab.value;
@@ -258,7 +258,7 @@ export const useEndFieldStore = defineStore('endfield', () => {
     applyTabCommit(nextTab);
   }
 
-  /** 加载卡池 UP 映射与排序配置；为空或异常时自动回退至内置兜底配置 */
+  /** 加载卡池 UP 映射与排序配置，为空或异常时自动回退至内置兜底配置 */
   async function loadPoolConfig(force = false): Promise<Record<string, string>> {
     if (poolConfigLoaded.value && !force) return poolConfig.value;
     const appStore = useAppStore();
@@ -324,9 +324,8 @@ export const useEndFieldStore = defineStore('endfield', () => {
   }
 
   /**
-   * 从本地存档初始化主视图数据。
-   * 依次读取本地角色/武器记录、尝试静默更新卡池配置、并行加载配置与执行会话首次元数据自动同步，
-   * 完成后重置导航与筛选状态并退场进入主界面。
+   * 从本地存档初始化主视图数据
+   * 依次读取本地角色与武器记录、尝试静默更新卡池配置、并行加载配置与首次元数据同步，完成后重置状态进入主界面
    */
   async function initFromLocalArchive(serverName: string, uid: string): Promise<void> {
     const appStore = useAppStore();

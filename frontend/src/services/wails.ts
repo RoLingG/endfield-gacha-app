@@ -85,8 +85,8 @@ export interface ArchiveRestoreResult {
 }
 
 /**
- * Wails 后端 IPC 桥接与运行时事件封装。
- * 统一将 Go 绑定返回值收窄为前端强类型，并对非 Wails WebView 环境的事件订阅提供安全兜底。
+ * Wails 后端 IPC 桥接与运行时事件封装
+ * 统一将 Go 绑定返回值收窄为前端强类型，并对非 Wails WebView 环境的事件订阅提供安全兜底
  */
 export const wailsApi = {
   // 窗口与系统控制

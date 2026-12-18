@@ -319,7 +319,7 @@ function canvasToPngBlob(canvas: HTMLCanvasElement): Promise<Blob | null> {
 }
 
 /**
- * 使用离屏 Canvas 2D 按 2× DPR 渲染终末地工业风寻访记录分享图，
+ * 使用离屏 Canvas 2D 按 2× DPR 渲染终末地工业风寻访记录分享图
  * 并行预加载卡池横幅与 6★ 头像，缺失或跨域受限素材自动降级为占位框，不影响导出
  */
 export async function renderBattleCard(payload: CardRenderPayload): Promise<RenderedCardResult> {
@@ -373,7 +373,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
   ctx.scale(DPR, DPR);
   ctx.textBaseline = 'top';
 
-  // 1. 底色与工业蓝图网格
+  // 底色与工业蓝图网格
   ctx.fillStyle = surface.bg;
   ctx.fillRect(0, 0, CARD_WIDTH, totalHeight);
 
@@ -400,7 +400,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   let y = CARD_PAD;
 
-  // 2. 顶部身份与卡池横幅区
+  // 顶部身份与卡池横幅区
   ctx.fillStyle = surface.panelBg;
   ctx.fillRect(CARD_PAD, y, CONTENT_W, HEADER_H);
 
@@ -507,7 +507,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   y += HEADER_H + 14;
 
-  // 3. 核心四宫格指标区
+  // 核心四宫格指标区
   const metrics = payload.metrics.slice(0, 4);
   for (let i = 0; i < metrics.length; i++) {
     const m = metrics[i];
@@ -549,7 +549,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   y += METRIC_H + 14;
 
-  // 4. 稀有度占比条
+  // 稀有度占比条
   ctx.fillStyle = surface.panelBg;
   ctx.fillRect(CARD_PAD, y, CONTENT_W, RARITY_H);
   ctx.strokeStyle = surface.border;
@@ -615,7 +615,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   y += RARITY_H + 16;
 
-  // 5. 6★ 出货记录墙
+  // 6★ 出货记录墙
   ctx.fillStyle = surface.accent;
   ctx.fillRect(CARD_PAD, y + 2, 3, 12);
   ctx.font = `600 11px ${cardFont}`;
@@ -749,7 +749,7 @@ export async function renderBattleCard(payload: CardRenderPayload): Promise<Rend
 
   y += 16;
 
-  // 6. 极简底部栏
+  // 极简底部栏
   ctx.strokeStyle = surface.borderSubtle;
   ctx.lineWidth = 1;
   ctx.beginPath();

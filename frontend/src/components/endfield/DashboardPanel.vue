@@ -134,7 +134,7 @@ function positionPopover(): void {
   const margin = 10;
   const gap = 8;
 
-  // 优先展示在标签上方；若接近顶栏（TitleBar 高度 40px）则翻转到下方
+  // 优先展示在标签上方，接近顶栏（TitleBar 高度 40px）时翻转到下方
   let top = rect.top - popRect.height - gap;
   if (top < 46) {
     top = rect.bottom + gap;
@@ -187,7 +187,8 @@ function createInnerHudPlugin(): Plugin<'doughnut'> {
   return {
     id: 'endfieldInnerHud',
     afterDatasetsDraw(chartInstance) {
-      // 单层环形图仅有 datasets[0] 即各稀有度的数量，从中取首个有效扇区复用 Chart.js 算好的圆心与内径，画布过小时跳过绘制
+      // 单层环形图仅有 datasets[0]，取首个有效扇区复用 Chart.js 算好的圆心与内径
+      // 画布过小时跳过环心绘制以免文字溢出
       const meta = chartInstance.getDatasetMeta(0);
       const firstArc = meta?.data?.find(
         (el) => (el as ArcElement).outerRadius > 0,
@@ -369,7 +370,7 @@ watch(
 
 <template>
   <div class="dashboard-panel">
-    <!-- 左侧：星级占比环形图 -->
+    <!-- 左侧星级占比环形图 -->
     <div class="panel-left">
       <div class="chart-corner"></div>
       <template v-if="hasData">
@@ -386,7 +387,7 @@ watch(
       </div>
     </div>
 
-    <!-- 右侧：6★ 出货记录与头像标签 -->
+    <!-- 右侧 6★ 出货记录与头像标签 -->
     <div class="panel-right">
       <template v-if="hasData">
         <div class="panel-right-body">

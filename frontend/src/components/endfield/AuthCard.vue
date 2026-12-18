@@ -31,7 +31,7 @@ const tokenInputRef = ref<HTMLInputElement | null>(null);
 const officialBusy = ref(false);
 const manualBusy = ref(false);
 const localBusy = ref(false);
-// 异步认证竞态守卫：用户返回或切换操作时递增，丢弃已过期的回调结果
+// 异步认证竞态守卫，用户返回或切换操作时递增并丢弃已过期的回调结果
 let authActionSeq = 0;
 let probeSeq = 0;
 
@@ -444,7 +444,7 @@ defineExpose({ goBack });
 
       <!-- 双栏主体 -->
       <div class="auth-console-body">
-        <!-- 左侧：品牌标识与说明 -->
+        <!-- 左侧品牌标识与说明 -->
         <section class="auth-brand-pane">
           <div class="auth-identity-row">
             <div class="auth-logo-frame">
@@ -483,7 +483,7 @@ defineExpose({ goBack });
           </div>
         </section>
 
-        <!-- 右侧：接入方式交互面板 -->
+        <!-- 右侧接入方式交互面板 -->
         <section class="auth-action-pane">
           <div class="auth-deck-header">
             <Transition name="auth-step" mode="out-in">
@@ -628,7 +628,7 @@ defineExpose({ goBack });
               </div>
             </div>
 
-            <!-- 默认入口：三种数据接入卡片 -->
+            <!-- 默认入口的三种数据接入卡片 -->
             <div v-else key="default" class="auth-step-panel auth-mode-stack">
               <button
                 type="button"

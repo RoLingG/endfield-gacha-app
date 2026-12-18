@@ -59,7 +59,7 @@ const THEME_CONFIGS: Record<
 let snackbarIdSeq = 0;
 let loadingSeq = 0;
 
-/** 全局应用状态 Store：负责主题切换、加载遮罩状态机、消息队列、确认弹窗与版本更新检查 */
+/** 全局应用状态 Store，负责主题切换、加载遮罩状态机、消息队列、确认弹窗与版本更新检查 */
 export const useAppStore = defineStore('app', () => {
   // 多游戏与全局界面状态（预留 'arknights' 供后续扩展）
   const activeGame = ref<GameId>('endfield');
@@ -119,8 +119,8 @@ export const useAppStore = defineStore('app', () => {
   }
 
   /**
-   * 切换昼/夜主题并持久化偏好。
-   * 优先通过 View Transition API 播放全屏渐变过渡，不支持时自动回退为直接切换，并忽略过渡中断异常。
+   * 切换昼夜主题并持久化偏好
+   * 优先通过 View Transition API 播放全屏渐变过渡，不支持时回退为直接切换，并忽略过渡中断异常
    */
   function toggleTheme(): void {
     const next: ThemeMode = theme.value === 'day' ? 'night' : 'day';
@@ -231,7 +231,7 @@ export const useAppStore = defineStore('app', () => {
     archiveSwitcherOpen.value = false;
   }
 
-  /** 显示全屏加载遮罩；通过双帧 rAF 触发入场过渡，并用 `loadingSeq` 守卫防止竞态 */
+  /** 显示全屏加载遮罩，通过双帧 rAF 触发入场过渡，并用 `loadingSeq` 守卫防止竞态 */
   function showLoading(mainText: string, subText: string): void {
     const seq = ++loadingSeq;
     loadingMainText.value = mainText;
@@ -254,8 +254,8 @@ export const useAppStore = defineStore('app', () => {
   }
 
   /**
-   * 播放加载遮罩退场序列并无缝切入主界面（配合 `loadingSeq` 防止中途被新操作打断后错乱）。
-   * 时序与 CSS 退场动画对齐：0..400ms 进度条收起 → 400..800ms 徽标/文案淡出 → 800..1400ms 幕布上拉时挂载主界面，最后卸载遮罩。
+   * 播放加载遮罩退场序列并无缝切入主界面，配合 `loadingSeq` 防止被新操作打断
+   * 时序与 CSS 退场动画对齐，依次经历进度条收起、徽标与文案淡出、幕布上拉挂载主界面后卸载遮罩
    */
   async function finishLoadingToApp(): Promise<void> {
     const seq = ++loadingSeq;
@@ -274,7 +274,7 @@ export const useAppStore = defineStore('app', () => {
     loadingPhase.value = 'hidden';
   }
 
-  /** 检查应用版本更新；`silent` 为 true 时仅在检测到新版本时弹出下载提示 */
+  /** 检查应用版本更新，`silent` 为 true 时仅在检测到新版本时弹出下载提示 */
   async function checkAppUpdate(silent: boolean): Promise<void> {
     try {
       const info = await wailsApi.checkUpdate();

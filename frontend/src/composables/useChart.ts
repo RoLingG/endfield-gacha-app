@@ -2,9 +2,8 @@ import { onUnmounted, shallowRef, type Ref } from 'vue';
 import Chart, { type ChartConfiguration, type ChartType } from 'chart.js/auto';
 
 /**
- * Chart.js 实例生命周期封装。
- * 卸载时若 canvas 仍挂载在 DOM 中（说明父级 `<Transition>` 正在播放离场动画），
- * 延迟 200ms 再销毁实例，避免离场瞬间画布闪白。
+ * Chart.js 实例生命周期封装
+ * 卸载时若 canvas 仍在 DOM 中（父级 `<Transition>` 正在播离场动画），延迟 200ms 再销毁以避免闪白
  */
 export function useChart<TType extends ChartType = ChartType>(
   canvasRef: Ref<HTMLCanvasElement | null>,
